@@ -49,7 +49,7 @@ C0805 = 'Capacitor_SMD:C_0805_2012Metric'; C1206 = 'Capacitor_SMD:C_1206_3216Met
 SO14 = 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'; SO16 = 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
 LCSC = {'100k 0.1%': 'C122538', '49.9k 0.1%': 'C705780', '249k 0.1%': 'C705752', '178k 0.1%': 'C2441185', '160k 0.1%': 'C2692871',
   '120k 0.1%': 'C136959', '75k 0.1%': 'C723587', '71.5k 0.1%': 'C278547', '68.1k 0.1%': 'C861521', '54.9k 0.1%': 'C728593', '51.1k 0.1%': 'C849796',
-  '10k 0.1%': 'C95204', '20k 0.1%': 'C328424', '4.7k 1%': 'C23162', '15k 1%': 'C177614', '11.8k 1%': 'C22861', '1k 1%': 'C21190', '220k 1%': 'C22961', '100k 1%': 'C25803',
+  '10k 0.1%': 'C95204', '5.1k 0.1%': 'C328432', '2k 0.1%': 'C728588', '20k 0.1%': 'C328424', '4.7k 1%': 'C23162', '15k 1%': 'C177614', '11.8k 1%': 'C22861', '1k 1%': 'C21190', '220k 1%': 'C22961', '100k 1%': 'C25803',
   '0R ': 'C21189', '100n': 'C14663', '4.7n': 'C343870', '1u': 'C91186', '4.7u': 'C7472969', '10u': 'C15850'}
 def R(ref, x, y, val, a, b, lcsc='', tol='0.1%'): P(ref, 'Device', 'R', x, y, f'{val} {tol}', R0603, {'1': a, '2': b}, lcsc=lcsc or LCSC.get(f'{val} {tol}', 'TBD'))
 def C(ref, x, y, val, a, b, fp=C0603, lcsc=''): P(ref, 'Device', 'C', x, y, val, fp, {'1': a, '2': b}, lcsc=lcsc or LCSC.get(val, 'TBD'))
@@ -71,7 +71,7 @@ C('C4', 262, 45, '100n', '+5VA', 'GND'); C('C5', 270, 45, '100n', '-5V', 'GND')
 
 # ---------------- A select: 8 precision resistors + mux (U3) ----------------
 T(20, 85, 'A select: R(A) = 100k/A, Z -> 74HC4051 -> U1A sum node (AOFF disables)', 2.0)
-AV = [('178k', None), ('100k', '75k'), ('100k', '71.5k'), ('100k', '68.1k'), ('160k', None), ('100k', '54.9k'), ('100k', '51.1k'), ('120k', None)]
+AV = [('160k', '5.1k'), ('100k', '75k'), ('100k', '71.5k'), ('100k', '68.1k'), ('160k', None), ('100k', '54.9k'), ('160k', '2k'), ('120k', None)]
 for i, (va, vb) in enumerate(AV):
     if vb is None: R(f'RA{i}', 25 + 14*i, 100, va, 'Z', f'MX{i}')
     else:
@@ -104,7 +104,7 @@ P('U2', **OPA, x=270, y=175, value='OPA4171AIDR', fp=SO14, unit=5, nets={'4': '+
 C('C11', 282, 170, '100n', '+5VA', 'GND'); C('C12', 290, 170, '100n', '-5V', 'GND')
 
 # ---------------- reference ----------------
-T(20, 215, 'Reference: LM4040 2.5 V; V0 = 2.5*20k/49.9k = 1.002 V; VB = 1.10 V', 2.0)
+T(20, 215, 'Reference: LM4040 2.5 V; V0 = 2.5 V*100k/249k = 1.004 V; VB = 2.5*11.8k/26.8k = 1.10 V', 2.0)
 R('R20', 40, 235, '4.7k', '+5VA', 'VREF', tol='1%')
 P('U5', 'Reference_Voltage', 'LM4040DBZ-2.5', 60, 245, 'LM4040AIM3-2.5', 'Package_TO_SOT_SMD:SOT-23', {'1': 'VREF', '2': 'GND'}, lcsc='C111866')
 C('C13', 75, 245, '100n', 'VREF', 'GND')
@@ -112,7 +112,7 @@ R('R21', 95, 235, '15k', 'VREF', 'VB', tol='1%'); R('R22', 95, 255, '11.8k', 'VB
 C('C14', 108, 255, '100n', 'VB', 'GND')
 
 # ---------------- power ----------------
-T(150, 215, 'Power: VBUS -> ferrite -> +5VA; LM27761 -> -5V rail (VOUT = -1.22*(R23+R24)/R24 = -3.9 V, TI SNVSA85 Eq. 5)', 2.0)
+T(150, 215, 'Power: VBUS -> ferrite -> +5VA; LM27761 -> net -5V, regulated to -3.9 V (VOUT = -1.22*(R23+R24)/R24 = -3.9 V, TI SNVSA85 Eq. 5)', 2.0)
 P('FB1', 'Device', 'FerriteBead', 160, 240, '600R@100MHz', 'Inductor_SMD:L_0805_2012Metric', {'1': 'VBUS', '2': '+5VA'}, lcsc='C1017')
 C('C15', 172, 240, '10u', '+5VA', 'GND', C0805)
 P('#FLG1', 'power', 'PWR_FLAG', 180, 232, 'PWR_FLAG', '', {'1': '+5VA'})
@@ -150,7 +150,7 @@ for i in range(4):
 # ---------------- emit ----------------
 def fmt(v): return f'{v:.4f}'.rstrip('0').rstrip('.')
 out = [f'(kicad_sch (version 20250114) (generator "gen_sch.py") (generator_version "9.0") (uuid "{ROOT}") (paper "A2")',
-       '(title_block (title "Chaotic jerk circuit: saddle-focus benchmark board") (rev "v0") (comment 1 "x\'\'\' = -A x\'\' - x\' + |x| - 1; open hardware (CERN-OHL-S)"))',
+       '(title_block (title "Chaotic jerk circuit: saddle-focus benchmark board") (rev "v1.1") (comment 1 "x\'\'\' = -A x\'\' - x\' + |x| - 1; open hardware (CERN-OHL-S)"))',
        '(lib_symbols']
 seen = set()
 for p in parts:

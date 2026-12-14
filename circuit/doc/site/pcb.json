@@ -1,0 +1,211 @@
+{
+ "tracks": 750,
+ "vias": 159,
+ "footprints": 84,
+ "nets": 81,
+ "layer_len": {
+  "F.Cu": 742.6,
+  "In1.Cu": 0,
+  "In2.Cu": 1239.6,
+  "B.Cu": 661.2
+ },
+ "sensitive": {
+  "N1": {
+   "len": 85.0,
+   "layers": {
+    "F.Cu": 32.8,
+    "B.Cu": 22.8,
+    "In2.Cu": 29.3
+   },
+   "vias": 7,
+   "d_chargepump": 24.8
+  },
+  "N2": {
+   "len": 43.8,
+   "layers": {
+    "F.Cu": 8.0,
+    "B.Cu": 4.7,
+    "In2.Cu": 31.0
+   },
+   "vias": 4,
+   "d_chargepump": 39.7
+  },
+  "N3": {
+   "len": 43.0,
+   "layers": {
+    "F.Cu": 30.4,
+    "In2.Cu": 12.7
+   },
+   "vias": 2,
+   "d_chargepump": 26.6
+  },
+  "N4": {
+   "len": 9.1,
+   "layers": {
+    "F.Cu": 9.1
+   },
+   "vias": 0,
+   "d_chargepump": 30.0
+  },
+  "N5": {
+   "len": 22.6,
+   "layers": {
+    "F.Cu": 7.9,
+    "In2.Cu": 14.7
+   },
+   "vias": 2,
+   "d_chargepump": 20.1
+  },
+  "MX0": {
+   "len": 25.3,
+   "layers": {
+    "F.Cu": 2.2,
+    "In2.Cu": 23.1
+   },
+   "vias": 2,
+   "d_chargepump": 44.4
+  },
+  "MX1": {
+   "len": 30.9,
+   "layers": {
+    "F.Cu": 2.3,
+    "In2.Cu": 28.6
+   },
+   "vias": 2,
+   "d_chargepump": 46.3
+  },
+  "MX2": {
+   "len": 22.1,
+   "layers": {
+    "F.Cu": 2.1,
+    "In2.Cu": 20.0
+   },
+   "vias": 2,
+   "d_chargepump": 40.9
+  },
+  "MX3": {
+   "len": 23.3,
+   "layers": {
+    "F.Cu": 2.4,
+    "In2.Cu": 21.0
+   },
+   "vias": 2,
+   "d_chargepump": 45.6
+  },
+  "MX4": {
+   "len": 34.5,
+   "layers": {
+    "F.Cu": 2.3,
+    "In2.Cu": 32.3
+   },
+   "vias": 2,
+   "d_chargepump": 47.5
+  },
+  "MX5": {
+   "len": 31.1,
+   "layers": {
+    "F.Cu": 2.1,
+    "In2.Cu": 28.9
+   },
+   "vias": 2,
+   "d_chargepump": 41.1
+  },
+  "MX6": {
+   "len": 26.5,
+   "layers": {
+    "F.Cu": 2.1,
+    "In2.Cu": 24.4
+   },
+   "vias": 2,
+   "d_chargepump": 47.0
+  },
+  "MX7": {
+   "len": 28.8,
+   "layers": {
+    "F.Cu": 2.3,
+    "In2.Cu": 26.5
+   },
+   "vias": 2,
+   "d_chargepump": 48.4
+  },
+  "S1": {
+   "len": 13.0,
+   "layers": {
+    "F.Cu": 2.2,
+    "In2.Cu": 10.8
+   },
+   "vias": 2,
+   "d_chargepump": 25.9
+  },
+  "S2": {
+   "len": 10.9,
+   "layers": {
+    "F.Cu": 2.3,
+    "In2.Cu": 8.6
+   },
+   "vias": 2,
+   "d_chargepump": 26.1
+  },
+  "S3": {
+   "len": 7.1,
+   "layers": {
+    "F.Cu": 7.1
+   },
+   "vias": 0,
+   "d_chargepump": 29.8
+  }
+ },
+ "signal": {
+  "X": 127.3,
+  "YM": 105.8,
+  "Z": 163.6,
+  "YP": 71.1,
+  "HW": 66.1,
+  "VREF": 74.9,
+  "ADC0": 46.6,
+  "ADC1": 47.2,
+  "ADC2": 53.5
+ },
+ "dist": {
+  "U4-U1": 39.4,
+  "U4-U3": 51.7,
+  "U4-C1": 40.4
+ },
+ "zones": [
+  [
+   "F.Cu",
+   "GND",
+   5413.7
+  ],
+  [
+   -1,
+   "",
+   0.0
+  ],
+  [
+   -1,
+   "",
+   0.0
+  ],
+  [
+   -1,
+   "",
+   0.0
+  ],
+  [
+   -1,
+   "",
+   0.0
+  ],
+  [
+   "B.Cu",
+   "GND",
+   5786.1
+  ],
+  [
+   "In1.Cu",
+   "GND",
+   6196.2
+  ]
+ ]
+}

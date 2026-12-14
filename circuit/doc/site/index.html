@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaotic Jerk Circuit</title>
+<meta name="claude:search" content="Design review of the Chaotic Jerk Circuit, an open-hardware analog chaos board built so the true unstable fixed point and its eigenvalues are known from the component values. Covers the motivation, a simplified schematic, SPICE and Monte Carlo tolerance analysis, the PCB with a layer viewer, with a link to a separate bench guide. Reads like an engineering design review or application note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1311);--ink:light-dark(#17201b,#e7ebe8);--mute:light-dark(#56615b,#9eaaa3);--line:light-dark(#dde3df,#28312c);--card:light-dark(#f3f6f4,#171e1a);--cop:light-dark(#b0521f,#e58d5b);--mask:#0d3825;--maskink:#eaf3ee;--hole:#0a2418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 8px;font-weight:600}
+h3{font-size:19px;margin:30px 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:72ch}
+a{color:var(--cop)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.hero{background:var(--mask);color:var(--maskink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero p{color:#c9dcd1;font-size:18px}
+.hero img{width:100%;height:auto;display:block}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2b5a43;margin-top:26px;border:1px solid #2b5a43}
+.kf div{background:var(--mask);padding:12px 14px}
+.kf b{display:block;font-size:30px;line-height:1.1;color:#f2a57a;font-weight:600}
+.kf span{font-size:13.5px;color:#b9cfc2}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:22px;max-width:1180px;margin:0 auto;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--cop)}
+.lede{font-size:18px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.eq{background:var(--card);border-left:3px solid var(--cop);padding:14px 18px;margin:16px 0;font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.7;overflow-x:auto;white-space:pre}
+figure{margin:22px 0}
+figure img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;max-width:90ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}
+.bar{display:flex;height:14px;width:120px;border-radius:2px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.find div{background:var(--card);padding:16px 18px}
+.find h3{margin:0 0 6px;font-size:17px}
+.find p{font-size:15px;margin:0}
+.sch{background:var(--card);border:1px solid var(--line);padding:10px;overflow-x:auto}
+.sch svg{display:block;min-width:820px;width:100%;height:auto}
+.sch line,.sch path.w{stroke:var(--ink);stroke-width:1.6;fill:none}
+.sch .a{fill:var(--bg);stroke:var(--ink);stroke-width:1.8}
+.sch .r{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.sch text{fill:var(--ink);font:13px "IBM Plex Sans",sans-serif}
+.sch text.sm{font-size:11.5px}.sch text.mid{text-anchor:middle}.sch text.end{text-anchor:end}
+.sch .f text{fill:var(--cop);font-weight:600;font-size:13.5px}
+.sch circle{fill:var(--ink)}
+.sch .note{fill:var(--mute)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.layers{background:#0a2418;border:1px solid var(--line)}
+.layers svg{display:block;width:100%;height:auto}
+.chk label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--cop)}
+.sw{width:16px;height:16px;border-radius:2px;flex:none}
+.renders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.renders img{width:100%;display:block;border:1px solid var(--line)}
+model-viewer{width:100%;height:min(70vh,620px);background:radial-gradient(#22402f,#0a1a12);display:block}
+.mvwrap{position:relative;border:1px solid var(--line)}
+.mvcover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#eaf3ee;padding:20px}
+.mvcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.45}
+button{font:600 16px "IBM Plex Sans",sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:3px;background:#e58d5b;color:#14100d;cursor:pointer;position:relative}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e58d5b;outline-offset:2px}
+.prog{position:relative;margin-top:10px;font-size:14px}
+ol.todo{padding-left:22px;max-width:80ch}ol.todo li{margin-bottom:10px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:2px;background:var(--card);color:var(--mute);border:1px solid var(--line);margin-left:6px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.eq{font-size:14px}@media(max-width:860px){.hero .top,.two,.viewer,.renders{grid-template-columns:minmax(0,1fr)}.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hero .sub{font-size:clamp(20px,2.4vw,26px);color:#f2a57a;margin:-4px 0 18px;line-height:1.25}
+.hero .fine{font-size:15px;color:#9fbcab}
+.eq{font-size:clamp(17px,2.2vw,22px);text-align:center}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center}
+.two figure{margin:10px 0}
+.bench svg{min-width:760px}
+.bench .dev{fill:var(--card);stroke:var(--ink);stroke-width:1.6}.bench .scr{fill:#10261b}
+.bench .pcb{fill:#1f4a32;stroke:#0d2a1c;stroke-width:2}.bench .pico{fill:#2fa45a;stroke:#17643a}.bench .usbc{fill:#d9d9d9}
+.bench .blk{fill:#163a27;stroke:#5c8f72;stroke-dasharray:4 3}.bench .hdr{fill:#111}.bench .pins circle{fill:#d9b44a}
+.bench text.lt{fill:#eaf3ee}.bench text.lt2{fill:#9fc3ad}.bench text.xs{font-size:11px}
+.bench .usb{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round}
+.bench .w1,.bench .w2,.bench .w3,.bench .wg,.bench .wm{fill:none;stroke-width:2.4}
+.bench .w1{stroke:#c0612b}.bench .w2{stroke:#0d7680}.bench .w3{stroke:#b98a14}.bench .wg{stroke:var(--ink);stroke-dasharray:6 4}.bench .wm{stroke:#c8102e}
+.bench .trace{fill:none;stroke:#7fe0a5;stroke-width:2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.steps div{background:var(--bg);padding:14px 16px}.steps b{color:var(--cop);font-size:16px}.steps p{font-size:14.5px;margin:6px 0 0}
+.fine2{font-size:14.5px;color:var(--mute);margin-top:14px}
+ul{max-width:80ch;padding-left:22px}ul li{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in top">
+  <div>
+   <h1>The Chaotic Jerk Circuit</h1>
+   <p class="sub">An experiment built so that we know the right answer</p>
+   <p>Weather, climate, lasers, chemical reactors and heart rhythms are all organized around unstable states. The system visits them over and over but never stays. Find those unstable fixed points and their eigenvalues, and you know how the system leaves them, how fast, and in which direction. We are developing methods that recover them from measured data alone.</p>
+   <p>To test such a method you need real, noisy measurements from a system whose true answer is known. This board is built to be that system.</p>
+   <p class="fine">Design review, v1.1, December 2026. Laid out, DRC-clean, ordered: five assembled boards.</p>
+  </div>
+  <img src="render-iso.png" alt="3D render of the 100 by 70 mm board: Pico 2 module on the left, op-amps, analog switches and precision resistors on the right, 10-pin test header along the bottom edge">
+ </div>
+ <div class="in kf">
+  <div><b>37 Hz</b><span>the chaos spirals around its unstable point</span></div>
+  <div><b>25 s⁻¹</b><span>how fast it spirals out: the number to recover</span></div>
+  <div><b>±0.7 %</b><span>how well we'll know that number, once the board calibrates itself</span></div>
+  <div><b>8</b><span>settings, switched by firmware for unattended runs</span></div>
+ </div>
+</header>
+
+<nav><div class="scroll"><a href="#why">Why hardware</a><a href="#circuit">Circuit</a><a href="#analysis">Analysis</a><a href="#pcb">PCB</a><a href="https://claude.ai/artifact/4NWv39HGUXSpTEJS189Q8z">Bench guide</a><a href="#next">Next steps</a><a href="#review">Review questions</a></div></nav>
+
+<section class="band" id="why"><div class="in two">
+ <div>
+  <h2>Why build hardware at all</h2>
+  <p>Simulations come with exact answers, but they are too clean. A method that works on a simulation can fail on real data. Real-world records such as climate data are messy enough, but nobody knows their true fixed points, so there is nothing to score against.</p>
+  <p>A circuit sits in between. It has real noise, drift, ADC quantization and analog imperfections. Its equations, though, are set by resistors and capacitors we can measure. So the true answer comes with an honest error bar.</p>
+  <p><b>What we hope to achieve:</b> an open benchmark, hardware plus recorded data, where fixed-point methods are scored on two things. The first is whether they get the eigenvalues right. The second is whether the uncertainty they claim is honest.</p>
+ </div>
+ <div>
+  <div class="eq">x‴ = −A x″ − x′ + |x| − 1</div>
+  <p>That is the whole system: a third-order ("jerk") equation, linear except for one absolute value. It has an unstable fixed point at x = −1. Trajectories spiral away from it and are thrown back by the |x| fold, over and over: that is the chaos.</p>
+  <p>Close to that point the equation is exactly linear, so its eigenvalues follow directly from the part values. One knob, A, is set by a resistor. An analog mux picks one of eight, which moves the circuit through chaotic and periodic behavior.</p>
+ </div>
+</div>
+ <figure class="in" style="margin-top:28px"><img src="fig-waveform.png" alt="Left: the X and y voltages oscillating irregularly over 400 ms. Right: the same signals plotted as X against Z, tracing a folded attractor around the unstable fixed point at −1 V">
+  <figcaption><b>One signal, two views.</b> Left: two of the voltages the Pico records, plotted against time. The motion looks irregular, and it never repeats. Right: the same voltages plotted against each other (x against its second derivative) instead of against time. The irregular wiggles trace out a structure, the attractor. It winds around the unstable fixed point at −1 V that the methods have to find. A method sees only the left-hand kind of data and has to reconstruct the right-hand picture, plus the eigenvalues at that point. From a SPICE simulation of the full circuit.</figcaption></figure>
+</section>
+
+<section class="band" id="circuit" style="background:var(--card)"><div class="in">
+ <h2>The circuit in one picture</h2>
+ <p class="lede">Three op-amp integrators in a loop compute x, its derivative and its second derivative. A precision rectifier adds the |x| fold. The mux sets A. A Raspberry Pi Pico 2 on the board records X, Y and Z and drives the switches.</p>
+ <div class="sch"><svg id="core" viewBox="20 40 1160 420" role="img" aria-label="Core schematic: three inverting integrators in a loop, an inverter, a precision half-wave rectifier, and the summing node of the first integrator with five input resistors"></svg></div>
+ <p style="margin-top:16px">Two details make the "known answer" claim work. The <b>calibration switches</b> let the board measure each integrator's time constant itself, and a <b>reset switch</b> starts every run from the same state. The whole design uses 0.1 % resistors and 1 % C0G capacitors. <a href="schematic.svg">Full KiCad schematic (SVG)</a>.</p>
+</div></section>
+
+<section class="band" id="analysis"><div class="in">
+ <h2>Why the part-level analysis matters</h2>
+ <p class="lede">The board's job is to hand us the true eigenvalues. Every resistor and capacitor tolerance becomes an error bar on that truth. So before ordering, we analyzed the circuit the way it will be used. Four questions:</p>
+ <div class="find">
+  <div><h3>Does the real circuit follow the equation?</h3><p>Yes. A SPICE simulation of the complete netlist, with realistic op-amps and diodes, reproduces the chaotic attractor and its unstable point at −1.00 V (the figure above).</p></div>
+  <div><h3>Which parts matter most?</h3><p>The spiral-out rate is the delicate number. A 1 % error in any of three parts moves it about 2 %. Everything else is damped.</p></div>
+  <div><h3>How well do we know the answer?</h3><p>A Monte Carlo of 4000 virtual boards, each built from random parts within tolerance. Datasheet caps alone leave a ±2–3 % uncertainty. Once the board measures its own time constants, that drops to about ±0.7 %.</p></div>
+  <div><h3>Will every board be chaotic?</h3><p>Not on every setting. A second Monte Carlo showed tolerances flipping settings between chaotic and periodic, so two settings were moved into the robust part of the chaotic band. Three settings are now chaotic on 95–97 % of virtual boards. The others give periodic data, which is useful too.</p></div>
+ </div>
+
+
+ <div>
+  <figure><img src="fig-truth.png" alt="Bars showing the 95 percent uncertainty on each eigenvalue for each setting, with datasheet tolerances and after calibration">
+   <figcaption>How well the true eigenvalues are known, setting by setting. Light bars use datasheet tolerances; dark bars assume the board's self-calibration. The middle bar of each group is the spiral-out rate.</figcaption></figure>
+  <figure><img src="fig-chaos-mc.png" alt="Stacked bars of chaotic, periodic and escaping boards for each of the eight settings">
+   <figcaption>150 virtual boards per setting. Settings 0, 4 and 6 are reliably chaotic. Setting 7 is the periodic reference.</figcaption></figure>
+ </div>
+
+ <details>
+  <summary>More detail, for the curious</summary>
+  <p>The truth model is component-level. It uses each integrator's own RC product, the two resistor ratios, the analog-switch on-resistance and the op-amp offsets. The offsets move the fixed point by a few millivolts but leave the eigenvalues alone. Every switch sits at the op-amp's virtual ground, so its on-resistance doesn't vary with the signal.</p>
+  <figure><img src="fig-sensitivity.png" alt="Tornado charts of the percent change in each eigenvalue per one percent change in each component"><figcaption>Sensitivity of each eigenvalue to each part. The spiral-out rate (middle) is the one that amplifies errors.</figcaption></figure>
+  <figure><img src="fig-bifurcation.png" alt="Bifurcation diagram of x maxima versus A with the eight settings marked"><figcaption>Bifurcation diagram of the ideal circuit, with the eight mux settings marked. The chaotic band runs from about A = 0.565 to 0.64 and has periodic windows inside it.</figcaption></figure>
+ </details>
+</div></section>
+
+<section class="band" id="pcb" style="background:var(--card)"><div class="in">
+ <h2>PCB: small, quiet and built to be assembled</h2>
+ <p>The board is 100 × 70 mm with four layers. An inner layer is a solid ground plane under all of the analog circuitry. The noisy charge-pump supply sits in a far corner, about 4 cm from the integrators. JLCPCB assembles every surface-mount part, and the Pico 2 plugs into hand-soldered sockets. Design-rule check: 0 errors. Before ordering, the calibration and reset switches were moved right next to the integrators and the board was re-routed. That halved the copper on the most sensitive node, the first integrator's input, from 228 mm to 116 mm.</p>
+ <div class="viewer">
+  <div class="layers"><svg id="lv" viewBox="97 96 106 76" aria-label="Stacked PCB layer artwork"></svg></div>
+  <div class="chk" id="lchk"></div>
+ </div>
+ <p id="lstat" class="mono" style="font-size:13px;color:var(--mute);margin-top:8px"></p>
+ <div class="renders" style="margin-top:20px">
+  <figure style="margin:0"><img src="render-top.png" alt="Top view render of the board"><figcaption>Top.</figcaption></figure>
+  <figure style="margin:0"><img src="render-bottom.png" alt="Bottom view render of the board"><figcaption>Bottom.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="bench"><div class="in">
+ <h2>On the bench</h2>
+ <p>How to wire the board to a laptop, scope and meter, the voltages to expect on the test header, a first power-up checklist, and the data-collection sequence: <a href="https://claude.ai/artifact/4NWv39HGUXSpTEJS189Q8z"><b>Chaotic Jerk Circuit bench guide</b></a>.</p>
+</div></section>
+<section class="band" id="next" style="background:var(--card)"><div class="in">
+ <h2>Next steps</h2>
+ <ol class="todo">
+  <li>Order five fully assembled boards, so the boards can be checked against each other and the benchmark can report board-to-board spread.</li>
+  <li>Write the Pico 2 firmware: stream the three voltages over USB, and drive the setting, calibration and reset switches.</li>
+  <li>Show on the bench that self-calibration really pins the time constants. Every "calibrated" error bar above depends on it.</li>
+  <li>Record the data, and publish hardware and data openly (CERN-OHL-S and MIT).</li>
+ </ol>
+</div></section>
+
+<section class="band" id="review"><div class="in">
+ <h2>Where a second pair of EE eyes would help most</h2>
+ <ol class="todo">
+  <li><b>Noise and supplies.</b> Is a charge-pump negative rail, kept about 4 cm from the integrators over a solid ground plane, quiet enough for signals of a few volts at about 37 Hz? Or should it be a linear regulator?</li>
+  <li><b>Self-calibration.</b> The plan is to switch the integrator inputs to a reference and fit the voltage ramps to get each RC product to about 0.2 %. Is that realistic with the Pico's built-in ADC?</li>
+  <li><b>Op-amp choice.</b> OPA4171 on +5 / −3.9 V. Any reason to prefer something else for 100 kΩ / 47 nF integrators?</li>
+  <li><b>Anything that looks wrong.</b> Layout, grounding, protection on the ADC inputs.</li>
+ </ol>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p>Schematic, layout and fab files are generated by script in KiCad 9. The figures come from a SPICE simulation, a component-level eigenvalue model and Monte Carlo runs, all done 2026-12-14.</p>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+// ---------- core schematic ----------
+const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2"/>`;
+const res=(x1,x2,y,lab)=>{const m=(x1+x2)/2;return L(x1,y,m-20,y)+`<rect class="r" x="${m-20}" y="${y-7}" width="40" height="14"/>`+L(m+20,y,x2,y)+T(m,y-12,lab,'mid sm')};
+const cap=(x1,x2,y,lab)=>{const m=(x1+x2)/2;return L(x1,y,m-5,y)+L(m-5,y-13,m-5,y+13)+L(m+5,y-13,m+5,y+13)+L(m+5,y,x2,y)+T(m,y-19,lab,'mid sm')};
+const gnd=(x,y)=>L(x,y,x-14,y)+L(x-14,y,x-14,y+12)+L(x-23,y+12,x-5,y+12)+L(x-19,y+16,x-9,y+16)+L(x-16,y+20,x-12,y+20);
+const amp=(x,y,ref)=>`<path class="a" d="M${x} ${y-36}L${x+72} ${y}L${x} ${y+36}Z"/>`+T(x+6,y-13,'−','sm')+T(x+6,y+23,'+','sm')+T(x+20,y+5,ref,'sm')+gnd(x,y+18);
+const flag=(x,y,s,side)=>`<g class="f">${T(side=='l'?x-6:x+6,y+5,s,side=='l'?'end':'')}</g>`;
+function stage(x,y,ref,inName,R,fb,out,isRes){const n=x-26;
+ return (inName?flag(x-176,y-18,inName,'l'):'')+res(x-176,n,y-18,R)+L(n,y-18,x,y-18)+dot(n,y-18)+L(n,y-18,n,y-72)
+  +(isRes?res(n,x+92,y-72,fb):cap(n,x+92,y-72,fb))+L(x+92,y-72,x+92,y)+L(x+72,y,x+132,y)+dot(x+92,y)+flag(x+132,y,out,'r')+amp(x,y,ref)}
+let s='';
+// U1a with five inputs on a bus
+{const x=300,y=150,b=262;
+ s+=L(b,y-72,b,y+110)+L(b,y-18,x,y-18)+dot(b,y-18)+cap(b,x+92,y-72,'C1 47n C0G 1%')+L(x+92,y-72,x+92,y)+L(x+72,y,x+132,y)+dot(x+92,y)+flag(x+132,y,'Z','r')+amp(x,y,'U1a');
+ [['Z','R_A 8 × 0.1 % (74HC4051)',-18],['YP','R1 100k',14],['X','R2 100k',46],['HW','R3 49.9k',78],['VREF 2.5 V','R4 249k',110]].forEach(([n,r,dy],i)=>{s+=flag(96,y+dy,n,'l')+res(96,b,y+dy,r)+(i?dot(b,y+dy):'')});
+ s+=T(b-6,y+138,'N1 (virtual ground)','end sm note');}
+s+=L(432,150,444,150)+L(444,150,444,132)+stage(620,150,'U1b',null,'R5 100k','C2 47n C0G 1%','YM');
+s+=L(752,150,764,150)+L(764,150,764,132)+stage(940,150,'U1c',null,'R6 100k','C3 47n C0G 1%','X');
+s+=stage(300,390,'U1d','YM','R7 10k','R8 10k','YP',true);
+s+=stage(690,390,'U2a','X','R9 10k','R10 10k + 2× 1N4148W','HW = −max(X,0)',true);
+s+=`<rect x="930" y="330" width="245" height="96" rx="3" style="fill:none;stroke:var(--mute);stroke-dasharray:4 3"/>`+T(942,354,'U2b–d: X, YM, Z → 1.65 V − 0.5·v','sm')+T(942,376,'1 kΩ + BAT54S clamp, 4.7 nF','sm')+T(942,398,'→ Pico 2 ADC0, ADC1, ADC2','sm')+T(942,418,'(≈ 50–100 kS/s per channel)','sm note');
+document.getElementById('core').innerHTML=s;
+
+// ---------- layer viewer ----------
+const LAY=[['B_Cu','B.Cu (bottom signal + GND pour)','#4f86c6',.75,false],['In2_Cu','In2.Cu (inner signal)','#d1a640',.85,true],['In1_Cu','In1.Cu (GND plane)','#7d8f86',.55,false],['F_Cu','F.Cu (top signal + GND pour)','#d4703a',.7,false],['F_Silkscreen','F.Silkscreen','#f2f2ee',1,true],['Edge_Cuts','Edge cuts','#ffe08a',1,true]];
+const lv=document.getElementById('lv'),lc=document.getElementById('lchk'),st=document.getElementById('lstat');
+lv.innerHTML=`<rect x="97" y="96" width="106" height="76" fill="#0a2418"/>`+LAY.map(l=>`<g id="g-${l[0]}" style="color:${l[2]};opacity:${l[3]}${l[4]?'':';display:none'}"></g>`).join('');
+lc.innerHTML=LAY.map(l=>`<label><input type="checkbox" id="c-${l[0]}" ${l[4]?'checked':''}><span class="sw" style="background:${l[2]}"></span>${l[1]}</label>`).join('');
+LAY.forEach(l=>document.getElementById('c-'+l[0]).addEventListener('change',e=>{document.getElementById('g-'+l[0]).style.display=e.target.checked?'':'none'}));
+let got=0,bytes=0;st.textContent='Loading layers…';
+LAY.forEach(l=>fetch('layers/'+l[0]+'.svg').then(r=>r.text()).then(t=>{document.getElementById('g-'+l[0]).innerHTML=t;got++;bytes+=t.length;st.textContent=got<LAY.length?`Loading layers… ${got}/${LAY.length} (${(bytes/1e6).toFixed(1)} MB)`:'Board outline 100 × 70 mm. Inner signal layer shown; turn on F.Cu or B.Cu to see the GND pours.'}).catch(()=>{st.textContent='Could not load layer '+l[0]}));
+
+}
+</script>
+</body>
+</html>

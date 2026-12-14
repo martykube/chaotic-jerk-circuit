@@ -71,13 +71,15 @@ at('U1', 60.0, 31.0, 90)
 grid(['C1', 'C2', 'C3'], 51.0, 40.0, 3, dx=5.5)
 grid(['R4', 'R1', 'R2', 'R3', 'R5', 'R6', 'R7', 'R8', 'C4', 'C5'], 50.0, 19.0, 5, dx=4.2, dy=3.0)
 # --- A-select mux (right)
-at('U3', 84.0, 31.0, 90)
-ra = ['RA0', 'RA1', 'RB1', 'RA2', 'RB2', 'RA3', 'RB3', 'RA4', 'RA5', 'RB5', 'RA6', 'RB6', 'RA7']
+at('U3', 75.0, 31.0, 90)
+ra = ['RA0', 'RB0', 'RA1', 'RB1', 'RA2', 'RB2', 'RA3', 'RB3', 'RA4', 'RA5', 'RB5', 'RA6', 'RB6', 'RA7']
 grid(ra, 70.0, 4.0, 5, dx=4.2, dy=3.0)
-grid(['C6', 'C7'], 77.0, 40.0, 2, dx=3.6)
+grid(['C6', 'C7'], 73.0, 37.5, 2, dx=3.6)
 # --- CAL / RST switches (bottom middle), near integrator sum nodes
-at('U6', 52.0, 54.0, 90); at('U7', 70.0, 54.0, 90)
-grid(['C20', 'C21', 'C22', 'C23', 'R26', 'R27', 'R28'], 78.0, 51.0, 3, dx=4.2, dy=3.0)
+# U6 (CAL) next to R1-R3, U7 (RST) right under C1-C3: keeps the summing nodes N1-N3 short
+at('U6', 59.0, 12.0, 90); at('U7', 60.0, 47.5, 90)
+grid(['C20', 'C21'], 66.5, 12.0, 1, dy=2.5); grid(['C22', 'C23'], 67.0, 46.0, 1, dy=3.0)
+grid(['R26', 'R27', 'R28'], 78.0, 51.0, 3, dx=4.2, dy=3.0)
 # --- test header along the bottom edge, holes in corners
 at('J1', 30.0, 66.0, 90)
 for r, (x, y) in zip(['H1', 'H2', 'H3', 'H4'], [(96.5, 3.5), (96.5, 66.5), (3.5, 66.5), (60.0, 3.5)]):
@@ -110,6 +112,15 @@ def zone(layer, netname, prio=0):
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     b.Add(z); return z
 zone(pcbnew.In1_Cu, '/GND')
+
+# --- 1 mm keep-out strip for tracks and vias along every edge (the router otherwise hugs the edge)
+ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)]
+for x1, y1, x2, y2 in [(0, 0, W, 1.0), (0, H - 1.0, W, H), (0, 0, 1.0, H), (W - 1.0, 0, W, H)]:
+    k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetLayerSet(ls)
+    k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowCopperPour(False); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False)
+    o = k.Outline(); o.NewOutline()
+    for x, y in [(x1, y1), (x2, y1), (x2, y2), (x1, y2)]: o.Append(MM(X0 + x), MM(Y0 + y))
+    b.Add(k)
 
 
 # --- pre-route (locked): VBUS into U4 pad 6 (0.5 mm pitch WSON) via a 0.2 mm stub and a via; router does the rest

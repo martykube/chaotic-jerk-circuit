@@ -106,3 +106,18 @@ Behavioral op-amps (gain 1e5, GBW 3 MHz, output clamp ±4.6 V), 1N4148 model, th
 | MCU/ADC | Raspberry Pi Pico 2 module on headers | (hand-solder) | ~$5 | |
 
 Total parts per board are roughly $10–15 plus the Pico. Five PCBs + 2 assembled: expect about $40–70 plus shipping.
+
+## 10. Decisions and findings (2026-12-14, design-doc pass)
+
+- **Order 5 boards, all 5 JLC-assembled** (was 2 of 5).
+- **Pico 2 on socket strips, hand-soldered by Marty** (not JLC THT assembly). JLC assembles SMT only.
+- Design doc for outside readers: `doc/site/` (published as a private claude.ai artifact). Scripts: `doc/analysis.py` (sensitivity, truth MC, chaos MC, bifurcation), `doc/spice_v1.py` (ngspice at v1 values), `doc/pcb_metrics.py`, `doc/prep_site.py`.
+- Findings: Re λc has ~2 %/% sensitivity to C3, R6, R2 (others ≤ 0.6 %/%); with 1 % caps the 95 % truth band on Re λc is ±2.3–3.4 %, about ±0.7 % if CAL pins RC to 0.2 %. Chaos MC (150 boards): ch4 95 % chaotic, ch1/ch2 ~70–77 %, ch0 2 % escape, ch6/ch7 never chaotic, so consider moving ch0 and ch6 into 0.60–0.64. N1 autorouted 106 mm / 7 vias, so hand-route N1–N3 before ordering. Sheet note for V0 is stale (it is 2.5 V × 100k/249k = 1.004 V); "−5V" net is −3.9 V.
+
+## 11. v1.1 for ordering (2026-12-14)
+
+- Mux channels 0 and 6 retuned into the robust chaotic band: ch0 = 160k + 5.1k (A = 0.605), ch6 = 160k + 2k (A = 0.617). Monte Carlo (150 boards): ch0 97 %, ch4 95 %, ch6 97 % chaotic; no channel escapes.
+- U6 (CAL) moved next to R1-R3, U7 (RST) under C1-C3, U3 (mux) 9 mm closer to U1. N1 + CAL legs: 228 mm -> 116 mm of copper.
+- 1 mm track/via keep-out along all board edges (the router had hugged the top edge).
+- DRC: 0 errors, 0 unconnected (15 silkscreen warnings). ERC: 0 errors. Sheet notes fixed (V0 = 1.004 V; -5V net is -3.9 V). Rev v1.1.
+- Order: 5 boards, all 5 assembled.

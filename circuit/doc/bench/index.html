@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaotic Jerk Circuit bench guide</title>
+<meta name="claude:search" content="Bench guide for the Chaotic Jerk Circuit board: how to wire it to a laptop, scope and multimeter, the test-header pinout with expected voltages, a first power-up checklist, and the data-collection sequence. Reads like a lab procedure or bring-up checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1311);--ink:light-dark(#17201b,#e7ebe8);--mute:light-dark(#56615b,#9eaaa3);--line:light-dark(#dde3df,#28312c);--card:light-dark(#f3f6f4,#171e1a);--cop:light-dark(#b0521f,#e58d5b);--mask:#0d3825;--maskink:#eaf3ee;--hole:#0a2418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 8px;font-weight:600}
+h3{font-size:19px;margin:30px 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:72ch}
+a{color:var(--cop)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.hero{background:var(--mask);color:var(--maskink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero p{color:#c9dcd1;font-size:18px}
+.hero img{width:100%;height:auto;display:block}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2b5a43;margin-top:26px;border:1px solid #2b5a43}
+.kf div{background:var(--mask);padding:12px 14px}
+.kf b{display:block;font-size:30px;line-height:1.1;color:#f2a57a;font-weight:600}
+.kf span{font-size:13.5px;color:#b9cfc2}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:22px;max-width:1180px;margin:0 auto;padding:12px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--cop)}
+.lede{font-size:18px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.eq{background:var(--card);border-left:3px solid var(--cop);padding:14px 18px;margin:16px 0;font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.7;overflow-x:auto;white-space:pre}
+figure{margin:22px 0}
+figure img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;max-width:90ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}
+.bar{display:flex;height:14px;width:120px;border-radius:2px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.find div{background:var(--card);padding:16px 18px}
+.find h3{margin:0 0 6px;font-size:17px}
+.find p{font-size:15px;margin:0}
+.sch{background:var(--card);border:1px solid var(--line);padding:10px;overflow-x:auto}
+.sch svg{display:block;min-width:820px;width:100%;height:auto}
+.sch line,.sch path.w{stroke:var(--ink);stroke-width:1.6;fill:none}
+.sch .a{fill:var(--bg);stroke:var(--ink);stroke-width:1.8}
+.sch .r{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.sch text{fill:var(--ink);font:13px "IBM Plex Sans",sans-serif}
+.sch text.sm{font-size:11.5px}.sch text.mid{text-anchor:middle}.sch text.end{text-anchor:end}
+.sch .f text{fill:var(--cop);font-weight:600;font-size:13.5px}
+.sch circle{fill:var(--ink)}
+.sch .note{fill:var(--mute)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.layers{background:#0a2418;border:1px solid var(--line)}
+.layers svg{display:block;width:100%;height:auto}
+.chk label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--cop)}
+.sw{width:16px;height:16px;border-radius:2px;flex:none}
+.renders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.renders img{width:100%;display:block;border:1px solid var(--line)}
+model-viewer{width:100%;height:min(70vh,620px);background:radial-gradient(#22402f,#0a1a12);display:block}
+.mvwrap{position:relative;border:1px solid var(--line)}
+.mvcover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#eaf3ee;padding:20px}
+.mvcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.45}
+button{font:600 16px "IBM Plex Sans",sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:3px;background:#e58d5b;color:#14100d;cursor:pointer;position:relative}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e58d5b;outline-offset:2px}
+.prog{position:relative;margin-top:10px;font-size:14px}
+ol.todo{padding-left:22px;max-width:80ch}ol.todo li{margin-bottom:10px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:2px;background:var(--card);color:var(--mute);border:1px solid var(--line);margin-left:6px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.eq{font-size:14px}@media(max-width:860px){.hero .top,.two,.viewer,.renders{grid-template-columns:minmax(0,1fr)}.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hero .sub{font-size:clamp(20px,2.4vw,26px);color:#f2a57a;margin:-4px 0 18px;line-height:1.25}
+.hero .fine{font-size:15px;color:#9fbcab}
+.eq{font-size:clamp(17px,2.2vw,22px);text-align:center}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center}
+.two figure{margin:10px 0}
+.bench svg{min-width:760px}
+.bench .dev{fill:var(--card);stroke:var(--ink);stroke-width:1.6}.bench .scr{fill:#10261b}
+.bench .pcb{fill:#1f4a32;stroke:#0d2a1c;stroke-width:2}.bench .pico{fill:#2fa45a;stroke:#17643a}.bench .usbc{fill:#d9d9d9}
+.bench .blk{fill:#163a27;stroke:#5c8f72;stroke-dasharray:4 3}.bench .hdr{fill:#111}.bench .pins circle{fill:#d9b44a}
+.bench text.lt{fill:#eaf3ee}.bench text.lt2{fill:#9fc3ad}.bench text.xs{font-size:11px}
+.bench .usb{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round}
+.bench .w1,.bench .w2,.bench .w3,.bench .wg,.bench .wm{fill:none;stroke-width:2.4}
+.bench .w1{stroke:#c0612b}.bench .w2{stroke:#0d7680}.bench .w3{stroke:#b98a14}.bench .wg{stroke:var(--ink);stroke-dasharray:6 4}.bench .wm{stroke:#c8102e}
+.bench .trace{fill:none;stroke:#7fe0a5;stroke-width:2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.steps div{background:var(--bg);padding:14px 16px}.steps b{color:var(--cop);font-size:16px}.steps p{font-size:14.5px;margin:6px 0 0}
+.fine2{font-size:14.5px;color:var(--mute);margin-top:14px}
+ul{max-width:80ch;padding-left:22px}ul li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+ <h1>Chaotic Jerk Circuit: on the bench</h1>
+ <p class="sub">Wiring it up, checking it works, and taking data</p>
+ <p>The board needs only a USB cable. It powers itself from the Pico 2, and the Pico streams the data. The scope and the meter are for bring-up and spot checks. <a href="https://claude.ai/artifact/LrUiGVEjKzg7xrUKaEBqaF" style="color:#f2a57a">Design review of the board</a>.</p>
+</div></header>
+<section class="band"><div class="in">
+ <div class="sch bench"><svg viewBox="0 0 1000 495" role="img" aria-label="Bench wiring: a laptop connects by USB to the Pico 2 on the board; scope probes on test header J1 pins 1 to 3 with ground on pin 9; a multimeter on J1 pins 6 to 8 and 10">
+  <!-- laptop -->
+  <rect x="40" y="120" width="190" height="125" rx="6" class="dev"/><rect x="52" y="132" width="166" height="101" class="scr"/>
+  <path d="M20 255h230l-14 22H34z" class="dev"/>
+  <text x="135" y="178" class="mid sm lt">capture.py</text><text x="135" y="198" class="mid sm lt">one file per run</text>
+  <text x="135" y="305" class="mid">Laptop</text><text x="135" y="324" class="mid sm note">on battery for first light</text>
+  <!-- usb -->
+  <path d="M250 262 C 320 262, 300 95, 391 95 L391 122" class="usb"/><text x="262" y="122" class="sm">USB</text><text x="262" y="138" class="sm note">power + data</text>
+  <!-- board -->
+  <rect x="340" y="110" width="420" height="300" rx="4" class="pcb"/>
+  <rect x="356" y="130" width="70" height="230" rx="3" class="pico"/><rect x="372" y="122" width="38" height="16" class="usbc"/>
+  <text x="391" y="250" class="mid sm lt" transform="rotate(-90 391 250)">Pico 2 in sockets</text>
+  <rect x="460" y="150" width="120" height="70" class="blk"/><text x="520" y="182" class="mid sm lt">jerk core</text><text x="520" y="200" class="mid sm lt2">U1 · U2</text>
+  <rect x="610" y="150" width="120" height="70" class="blk"/><text x="670" y="182" class="mid sm lt">A select</text><text x="670" y="200" class="mid sm lt2">U3 · 8 ch</text>
+  <rect x="460" y="245" width="270" height="50" class="blk"/><text x="595" y="275" class="mid sm lt">CAL · RST switches (U6, U7)</text>
+  <!-- J1 -->
+  <rect x="470" y="372" width="190" height="22" class="hdr"/>
+  <g class="pins"><circle cx="480" cy="383" r="5"/><circle cx="499" cy="383" r="5"/><circle cx="518" cy="383" r="5"/><circle cx="537" cy="383" r="5"/><circle cx="556" cy="383" r="5"/><circle cx="575" cy="383" r="5"/><circle cx="594" cy="383" r="5"/><circle cx="613" cy="383" r="5"/><circle cx="632" cy="383" r="5"/><circle cx="651" cy="383" r="5"/></g>
+  <text x="480" y="365" class="mid xs lt">1</text><text x="651" y="365" class="mid xs lt">10</text><text x="680" y="388" class="sm lt">J1</text>
+  <!-- probes -->
+  <path d="M480 388 V440 H780 V180 H820" class="w1"/><path d="M499 388 V430 H790 V215 H820" class="w2"/><path d="M518 388 V420 H800 V250 H820" class="w3"/>
+  <path d="M632 388 V410 H810 V285 H820" class="wg"/>
+  <!-- scope -->
+  <rect x="820" y="130" width="160" height="190" rx="6" class="dev"/><rect x="832" y="142" width="136" height="80" class="scr"/>
+  <path d="M846 205 C 870 150, 880 230, 900 170 S 940 210, 955 160" class="trace"/>
+  <text x="900" y="246" class="mid sm">CH1 X · CH2 YM</text><text x="900" y="264" class="mid sm">CH3 Z · gnd pin 9</text><text x="900" y="290" class="mid sm note">XY mode: CH1 vs CH3</text>
+  <text x="900" y="345" class="mid">Scope</text><text x="900" y="364" class="mid sm note">optional, bring-up</text>
+  <!-- meter -->
+  <rect x="300" y="420" width="120" height="44" rx="6" class="dev"/><text x="360" y="447" class="mid sm">DMM</text>
+  <path d="M420 440 H575 V388" class="wm"/><path d="M420 452 H651 V392" class="wg"/>
+  <text x="360" y="484" class="mid xs note">pins 6, 7, 8 vs pin 10</text>
+ </svg></div>
+
+
+ <div class="two" style="margin-top:26px">
+  <div>
+   <h3>Test header J1</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Pin</th><th class="l">Signal</th><th class="l">What you should see</th></tr></thead><tbody>
+    <tr><td>1</td><td class="l">X</td><td class="l">chaotic, −2.5 to +1.3 V</td></tr>
+    <tr><td>2</td><td class="l">YM (= −y)</td><td class="l">chaotic, about ±2 V</td></tr>
+    <tr><td>3</td><td class="l">Z</td><td class="l">chaotic, about ±1.9 V</td></tr>
+    <tr><td>4</td><td class="l">YP (= +y)</td><td class="l">mirror image of pin 2</td></tr>
+    <tr><td>5</td><td class="l">HW = −max(X, 0)</td><td class="l">0 V, with negative pulses</td></tr>
+    <tr><td>6</td><td class="l">VREF</td><td class="l">2.500 V (±2.5 mV)</td></tr>
+    <tr><td>7</td><td class="l">+5VA</td><td class="l">4.8–5.1 V (USB)</td></tr>
+    <tr><td>8</td><td class="l">"−5V" rail</td><td class="l">−3.9 V (±0.1 V)</td></tr>
+    <tr><td>9, 10</td><td class="l">GND</td><td class="l">scope and meter ground</td></tr>
+   </tbody></table></div>
+  </div>
+  <div>
+   <h3>First power-up</h3>
+   <ol class="todo">
+    <li><b>Look before plugging in.</b> The Pico 2 sits in its sockets with its USB connector at the top edge. Write a board number on each board.</li>
+    <li><b>Plug in USB</b> with the laptop on battery, then meter J1 pins 6, 7 and 8 against pin 10. If any rail is off, unplug before going further.</li>
+    <li><b>Scope pin 1.</b> X should oscillate irregularly at about 30–35 peaks per second, never repeating. With no firmware loaded the mux setting is random, so you might see a periodic orbit instead. Both mean the core works.</li>
+    <li><b>Switch to XY mode,</b> CH1 (X) against CH3 (Z). The attractor from the <a href="https://claude.ai/artifact/LrUiGVEjKzg7xrUKaEBqaF#why">design review</a> draws itself on the screen.</li>
+   </ol>
+  </div>
+ </div>
+
+ <h3>Collecting data</h3>
+ <div class="steps">
+  <div><b>1 · Calibrate</b><p>Firmware raises CAL and AOFF, then releases RST. Each integrator ramps from zero on the 2.5 V reference alone. Fitting the three ramps gives each RC product. Repeat 10 times, at 50 kS/s.</p></div>
+  <div><b>2 · Pick a setting</b><p>Firmware sets the mux (GP2–4) to one of the 8 A values and drops CAL and AOFF.</p></div>
+  <div><b>3 · Reset and release</b><p>RST shorts the three integrator caps. Releasing it starts every run from the same state. The first 2 s are discarded as start-up transient.</p></div>
+  <div><b>4 · Record</b><p>X, YM and Z, 60 s at 5 kS/s per channel: about 2,200 trips around the attractor, 135 samples each. Each run is saved as one file with board, setting, rates and time.</p></div>
+  <div><b>5 · Repeat</b><p>5 runs × 8 settings, plus calibration, is about 45 minutes per board, unattended. Do all five boards.</p></div>
+ </div>
+ <p style="margin-top:16px">Two details that make bench life easier:</p>
+ <ul>
+  <li><b>ADC errors don't matter to the eigenvalues.</b> The Pico's ADC gain and offset errors only rescale and shift the recorded coordinates. Eigenvalues don't change under that kind of change of coordinates. What does matter is the time base, and that comes from the Pico's crystal (tens of ppm).</li>
+  <li><b>Warm-up:</b> give each board about 10 minutes powered before calibrating, and note the room temperature in the run log.</li>
+ </ul>
+ <p class="fine2">Status: the Pico 2 firmware (DMA ADC streaming, switch control) and the laptop capture script are next to write. The sequence above is their spec.</p>
+
+</div></section>
+<footer class="band"><div class="in"><p>Companion to the Chaotic Jerk Circuit design review. Voltages and ranges come from the SPICE simulation of the v1.1 netlist.</p></div></footer>
+</body>
+</html>
