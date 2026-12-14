@@ -47,33 +47,39 @@ def T(x, y, s, size=2.0): texts.append((x, y, s, size))
 R0603 = 'Resistor_SMD:R_0603_1608Metric'; C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'; C1206 = 'Capacitor_SMD:C_1206_3216Metric'
 SO14 = 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'; SO16 = 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
-def R(ref, x, y, val, a, b, lcsc='', tol='0.1%'): P(ref, 'Device', 'R', x, y, f'{val} {tol}', R0603, {'1': a, '2': b}, lcsc=lcsc)
-def C(ref, x, y, val, a, b, fp=C0603, lcsc=''): P(ref, 'Device', 'C', x, y, val, fp, {'1': a, '2': b}, lcsc=lcsc)
+LCSC = {'100k 0.1%': 'C122538', '49.9k 0.1%': 'C705780', '249k 0.1%': 'C705752', '178k 0.1%': 'C2441185', '160k 0.1%': 'C2692871',
+  '120k 0.1%': 'C136959', '75k 0.1%': 'C723587', '71.5k 0.1%': 'C278547', '68.1k 0.1%': 'C861521', '54.9k 0.1%': 'C728593', '51.1k 0.1%': 'C849796',
+  '10k 0.1%': 'C95204', '20k 0.1%': 'C328424', '4.7k 1%': 'C23162', '15k 1%': 'C177614', '11.8k 1%': 'C22861', '1k 1%': 'C21190', '220k 1%': 'C22961', '100k 1%': 'C25803',
+  '0R ': 'C21189', '100n': 'C14663', '4.7n': 'C343870', '1u': 'C91186', '4.7u': 'C7472969', '10u': 'C15850'}
+def R(ref, x, y, val, a, b, lcsc='', tol='0.1%'): P(ref, 'Device', 'R', x, y, f'{val} {tol}', R0603, {'1': a, '2': b}, lcsc=lcsc or LCSC.get(f'{val} {tol}', 'TBD'))
+def C(ref, x, y, val, a, b, fp=C0603, lcsc=''): P(ref, 'Device', 'C', x, y, val, fp, {'1': a, '2': b}, lcsc=lcsc or LCSC.get(val, 'TBD'))
 OPA = dict(lib='Amplifier_Operational', name='TL074')
 
 # ---------------- core: three integrators + inverter (U1) ----------------
-T(20, 20, 'Jerk core:  dz/dt = -(1/RC)[A z + y + x - 2 max(x,0) + V0]   =>   x\'\'\' = -A x\'\' - x\' + |x| - 1   (V0 = 1 V unit, RC = 20k x 47n)', 2.2)
+T(20, 20, 'Jerk core:  dz/dt = -(1/RC)[A z + y + x - 2 max(x,0) + V0]   =>   x\'\'\' = -A x\'\' - x\' + |x| - 1   (V0 = 1 V unit, RC = 100k x 47n = 4.7 ms)', 2.2)
 P('U1', **OPA, x=75, y=50, value='OPA4171AIDR', fp=SO14, unit=1, nets={'3': 'GND', '2': 'N1', '1': 'Z'}, lcsc='C46269')
 C('C1', 75, 35, '47n C0G 1%', 'N1', 'Z', C1206, 'C1864482')
-R('R1', 32, 45, '20k', 'YP', 'N1'); R('R2', 42, 45, '20k', 'X', 'N1'); R('R3', 52, 45, '10k', 'HW', 'N1'); R('R4', 22, 45, '49.9k', 'VREF', 'N1')
+R('R1', 32, 45, '100k', 'YP', 'S1'); R('R2', 42, 45, '100k', 'X', 'S2'); R('R3', 52, 45, '49.9k', 'HW', 'S3'); R('R4', 22, 45, '249k', 'VREF', 'N1')
 P('U1', **OPA, x=110, y=50, value='OPA4171AIDR', fp=SO14, unit=2, nets={'5': 'GND', '6': 'N2', '7': 'YM'}, lcsc='C46269')
-C('C2', 110, 35, '47n C0G 1%', 'N2', 'YM', C1206, 'C1864482'); R('R5', 92, 45, '20k', 'Z', 'N2')
+C('C2', 110, 35, '47n C0G 1%', 'N2', 'YM', C1206, 'C1864482'); R('R5', 92, 45, '100k', 'Z', 'N2')
 P('U1', **OPA, x=160, y=50, value='OPA4171AIDR', fp=SO14, unit=3, nets={'10': 'GND', '9': 'N3', '8': 'X'}, lcsc='C46269')
-C('C3', 160, 35, '47n C0G 1%', 'N3', 'X', C1206, 'C1864482'); R('R6', 142, 45, '20k', 'YM', 'N3')
+C('C3', 160, 35, '47n C0G 1%', 'N3', 'X', C1206, 'C1864482'); R('R6', 142, 45, '100k', 'YM', 'N3')
 P('U1', **OPA, x=210, y=50, value='OPA4171AIDR', fp=SO14, unit=4, nets={'12': 'GND', '13': 'N4', '14': 'YP'}, lcsc='C46269')
 R('R7', 192, 45, '10k', 'YM', 'N4'); R('R8', 210, 35, '10k', 'N4', 'YP')
 P('U1', **OPA, x=250, y=50, value='OPA4171AIDR', fp=SO14, unit=5, nets={'4': '+5VA', '11': '-5V'}, lcsc='C46269')
 C('C4', 262, 45, '100n', '+5VA', 'GND'); C('C5', 270, 45, '100n', '-5V', 'GND')
 
 # ---------------- A select: 8 precision resistors + mux (U3) ----------------
-T(20, 85, 'A select: R(A) = 20k/A, Z -> 74HCT4051 -> U1A sum node', 2.0)
-AV = [('35.7k', 0.560), ('35.2k', 0.568), ('34.4k', 0.581), ('33.2k', 0.602), ('32.8k', 0.610), ('32.4k', 0.617), ('31.6k', 0.633), ('24.9k', 0.803)]
-for i, (v, a) in enumerate(AV):
-    R(f'RA{i}', 25 + 14*i, 100, v, 'Z', f'MX{i}')
+T(20, 85, 'A select: R(A) = 100k/A, Z -> 74HC4051 -> U1A sum node (AOFF disables)', 2.0)
+AV = [('178k', None), ('100k', '75k'), ('100k', '71.5k'), ('100k', '68.1k'), ('160k', None), ('100k', '54.9k'), ('100k', '51.1k'), ('120k', None)]
+for i, (va, vb) in enumerate(AV):
+    if vb is None: R(f'RA{i}', 25 + 14*i, 100, va, 'Z', f'MX{i}')
+    else:
+        R(f'RA{i}', 25 + 14*i, 95, va, 'Z', f'MA{i}'); R(f'RB{i}', 25 + 14*i, 108, vb, f'MA{i}', f'MX{i}')
 mx = {'13': 'MX0', '14': 'MX1', '15': 'MX2', '12': 'MX3', '1': 'MX4', '5': 'MX5', '2': 'MX6', '4': 'MX7',
-      '3': 'N1', '11': 'SEL0', '10': 'SEL1', '9': 'SEL2', '6': 'GND', '7': '-5V', '8': 'GND', '16': '+5VA'}
-P('U3', 'Analog_Switch', 'CD4051B', 160, 115, '74HCT4051', SO16, mx, lcsc='TBD')
-C('C6', 185, 100, '100n', '+5VA', 'GND'); C('C7', 195, 100, '100n', '-5V', 'GND')
+      '3': 'N1', '11': 'SEL0', '10': 'SEL1', '9': 'SEL2', '6': 'AOFF', '7': '-5V', '8': 'GND', '16': '3V3'}
+P('U3', 'Analog_Switch', 'CD4051B', 160, 115, '74HC4051', SO16, mx, lcsc='C507180')
+C('C6', 185, 100, '100n', '3V3', 'GND'); C('C7', 195, 100, '100n', '-5V', 'GND')
 
 # ---------------- |x| via precision half-wave (U2A) ----------------
 T(215, 85, '|x| term: HW = -max(X,0), precision half-wave', 2.0)
@@ -106,22 +112,36 @@ R('R21', 95, 235, '15k', 'VREF', 'VB', tol='1%'); R('R22', 95, 255, '11.8k', 'VB
 C('C14', 108, 255, '100n', 'VB', 'GND')
 
 # ---------------- power ----------------
-T(150, 215, 'Power: VBUS -> ferrite -> +5VA; LM27761 -> -5V rail (~ -4.5 V; TODO check FB divider, TI SNVSA85 Eq. 5)', 2.0)
-P('FB1', 'Device', 'FerriteBead', 160, 240, '600R@100MHz', 'Inductor_SMD:L_0805_2012Metric', {'1': 'VBUS', '2': '+5VA'}, lcsc='TBD')
+T(150, 215, 'Power: VBUS -> ferrite -> +5VA; LM27761 -> -5V rail (VOUT = -1.22*(R23+R24)/R24 = -3.9 V, TI SNVSA85 Eq. 5)', 2.0)
+P('FB1', 'Device', 'FerriteBead', 160, 240, '600R@100MHz', 'Inductor_SMD:L_0805_2012Metric', {'1': 'VBUS', '2': '+5VA'}, lcsc='C1017')
 C('C15', 172, 240, '10u', '+5VA', 'GND', C0805)
 P('#FLG1', 'power', 'PWR_FLAG', 180, 232, 'PWR_FLAG', '', {'1': '+5VA'})
 P('U4', 'Regulator_SwitchedCapacitor', 'LM27761', 220, 250, 'LM27761DSGR', 'Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm',
   {'1': 'VBUS', '6': 'VBUS', '8': 'CP+', '7': 'CP-', '2': 'GND', '9': 'GND', '4': '-5V', '5': 'VFB', '3': 'CPOUT'}, lcsc='C129351')
-C('C16', 195, 245, '2.2u', 'VBUS', 'GND', C0805); C('C17', 200, 262, '1u', 'CP+', 'CP-', C0805)
-C('C18', 245, 262, '2.2u', 'CPOUT', 'GND', C0805); C('C19', 255, 250, '2.2u', '-5V', 'GND', C0805)
-R('R23', 265, 245, '270k', '-5V', 'VFB', tol='1%'); R('R24', 275, 255, '100k', 'VFB', 'GND', tol='1%')
+C('C16', 195, 245, '4.7u', 'VBUS', 'GND', C0805); C('C17', 200, 262, '1u', 'CP+', 'CP-', C0805)
+C('C18', 245, 262, '4.7u', 'CPOUT', 'GND', C0805); C('C19', 255, 250, '4.7u', '-5V', 'GND', C0805)
+R('R23', 265, 245, '220k', '-5V', 'VFB', tol='1%'); R('R24', 275, 255, '100k', 'VFB', 'GND', tol='1%')
+
+
+# ---------------- calibration + reset switches (U6, U7: 74HC4053) ----------------
+T(20, 280, 'CAL (U6): R1-R3 to GND instead of N1, with AOFF high -> U1A ramps on VREF only; fit Z, YM, X ramps -> C1, C2, C3', 2.0)
+T(20, 286, 'RST (U7): shorts C1-C3 -> all integrators at 0; release = known initial state for every run', 2.0)
+sw3 = {'7': '-5V', '8': 'GND', '16': '3V3', '6': 'GND'}
+P('U6', 'Analog_Switch', 'CD4053B', 60, 315, '74HC4053', SO16, dict(sw3, **{'11': 'CAL', '10': 'CAL', '9': 'CAL',
+  '14': 'S1', '12': 'N1', '13': 'GND', '15': 'S2', '2': 'N1', '1': 'GND', '4': 'S3', '5': 'N1', '3': 'GND'}), lcsc='C507178')
+P('U7', 'Analog_Switch', 'CD4053B', 160, 315, '74HC4053', SO16, dict(sw3, **{'11': 'RST', '10': 'RST', '9': 'RST',
+  '14': 'N1', '13': 'Z', '15': 'N2', '1': 'YM', '4': 'N3', '3': 'X'}), lcsc='C507178')
+C('C20', 85, 305, '100n', '3V3', 'GND'); C('C21', 92, 305, '100n', '-5V', 'GND')
+C('C22', 185, 305, '100n', '3V3', 'GND'); C('C23', 192, 305, '100n', '-5V', 'GND')
+R('R26', 230, 300, '100k', 'CAL', 'GND', tol='1%'); R('R27', 240, 300, '100k', 'RST', 'GND', tol='1%'); R('R28', 250, 300, '100k', 'AOFF', 'GND', tol='1%')
+T(220, 290, 'Pull-downs: default = running (CAL, RST, AOFF low)', 1.6)
 
 # ---------------- Pico 2 + test header + holes ----------------
 R('R25', 320, 140, '0R', 'AGND', 'GND', tol='')  # Pico AGND tied to GND at one point
-pico = {'31': 'ADC0', '32': 'ADC1', '34': 'ADC2', '33': 'AGND', '4': 'SEL0', '5': 'SEL1', '6': 'SEL2',
+pico = {'31': 'ADC0', '32': 'ADC1', '34': 'ADC2', '33': 'AGND', '4': 'SEL0', '5': 'SEL1', '6': 'SEL2', '7': 'CAL', '9': 'RST', '10': 'AOFF',
         '40': 'VBUS', '36': '3V3', '3': 'GND', '8': 'GND', '13': 'GND', '18': 'GND', '23': 'GND', '28': 'GND', '38': 'GND'}
 P('A1', 'MCU_Module', 'RaspberryPi_Pico', 340, 100, 'Raspberry Pi Pico 2', 'Module:RaspberryPi_Pico_Common_THT', pico, lcsc='hand-solder')
-T(310, 50, 'Raspberry Pi Pico 2 on headers: USB power + 3-channel ADC stream; GP2-4 = A select', 2.0)
+T(310, 50, 'Pico 2: USB power, 3-ch ADC; GP2-4 A select, GP5 CAL, GP6 RST, GP7 AOFF', 2.0)
 P('J1', 'Connector_Generic', 'Conn_01x10', 340, 175, 'Scope/test', 'Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical',
   {'1': 'X', '2': 'YM', '3': 'Z', '4': 'YP', '5': 'HW', '6': 'VREF', '7': '+5VA', '8': '-5V', '9': 'GND', '10': 'GND'})
 for i in range(4):

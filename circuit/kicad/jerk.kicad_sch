@@ -2588,6 +2588,1098 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Analog_Switch:CD4053B"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -10.16 16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CD4053B"
+			(at 3.81 16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 3.81 -19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd4052b.pdf"
+			(at -0.508 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "CMOS triple 2-channel analog multiplexer/demultiplexer, TSSOP-16/DIP-16/SOIC-16"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "analog switch selector multiplexer"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TSSOP*4.4x5mm*P0.65mm* DIP*W7.62* SOIC*3.9x9.9mm*P1.27mm* SO*5.3x10.2mm*P1.27mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "CD4053B_0_1"
+			(rectangle
+				(start -10.16 15.24)
+				(end 10.16 -15.24)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -10.16 6.35)
+				(end -5.08 13.97)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.128 5.08) (xy -6.604 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.128 -2.54) (xy -6.604 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.128 -10.16) (xy -6.604 -10.16)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -6.096 5.08)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -6.096 -2.54)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -6.096 -10.16)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.588 5.334) (xy -3.302 6.096)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.588 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.588 -9.906) (xy -3.302 -9.144)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 11.43) (xy -5.08 11.43)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 4.572) (xy -4.572 5.207)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 3.302) (xy -4.572 3.937)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 2.032) (xy -4.572 2.667)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 0.508) (xy -4.572 1.143)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -0.762) (xy -4.572 -0.127)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -3.302) (xy -4.572 -2.667)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -4.572) (xy -4.572 -3.937)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -5.842) (xy -4.572 -5.207)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -7.112) (xy -4.572 -6.477)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -8.382) (xy -4.572 -7.747)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -11.176) (xy -4.572 -10.541)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -12.446) (xy -4.572 -11.811)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.572 -12.7) (xy -5.207 -12.7)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 11.43) (xy -3.175 11.43)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -2.286 5.08)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -2.286 -2.54)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -2.286 -10.16)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 11.43) (xy -2.286 11.43)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 5.334) (xy 2.286 7.62)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -2.286) (xy 2.286 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -9.906) (xy 2.286 -7.62)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 11.43) (xy -1.016 11.43)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 10.922) (xy -0.508 11.43)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 9.906) (xy -0.508 10.414)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 8.89) (xy -0.508 9.525)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 8.89) (xy -0.508 9.398)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 7.62) (xy -0.508 8.255)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 6.35) (xy -0.508 6.985)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 5.08) (xy -0.508 5.715)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 3.81) (xy -0.508 4.445)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 2.54) (xy -0.508 3.175)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 1.27) (xy -0.508 1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -0.254) (xy -0.508 0.381)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -2.794) (xy -0.508 -2.159)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -4.064) (xy -0.508 -3.429)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -5.334) (xy -0.508 -4.699)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -6.604) (xy -0.508 -5.969)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -7.874) (xy -0.508 -7.239)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 5.08)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 2.54)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 -2.54)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 -5.08)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 -10.16)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.556 -12.7)
+				(radius 0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 5.08) (xy 5.842 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 2.54) (xy 5.842 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 -2.54) (xy 5.842 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 -5.08) (xy 5.842 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 -10.16) (xy 5.842 -10.16)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.064 -12.7) (xy 5.842 -12.7)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "CD4053B_1_1"
+			(pin input line
+				(at -12.7 12.7 0)
+				(length 2.54)
+				(name "S1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 10.16 0)
+				(length 2.54)
+				(name "S2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 7.62 0)
+				(length 2.54)
+				(name "S3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 5.08 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 -10.16 0)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -12.7 0)
+				(length 2.54)
+				(name "INH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -17.78 90)
+				(length 2.54)
+				(name "VEE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -17.78 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 17.78 270)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 5.08 180)
+				(length 2.54)
+				(name "A0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 -2.54 180)
+				(length 2.54)
+				(name "B0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 -5.08 180)
+				(length 2.54)
+				(name "B1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 -10.16 180)
+				(length 2.54)
+				(name "C0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 12.7 -12.7 180)
+				(length 2.54)
+				(name "C1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "MCU_Module:RaspberryPi_Pico"
 		(pin_names
 			(offset 0.762)
@@ -4076,22 +5168,22 @@
 (label "N1" (at 76.2 29.21 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "47a39965-ebb1-5b36-a9fe-e7b83dfac263"))
 (wire (pts (xy 76.2 39.37) (xy 76.2 41.91)) (stroke (width 0) (type default)) (uuid "e4ee0c1a-15f7-518d-a8e3-60340b2b8d17"))
 (label "Z" (at 76.2 41.91 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7dac0310-6869-5806-a6fa-7cf3ae2a1459"))
-(symbol (lib_id "Device:R") (at 33.02 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9a0b15c-1002-554a-aca0-8f96fddec95b") (property "Reference" "R1" (at 33.02 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 33.02 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fc73a98e-3629-520a-b6b4-ff99fbd9dd86")) (pin "2" (uuid "0b9ea42a-8f1e-5510-95da-6320b29e0e33")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R1") (unit 1)))))
+(symbol (lib_id "Device:R") (at 33.02 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9a0b15c-1002-554a-aca0-8f96fddec95b") (property "Reference" "R1" (at 33.02 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 33.02 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fc73a98e-3629-520a-b6b4-ff99fbd9dd86")) (pin "2" (uuid "0b9ea42a-8f1e-5510-95da-6320b29e0e33")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R1") (unit 1)))))
 (wire (pts (xy 33.02 41.91) (xy 33.02 39.37)) (stroke (width 0) (type default)) (uuid "edbc8333-8ea5-520a-a98a-b4f12f76463a"))
 (label "YP" (at 33.02 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7655262a-49e1-58d7-b277-2d7656b51a44"))
 (wire (pts (xy 33.02 49.53) (xy 33.02 52.07)) (stroke (width 0) (type default)) (uuid "e60a995d-215d-59e5-81bd-035720b27b75"))
-(label "N1" (at 33.02 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "76e16983-f350-5409-8bb6-cbd8e6e69705"))
-(symbol (lib_id "Device:R") (at 43.18 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "986e3aef-c38d-5004-9245-1438c88efc60") (property "Reference" "R2" (at 43.18 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 43.18 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "bb26ed20-4275-5d69-a09c-7c4287ee5bcb")) (pin "2" (uuid "a992cf77-8147-52ca-8e4a-3f04fd4c9902")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R2") (unit 1)))))
+(label "S1" (at 33.02 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "76e16983-f350-5409-8bb6-cbd8e6e69705"))
+(symbol (lib_id "Device:R") (at 43.18 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "986e3aef-c38d-5004-9245-1438c88efc60") (property "Reference" "R2" (at 43.18 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 43.18 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "bb26ed20-4275-5d69-a09c-7c4287ee5bcb")) (pin "2" (uuid "a992cf77-8147-52ca-8e4a-3f04fd4c9902")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R2") (unit 1)))))
 (wire (pts (xy 43.18 41.91) (xy 43.18 39.37)) (stroke (width 0) (type default)) (uuid "3239529e-46b9-5c12-8820-fe6b6f0dfc63"))
 (label "X" (at 43.18 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6cc9c920-9265-5f53-9145-ec46b1eb7289"))
 (wire (pts (xy 43.18 49.53) (xy 43.18 52.07)) (stroke (width 0) (type default)) (uuid "be32c821-8270-5096-9ddd-6348e2ed54cf"))
-(label "N1" (at 43.18 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "520079de-9f99-5feb-b70d-961967098d1e"))
-(symbol (lib_id "Device:R") (at 50.8 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8234f1e-83a9-578d-8cab-b1f0a065c5c2") (property "Reference" "R3" (at 50.8 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 50.8 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "76936b7e-9836-522f-ab72-f5aacca6454f")) (pin "2" (uuid "a6b38832-f182-57cb-b215-8c20e4eaa124")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R3") (unit 1)))))
+(label "S2" (at 43.18 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "520079de-9f99-5feb-b70d-961967098d1e"))
+(symbol (lib_id "Device:R") (at 50.8 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8234f1e-83a9-578d-8cab-b1f0a065c5c2") (property "Reference" "R3" (at 50.8 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "49.9k 0.1%" (at 50.8 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C705780" (at 50.8 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "76936b7e-9836-522f-ab72-f5aacca6454f")) (pin "2" (uuid "a6b38832-f182-57cb-b215-8c20e4eaa124")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R3") (unit 1)))))
 (wire (pts (xy 50.8 41.91) (xy 50.8 39.37)) (stroke (width 0) (type default)) (uuid "7e63d3e3-e897-55bd-beb4-251af8a54cb9"))
 (label "HW" (at 50.8 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dbdaada2-514e-5d64-934c-9a70bc01ab41"))
 (wire (pts (xy 50.8 49.53) (xy 50.8 52.07)) (stroke (width 0) (type default)) (uuid "cf6aa0e1-2a03-5059-b50d-88fc4a3f6bc5"))
-(label "N1" (at 50.8 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ec20cda3-5226-5dd8-92fb-a4adf5907dad"))
-(symbol (lib_id "Device:R") (at 22.86 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "64c331f3-10d4-55bf-a79b-bdf8f34d1892") (property "Reference" "R4" (at 22.86 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "49.9k 0.1%" (at 22.86 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5635f8e8-24fe-515a-8361-7c2f2c1b3662")) (pin "2" (uuid "934b296a-6381-55c9-bd10-29c20e468af5")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R4") (unit 1)))))
+(label "S3" (at 50.8 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ec20cda3-5226-5dd8-92fb-a4adf5907dad"))
+(symbol (lib_id "Device:R") (at 22.86 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "64c331f3-10d4-55bf-a79b-bdf8f34d1892") (property "Reference" "R4" (at 22.86 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "249k 0.1%" (at 22.86 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C705752" (at 22.86 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5635f8e8-24fe-515a-8361-7c2f2c1b3662")) (pin "2" (uuid "934b296a-6381-55c9-bd10-29c20e468af5")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R4") (unit 1)))))
 (wire (pts (xy 22.86 41.91) (xy 22.86 39.37)) (stroke (width 0) (type default)) (uuid "eb499d64-167a-53d8-aaf6-5d6d036e2633"))
 (label "VREF" (at 22.86 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "31b41258-2d9f-5eb0-bf8e-8afdea084164"))
 (wire (pts (xy 22.86 49.53) (xy 22.86 52.07)) (stroke (width 0) (type default)) (uuid "20c8f69c-69dd-5f6c-a53b-f6b471f62f66"))
@@ -4108,7 +5200,7 @@
 (label "N2" (at 109.22 29.21 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4188001e-358d-5e8e-a60e-9b2942056182"))
 (wire (pts (xy 109.22 39.37) (xy 109.22 41.91)) (stroke (width 0) (type default)) (uuid "30f06bea-0866-5576-9ea2-ff9e001ec731"))
 (label "YM" (at 109.22 41.91 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ac92459-dd04-5104-bac4-39feecc810e0"))
-(symbol (lib_id "Device:R") (at 91.44 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2faafffc-8998-56b5-bcfd-530b8a27c8c7") (property "Reference" "R5" (at 91.44 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 91.44 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "c7013e89-7aa6-5ef3-b5ea-b5e00e56fbab")) (pin "2" (uuid "12bb9cb9-a519-525a-89be-2964d3273950")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R5") (unit 1)))))
+(symbol (lib_id "Device:R") (at 91.44 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2faafffc-8998-56b5-bcfd-530b8a27c8c7") (property "Reference" "R5" (at 91.44 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 91.44 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 91.44 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "c7013e89-7aa6-5ef3-b5ea-b5e00e56fbab")) (pin "2" (uuid "12bb9cb9-a519-525a-89be-2964d3273950")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R5") (unit 1)))))
 (wire (pts (xy 91.44 41.91) (xy 91.44 39.37)) (stroke (width 0) (type default)) (uuid "0a0fb6c3-f55b-5f8a-8566-02dc3ceab9f1"))
 (label "Z" (at 91.44 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1258e0e5-10e1-5fc7-b0a2-88e5f4951314"))
 (wire (pts (xy 91.44 49.53) (xy 91.44 52.07)) (stroke (width 0) (type default)) (uuid "0c6c42d5-86b3-5e48-96cd-4e6642152417"))
@@ -4125,7 +5217,7 @@
 (label "N3" (at 160.02 29.21 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "03cecd3f-1576-59e9-abc8-293c7648190e"))
 (wire (pts (xy 160.02 39.37) (xy 160.02 41.91)) (stroke (width 0) (type default)) (uuid "c66ba16d-5386-5294-bb2e-6df90cd18eee"))
 (label "X" (at 160.02 41.91 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7aa0da40-fde8-5e56-bc7c-4031f66ebcf2"))
-(symbol (lib_id "Device:R") (at 142.24 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac965082-1b81-578b-a022-73f736d0a65f") (property "Reference" "R6" (at 142.24 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 142.24 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b052ecdc-08d9-5038-9996-f2d9b2699ec5")) (pin "2" (uuid "122f31e4-7b25-5c88-9f28-f8e03157df8b")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R6") (unit 1)))))
+(symbol (lib_id "Device:R") (at 142.24 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac965082-1b81-578b-a022-73f736d0a65f") (property "Reference" "R6" (at 142.24 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 142.24 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 142.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b052ecdc-08d9-5038-9996-f2d9b2699ec5")) (pin "2" (uuid "122f31e4-7b25-5c88-9f28-f8e03157df8b")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R6") (unit 1)))))
 (wire (pts (xy 142.24 41.91) (xy 142.24 39.37)) (stroke (width 0) (type default)) (uuid "79de7762-e6dd-5328-9c38-e7c952d6bc7c"))
 (label "YM" (at 142.24 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b6022aa1-fbd4-522f-a870-aeaac998fef0"))
 (wire (pts (xy 142.24 49.53) (xy 142.24 52.07)) (stroke (width 0) (type default)) (uuid "fdbb537d-f04a-52a8-8745-1c55e796780f"))
@@ -4137,12 +5229,12 @@
 (label "N4" (at 200.66 53.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a4a20a7a-86e4-5eef-b487-489a543a3ed2"))
 (wire (pts (xy 218.44 50.8) (xy 220.98 50.8)) (stroke (width 0) (type default)) (uuid "f769619a-7dd9-5cf5-bd4f-c369ff7d9394"))
 (label "YP" (at 220.98 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c10e16d-5847-5cfc-a111-e55f0d40a0bc"))
-(symbol (lib_id "Device:R") (at 193.04 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5d6222e1-9f34-5928-9cb5-20645dfc3516") (property "Reference" "R7" (at 193.04 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 193.04 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7d1f3231-9503-5071-977f-a9eff3a884c5")) (pin "2" (uuid "06692318-1f19-5b2e-9e17-c8191b89599e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R7") (unit 1)))))
+(symbol (lib_id "Device:R") (at 193.04 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5d6222e1-9f34-5928-9cb5-20645dfc3516") (property "Reference" "R7" (at 193.04 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 193.04 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 193.04 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7d1f3231-9503-5071-977f-a9eff3a884c5")) (pin "2" (uuid "06692318-1f19-5b2e-9e17-c8191b89599e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R7") (unit 1)))))
 (wire (pts (xy 193.04 41.91) (xy 193.04 39.37)) (stroke (width 0) (type default)) (uuid "22d4bb03-961d-5587-9d51-b65415203850"))
 (label "YM" (at 193.04 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "37279f52-5398-541c-b5e6-1d0e17552d2b"))
 (wire (pts (xy 193.04 49.53) (xy 193.04 52.07)) (stroke (width 0) (type default)) (uuid "e5a2344f-6b8d-5dad-98de-e01ea5d56d62"))
 (label "N4" (at 193.04 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c4463d14-c348-5f4f-92f3-07be6e582b6a"))
-(symbol (lib_id "Device:R") (at 210.82 35.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0968bf23-eb12-5f07-9937-ec26d453afcd") (property "Reference" "R8" (at 210.82 31.56 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 210.82 39.56 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a6a6167c-4bd6-5e7d-99b9-3577e2f07245")) (pin "2" (uuid "2d09bd13-5ac9-5472-97df-92ec70a8d6c3")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R8") (unit 1)))))
+(symbol (lib_id "Device:R") (at 210.82 35.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0968bf23-eb12-5f07-9937-ec26d453afcd") (property "Reference" "R8" (at 210.82 31.56 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 210.82 39.56 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a6a6167c-4bd6-5e7d-99b9-3577e2f07245")) (pin "2" (uuid "2d09bd13-5ac9-5472-97df-92ec70a8d6c3")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R8") (unit 1)))))
 (wire (pts (xy 210.82 31.75) (xy 210.82 29.21)) (stroke (width 0) (type default)) (uuid "75c2e165-c34d-553e-b1b7-6fd8d3af98bb"))
 (label "N4" (at 210.82 29.21 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9ba0d294-eecd-514a-af0a-70b8f7272010"))
 (wire (pts (xy 210.82 39.37) (xy 210.82 41.91)) (stroke (width 0) (type default)) (uuid "df1ac005-253a-5e76-a8d4-0d8db8bb9985"))
@@ -4152,57 +5244,82 @@
 (label "+5VA" (at 246.38 40.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6c8eb6bb-7b17-59f8-8813-95d2c8a29184"))
 (wire (pts (xy 246.38 58.42) (xy 246.38 60.96)) (stroke (width 0) (type default)) (uuid "c9ba8add-c08b-5445-bd90-a236185ce738"))
 (label "-5V" (at 246.38 60.96 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "14d62066-e53d-5e59-a2ea-31abd561b8e3"))
-(symbol (lib_id "Device:C") (at 261.62 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eea52577-a87c-5b94-9f7e-f9b11969038b") (property "Reference" "C4" (at 261.62 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 261.62 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fa8ed536-1efe-5d75-a1b0-7bcac2a1c168")) (pin "2" (uuid "ab0e9cb6-4455-555a-a494-2454527286bf")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C4") (unit 1)))))
+(symbol (lib_id "Device:C") (at 261.62 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eea52577-a87c-5b94-9f7e-f9b11969038b") (property "Reference" "C4" (at 261.62 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 261.62 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 261.62 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fa8ed536-1efe-5d75-a1b0-7bcac2a1c168")) (pin "2" (uuid "ab0e9cb6-4455-555a-a494-2454527286bf")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C4") (unit 1)))))
 (wire (pts (xy 261.62 41.91) (xy 261.62 39.37)) (stroke (width 0) (type default)) (uuid "c92eff72-9a86-5b60-87ba-7ba488c4ea1f"))
 (label "+5VA" (at 261.62 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "780037ef-fa93-570b-9103-ff591284847d"))
 (wire (pts (xy 261.62 49.53) (xy 261.62 52.07)) (stroke (width 0) (type default)) (uuid "9439120b-ffec-5410-a196-399602fd3d5b"))
 (label "GND" (at 261.62 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "584316cf-9868-505e-b9f7-59b89b5a5f12"))
-(symbol (lib_id "Device:C") (at 269.24 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "09f82e89-2a0f-5c1a-b66a-3d1e9e8b3b75") (property "Reference" "C5" (at 269.24 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 269.24 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cf1d8b9e-56f5-59cb-881a-c6dfc8f9655c")) (pin "2" (uuid "c4e62943-0519-54e5-b4eb-4c6735745ad4")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C5") (unit 1)))))
+(symbol (lib_id "Device:C") (at 269.24 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "09f82e89-2a0f-5c1a-b66a-3d1e9e8b3b75") (property "Reference" "C5" (at 269.24 41.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 269.24 49.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 269.24 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cf1d8b9e-56f5-59cb-881a-c6dfc8f9655c")) (pin "2" (uuid "c4e62943-0519-54e5-b4eb-4c6735745ad4")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C5") (unit 1)))))
 (wire (pts (xy 269.24 41.91) (xy 269.24 39.37)) (stroke (width 0) (type default)) (uuid "5ec620c1-29be-5ab3-a8be-45c9cb5a3de6"))
 (label "-5V" (at 269.24 39.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e4874e3-283c-5390-a4c7-e185a249d7b4"))
 (wire (pts (xy 269.24 49.53) (xy 269.24 52.07)) (stroke (width 0) (type default)) (uuid "8a01ad7b-7abb-5c42-99a3-2b1778652dc3"))
 (label "GND" (at 269.24 52.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b118c020-1c5d-530c-a04d-9e7de82000c0"))
-(symbol (lib_id "Device:R") (at 25.4 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a8e6faa-f02d-504e-a820-e6c7a37f17a8") (property "Reference" "RA0" (at 25.4 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "35.7k 0.1%" (at 25.4 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4af2d1b9-7ea2-5341-b204-98361d74ecfc")) (pin "2" (uuid "075930f3-87f4-5af1-896b-682674ab0775")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA0") (unit 1)))))
+(symbol (lib_id "Device:R") (at 25.4 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a8e6faa-f02d-504e-a820-e6c7a37f17a8") (property "Reference" "RA0" (at 25.4 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "178k 0.1%" (at 25.4 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C2441185" (at 25.4 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4af2d1b9-7ea2-5341-b204-98361d74ecfc")) (pin "2" (uuid "075930f3-87f4-5af1-896b-682674ab0775")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA0") (unit 1)))))
 (wire (pts (xy 25.4 95.25) (xy 25.4 92.71)) (stroke (width 0) (type default)) (uuid "71221cf3-24cd-5b64-b60c-2d95fb06e44a"))
 (label "Z" (at 25.4 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "25d5b516-780a-5517-86c1-1a0e11431b35"))
 (wire (pts (xy 25.4 102.87) (xy 25.4 105.41)) (stroke (width 0) (type default)) (uuid "c3c1a804-ce6a-5392-b5cc-a36b56044df9"))
 (label "MX0" (at 25.4 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a91245df-f2cb-57f9-9b04-44d9315c58c1"))
-(symbol (lib_id "Device:R") (at 38.1 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1a8c23bd-dbd1-5933-b7c2-4536a9d4669f") (property "Reference" "RA1" (at 38.1 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "35.2k 0.1%" (at 38.1 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 38.1 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 38.1 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 38.1 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "00019ba4-d223-566b-99c4-faa1af4663bd")) (pin "2" (uuid "94d9fb1e-b9f1-577e-a300-5fb631f003de")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA1") (unit 1)))))
-(wire (pts (xy 38.1 95.25) (xy 38.1 92.71)) (stroke (width 0) (type default)) (uuid "2ba5aa22-66b0-5b78-a94a-119526ae7877"))
-(label "Z" (at 38.1 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "877a0bd0-3faf-55a5-abed-1605a0ef8778"))
-(wire (pts (xy 38.1 102.87) (xy 38.1 105.41)) (stroke (width 0) (type default)) (uuid "8f203222-630c-55ac-b56b-1df76a147768"))
-(label "MX1" (at 38.1 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "92c7fcb2-e43f-5a25-bc96-f1c5f2582c95"))
-(symbol (lib_id "Device:R") (at 53.34 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e254010c-e044-562f-98bc-7b27db5da672") (property "Reference" "RA2" (at 53.34 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "34.4k 0.1%" (at 53.34 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 53.34 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 53.34 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 53.34 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d925d263-0df4-5f91-8798-af6b1c6c0183")) (pin "2" (uuid "a98f0579-2c73-536d-9f05-3e4adf3c69b6")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA2") (unit 1)))))
-(wire (pts (xy 53.34 95.25) (xy 53.34 92.71)) (stroke (width 0) (type default)) (uuid "2aa76b3a-f45f-5fd1-ad92-ac6a0ee92294"))
-(label "Z" (at 53.34 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "51f85cea-92ba-54d5-8c24-5bec8a72d6cb"))
-(wire (pts (xy 53.34 102.87) (xy 53.34 105.41)) (stroke (width 0) (type default)) (uuid "81be67d3-ceba-5fbc-a28a-4d0a6877ad50"))
-(label "MX2" (at 53.34 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c76b9ed9-f8d5-53e6-b8ff-abdd66cfa241"))
-(symbol (lib_id "Device:R") (at 66.04 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d545bef1-6d2f-538d-b8f1-9658fa9c2af4") (property "Reference" "RA3" (at 66.04 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "33.2k 0.1%" (at 66.04 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "16b46b50-55e2-5148-96f2-4bc87d80469d")) (pin "2" (uuid "31d42f6d-5c5b-52d8-a039-0ddf7d878cde")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA3") (unit 1)))))
-(wire (pts (xy 66.04 95.25) (xy 66.04 92.71)) (stroke (width 0) (type default)) (uuid "144e60e0-fe52-5163-a5e8-1502bb146969"))
-(label "Z" (at 66.04 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "868dedb9-1337-57be-9af1-1d2eb153d80e"))
-(wire (pts (xy 66.04 102.87) (xy 66.04 105.41)) (stroke (width 0) (type default)) (uuid "a9534c91-a7b1-5bb8-a0ef-2f2c636048d7"))
-(label "MX3" (at 66.04 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "24560fdd-b2ab-5004-818e-fa32ead12c0d"))
-(symbol (lib_id "Device:R") (at 81.28 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3dd37df8-ee89-5f8e-8451-8c338c442e79") (property "Reference" "RA4" (at 81.28 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "32.8k 0.1%" (at 81.28 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2d092adf-2d16-5bbd-9ab3-4dfcc9c6b7d2")) (pin "2" (uuid "53ced6c5-890e-51d6-9e91-aa0ba16016c0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA4") (unit 1)))))
+(symbol (lib_id "Device:R") (at 38.1 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1a8c23bd-dbd1-5933-b7c2-4536a9d4669f") (property "Reference" "RA1" (at 38.1 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 38.1 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "00019ba4-d223-566b-99c4-faa1af4663bd")) (pin "2" (uuid "94d9fb1e-b9f1-577e-a300-5fb631f003de")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA1") (unit 1)))))
+(wire (pts (xy 38.1 90.17) (xy 38.1 87.63)) (stroke (width 0) (type default)) (uuid "2ba5aa22-66b0-5b78-a94a-119526ae7877"))
+(label "Z" (at 38.1 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "877a0bd0-3faf-55a5-abed-1605a0ef8778"))
+(wire (pts (xy 38.1 97.79) (xy 38.1 100.33)) (stroke (width 0) (type default)) (uuid "8f203222-630c-55ac-b56b-1df76a147768"))
+(label "MA1" (at 38.1 100.33 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "92c7fcb2-e43f-5a25-bc96-f1c5f2582c95"))
+(symbol (lib_id "Device:R") (at 38.1 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "06de09ad-88c4-5613-884d-94ed91090d8f") (property "Reference" "RB1" (at 38.1 105.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "75k 0.1%" (at 38.1 113.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 38.1 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 38.1 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 38.1 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C723587" (at 38.1 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1ba0e009-abd9-59fa-aac5-61fded146f43")) (pin "2" (uuid "1fddab4f-bb81-53b7-ab2c-401f02287af0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RB1") (unit 1)))))
+(wire (pts (xy 38.1 105.41) (xy 38.1 102.87)) (stroke (width 0) (type default)) (uuid "2079b64c-9b16-5185-a201-26fcd3b2457c"))
+(label "MA1" (at 38.1 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6a7356e8-7ad8-5075-bd94-bbdaa9c9f443"))
+(wire (pts (xy 38.1 113.03) (xy 38.1 115.57)) (stroke (width 0) (type default)) (uuid "7a644eff-cbaa-5616-accd-13525c36faf6"))
+(label "MX1" (at 38.1 115.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "36254b33-6af0-5a03-ab59-436599e38529"))
+(symbol (lib_id "Device:R") (at 53.34 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e254010c-e044-562f-98bc-7b27db5da672") (property "Reference" "RA2" (at 53.34 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 53.34 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 53.34 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 53.34 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 53.34 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 53.34 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d925d263-0df4-5f91-8798-af6b1c6c0183")) (pin "2" (uuid "a98f0579-2c73-536d-9f05-3e4adf3c69b6")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA2") (unit 1)))))
+(wire (pts (xy 53.34 90.17) (xy 53.34 87.63)) (stroke (width 0) (type default)) (uuid "2aa76b3a-f45f-5fd1-ad92-ac6a0ee92294"))
+(label "Z" (at 53.34 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "51f85cea-92ba-54d5-8c24-5bec8a72d6cb"))
+(wire (pts (xy 53.34 97.79) (xy 53.34 100.33)) (stroke (width 0) (type default)) (uuid "81be67d3-ceba-5fbc-a28a-4d0a6877ad50"))
+(label "MA2" (at 53.34 100.33 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c76b9ed9-f8d5-53e6-b8ff-abdd66cfa241"))
+(symbol (lib_id "Device:R") (at 53.34 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "200438d7-bc93-5b37-a3b5-7f99f4fd94a5") (property "Reference" "RB2" (at 53.34 105.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "71.5k 0.1%" (at 53.34 113.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 53.34 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 53.34 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 53.34 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C278547" (at 53.34 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b9be9582-47dd-521d-aa5c-77870ade9447")) (pin "2" (uuid "70066a6e-e94e-5a39-b505-6a5bd8d69ee3")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RB2") (unit 1)))))
+(wire (pts (xy 53.34 105.41) (xy 53.34 102.87)) (stroke (width 0) (type default)) (uuid "c6034247-6982-5ea1-9eda-c35140cece72"))
+(label "MA2" (at 53.34 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "386603cd-540b-53bb-a9c7-77ae6035db66"))
+(wire (pts (xy 53.34 113.03) (xy 53.34 115.57)) (stroke (width 0) (type default)) (uuid "b49dcdf1-67f2-5535-a18c-625fd087f57f"))
+(label "MX2" (at 53.34 115.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "09287f02-ffe5-56df-a644-74adccc2723c"))
+(symbol (lib_id "Device:R") (at 66.04 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d545bef1-6d2f-538d-b8f1-9658fa9c2af4") (property "Reference" "RA3" (at 66.04 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 66.04 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 66.04 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.04 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 66.04 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 66.04 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "16b46b50-55e2-5148-96f2-4bc87d80469d")) (pin "2" (uuid "31d42f6d-5c5b-52d8-a039-0ddf7d878cde")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA3") (unit 1)))))
+(wire (pts (xy 66.04 90.17) (xy 66.04 87.63)) (stroke (width 0) (type default)) (uuid "144e60e0-fe52-5163-a5e8-1502bb146969"))
+(label "Z" (at 66.04 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "868dedb9-1337-57be-9af1-1d2eb153d80e"))
+(wire (pts (xy 66.04 97.79) (xy 66.04 100.33)) (stroke (width 0) (type default)) (uuid "a9534c91-a7b1-5bb8-a0ef-2f2c636048d7"))
+(label "MA3" (at 66.04 100.33 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "24560fdd-b2ab-5004-818e-fa32ead12c0d"))
+(symbol (lib_id "Device:R") (at 66.04 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a53322fb-88a0-566f-b37d-f63980e59ee5") (property "Reference" "RB3" (at 66.04 105.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "68.1k 0.1%" (at 66.04 113.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 66.04 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.04 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 66.04 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C861521" (at 66.04 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8b279dd5-f703-54eb-b75c-9c6702aa5005")) (pin "2" (uuid "7a80b6e9-cc9a-5391-ae6f-cd643f1ef7bc")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RB3") (unit 1)))))
+(wire (pts (xy 66.04 105.41) (xy 66.04 102.87)) (stroke (width 0) (type default)) (uuid "26d70005-ec2e-5e22-910c-6a97fcf47d1e"))
+(label "MA3" (at 66.04 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "63bf71c6-8b18-5855-a433-cb76097b4977"))
+(wire (pts (xy 66.04 113.03) (xy 66.04 115.57)) (stroke (width 0) (type default)) (uuid "ad772953-10e6-52f7-be9d-ea8d0c990b18"))
+(label "MX3" (at 66.04 115.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22514ebc-7707-5f6b-99de-d07348ca5f74"))
+(symbol (lib_id "Device:R") (at 81.28 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3dd37df8-ee89-5f8e-8451-8c338c442e79") (property "Reference" "RA4" (at 81.28 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "160k 0.1%" (at 81.28 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C2692871" (at 81.28 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2d092adf-2d16-5bbd-9ab3-4dfcc9c6b7d2")) (pin "2" (uuid "53ced6c5-890e-51d6-9e91-aa0ba16016c0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA4") (unit 1)))))
 (wire (pts (xy 81.28 95.25) (xy 81.28 92.71)) (stroke (width 0) (type default)) (uuid "a6fd24da-44c8-5369-b711-6b336b656e4d"))
 (label "Z" (at 81.28 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a6505dd0-f492-56dd-97d1-dbd24e07ce88"))
 (wire (pts (xy 81.28 102.87) (xy 81.28 105.41)) (stroke (width 0) (type default)) (uuid "be0e1e0b-5225-555c-b5dd-75ac67d01049"))
 (label "MX4" (at 81.28 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dcb50bc5-808b-572c-a84e-30e4aa74c8ee"))
-(symbol (lib_id "Device:R") (at 93.98 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "981c12f5-4040-5820-b253-1ca861cafe78") (property "Reference" "RA5" (at 93.98 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "32.4k 0.1%" (at 93.98 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e69c3d95-b96a-53a2-8a2f-2b8c4f5c95ac")) (pin "2" (uuid "357f7e35-2976-53e8-9e42-b86292d78f5e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA5") (unit 1)))))
-(wire (pts (xy 93.98 95.25) (xy 93.98 92.71)) (stroke (width 0) (type default)) (uuid "94a2d7a5-a105-5f1b-9e50-c89e9373ac93"))
-(label "Z" (at 93.98 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ad1b9035-0c94-5f64-8949-1e7d250b0956"))
-(wire (pts (xy 93.98 102.87) (xy 93.98 105.41)) (stroke (width 0) (type default)) (uuid "0b84eb0a-4cee-5807-96f2-bb63057c5d10"))
-(label "MX5" (at 93.98 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cee7bad9-f9bf-5f9c-9651-870ac9f25737"))
-(symbol (lib_id "Device:R") (at 109.22 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e30f611c-bbae-5028-88e1-7ac18eff5096") (property "Reference" "RA6" (at 109.22 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "31.6k 0.1%" (at 109.22 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 109.22 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a8c53d29-30d5-5af2-b59f-e9f92554db5e")) (pin "2" (uuid "0eaba751-bfe6-5ba9-8b42-f19d58cd8254")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA6") (unit 1)))))
-(wire (pts (xy 109.22 95.25) (xy 109.22 92.71)) (stroke (width 0) (type default)) (uuid "92926027-3786-50d8-b4ba-25dec83f0bbe"))
-(label "Z" (at 109.22 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f68324c1-562d-5b32-a525-1013bf9744bd"))
-(wire (pts (xy 109.22 102.87) (xy 109.22 105.41)) (stroke (width 0) (type default)) (uuid "b08d0eae-0d44-5709-9809-86962b7ce2fe"))
-(label "MX6" (at 109.22 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22bcec2f-7471-5e1a-bddc-57dbbe1962be"))
-(symbol (lib_id "Device:R") (at 121.92 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "12473281-d7db-5c62-840a-ab685932737a") (property "Reference" "RA7" (at 121.92 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "24.9k 0.1%" (at 121.92 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3c240f6f-638b-5254-8970-e414daa4d448")) (pin "2" (uuid "d9416fe2-870a-5d6e-b1b8-6d7c4c12ab1c")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA7") (unit 1)))))
+(symbol (lib_id "Device:R") (at 93.98 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "981c12f5-4040-5820-b253-1ca861cafe78") (property "Reference" "RA5" (at 93.98 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 93.98 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e69c3d95-b96a-53a2-8a2f-2b8c4f5c95ac")) (pin "2" (uuid "357f7e35-2976-53e8-9e42-b86292d78f5e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA5") (unit 1)))))
+(wire (pts (xy 93.98 90.17) (xy 93.98 87.63)) (stroke (width 0) (type default)) (uuid "94a2d7a5-a105-5f1b-9e50-c89e9373ac93"))
+(label "Z" (at 93.98 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ad1b9035-0c94-5f64-8949-1e7d250b0956"))
+(wire (pts (xy 93.98 97.79) (xy 93.98 100.33)) (stroke (width 0) (type default)) (uuid "0b84eb0a-4cee-5807-96f2-bb63057c5d10"))
+(label "MA5" (at 93.98 100.33 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cee7bad9-f9bf-5f9c-9651-870ac9f25737"))
+(symbol (lib_id "Device:R") (at 93.98 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4391773-dcfb-568a-8d38-789d33f52edd") (property "Reference" "RB5" (at 93.98 105.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "54.9k 0.1%" (at 93.98 113.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C728593" (at 93.98 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5f867920-4efa-5321-a3d4-e2a28a2a9ec7")) (pin "2" (uuid "60154732-2333-5cd3-8a33-6aff0ffbac6c")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RB5") (unit 1)))))
+(wire (pts (xy 93.98 105.41) (xy 93.98 102.87)) (stroke (width 0) (type default)) (uuid "5e714ce7-e4e9-589d-bc86-768d82bbca20"))
+(label "MA5" (at 93.98 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a10d5b14-76df-500a-8e13-80bdf8732097"))
+(wire (pts (xy 93.98 113.03) (xy 93.98 115.57)) (stroke (width 0) (type default)) (uuid "4c012e91-6505-5673-807f-e41d097b8b45"))
+(label "MX5" (at 93.98 115.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "04419057-8832-51e2-9c11-554edfa29856"))
+(symbol (lib_id "Device:R") (at 109.22 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e30f611c-bbae-5028-88e1-7ac18eff5096") (property "Reference" "RA6" (at 109.22 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 0.1%" (at 109.22 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 109.22 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C122538" (at 109.22 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a8c53d29-30d5-5af2-b59f-e9f92554db5e")) (pin "2" (uuid "0eaba751-bfe6-5ba9-8b42-f19d58cd8254")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA6") (unit 1)))))
+(wire (pts (xy 109.22 90.17) (xy 109.22 87.63)) (stroke (width 0) (type default)) (uuid "92926027-3786-50d8-b4ba-25dec83f0bbe"))
+(label "Z" (at 109.22 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f68324c1-562d-5b32-a525-1013bf9744bd"))
+(wire (pts (xy 109.22 97.79) (xy 109.22 100.33)) (stroke (width 0) (type default)) (uuid "b08d0eae-0d44-5709-9809-86962b7ce2fe"))
+(label "MA6" (at 109.22 100.33 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22bcec2f-7471-5e1a-bddc-57dbbe1962be"))
+(symbol (lib_id "Device:R") (at 109.22 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "42d77e9c-9773-53c8-81ae-a3fe2eda61dd") (property "Reference" "RB6" (at 109.22 105.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "51.1k 0.1%" (at 109.22 113.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 109.22 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C849796" (at 109.22 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f1e70ad2-6162-519a-b2f6-d835425a3f86")) (pin "2" (uuid "1dd1bbb3-e3d9-5788-a361-556d74a09a14")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RB6") (unit 1)))))
+(wire (pts (xy 109.22 105.41) (xy 109.22 102.87)) (stroke (width 0) (type default)) (uuid "8d68e9f6-2bc4-5e18-ab22-3d770dbea1d8"))
+(label "MA6" (at 109.22 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "caaf501c-ddac-54f6-9014-0058682543d7"))
+(wire (pts (xy 109.22 113.03) (xy 109.22 115.57)) (stroke (width 0) (type default)) (uuid "39d9963c-0e23-525e-aae6-8bd77f4b2bd4"))
+(label "MX6" (at 109.22 115.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16713d14-c4e2-571f-821b-68d497ed8c37"))
+(symbol (lib_id "Device:R") (at 121.92 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "12473281-d7db-5c62-840a-ab685932737a") (property "Reference" "RA7" (at 121.92 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "120k 0.1%" (at 121.92 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C136959" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3c240f6f-638b-5254-8970-e414daa4d448")) (pin "2" (uuid "d9416fe2-870a-5d6e-b1b8-6d7c4c12ab1c")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "RA7") (unit 1)))))
 (wire (pts (xy 121.92 95.25) (xy 121.92 92.71)) (stroke (width 0) (type default)) (uuid "1184b52c-c8ed-5e34-aec8-a0fcc4eb67ed"))
 (label "Z" (at 121.92 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2a7ca810-7c7b-50b6-a20b-c128ebf6c859"))
 (wire (pts (xy 121.92 102.87) (xy 121.92 105.41)) (stroke (width 0) (type default)) (uuid "ffd1ced5-71c5-550f-8fd9-cce8083f48bc"))
 (label "MX7" (at 121.92 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "151e3abe-a5a5-5929-aad6-320f4ebb1319"))
-(symbol (lib_id "Analog_Switch:CD4051B") (at 160.02 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb278b9a-e1cd-59d8-91d1-047d196f6274") (property "Reference" "U3" (at 160.02 110.3 0) (effects (font (size 1.27 1.27)))) (property "Value" "74HCT4051" (at 160.02 118.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "TBD" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "11" (uuid "ebac743a-0a1e-5a8a-96dc-08df6933dee6")) (pin "10" (uuid "fe99b974-4ddf-5089-bf46-1bf2f62decac")) (pin "9" (uuid "7f6a8db1-cc6f-510f-99d5-3e602d99e53a")) (pin "3" (uuid "b90fafcb-ccc8-5762-add8-0a97260a89ff")) (pin "6" (uuid "d6b084ca-536f-58dc-b278-d3e91c3f8244")) (pin "7" (uuid "8ea38c4b-39e3-5f57-9af4-3dc0667707bb")) (pin "8" (uuid "0a42f252-c649-5e04-87e4-afae0b6bbbd1")) (pin "16" (uuid "995adf6a-69c6-5fe8-9674-6844b67eaa80")) (pin "13" (uuid "280adff4-360e-5f10-a2d4-e80c08e76ad3")) (pin "14" (uuid "69ee17a3-3009-5ef4-8de4-607e8edce861")) (pin "15" (uuid "3fd95f6d-8472-5eee-82bf-f5857c401cd2")) (pin "12" (uuid "9247e173-e1c8-59ba-bd4b-f4b9af4364b0")) (pin "1" (uuid "ce7e233e-6d6a-5485-a6dd-ca1ac90ee892")) (pin "5" (uuid "aa3a89ce-4e93-5e81-ad57-1c4c95254da6")) (pin "2" (uuid "e3eb74d2-d7ae-53e8-869b-b961ac467b2a")) (pin "4" (uuid "173b0926-1422-5950-89f0-934d3656c25f")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "U3") (unit 1)))))
+(symbol (lib_id "Analog_Switch:CD4051B") (at 160.02 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb278b9a-e1cd-59d8-91d1-047d196f6274") (property "Reference" "U3" (at 160.02 110.3 0) (effects (font (size 1.27 1.27)))) (property "Value" "74HC4051" (at 160.02 118.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C507180" (at 160.02 114.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "11" (uuid "ebac743a-0a1e-5a8a-96dc-08df6933dee6")) (pin "10" (uuid "fe99b974-4ddf-5089-bf46-1bf2f62decac")) (pin "9" (uuid "7f6a8db1-cc6f-510f-99d5-3e602d99e53a")) (pin "3" (uuid "b90fafcb-ccc8-5762-add8-0a97260a89ff")) (pin "6" (uuid "d6b084ca-536f-58dc-b278-d3e91c3f8244")) (pin "7" (uuid "8ea38c4b-39e3-5f57-9af4-3dc0667707bb")) (pin "8" (uuid "0a42f252-c649-5e04-87e4-afae0b6bbbd1")) (pin "16" (uuid "995adf6a-69c6-5fe8-9674-6844b67eaa80")) (pin "13" (uuid "280adff4-360e-5f10-a2d4-e80c08e76ad3")) (pin "14" (uuid "69ee17a3-3009-5ef4-8de4-607e8edce861")) (pin "15" (uuid "3fd95f6d-8472-5eee-82bf-f5857c401cd2")) (pin "12" (uuid "9247e173-e1c8-59ba-bd4b-f4b9af4364b0")) (pin "1" (uuid "ce7e233e-6d6a-5485-a6dd-ca1ac90ee892")) (pin "5" (uuid "aa3a89ce-4e93-5e81-ad57-1c4c95254da6")) (pin "2" (uuid "e3eb74d2-d7ae-53e8-869b-b961ac467b2a")) (pin "4" (uuid "173b0926-1422-5950-89f0-934d3656c25f")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "U3") (unit 1)))))
 (wire (pts (xy 147.32 101.6) (xy 144.78 101.6)) (stroke (width 0) (type default)) (uuid "8aeb01a3-2996-58eb-a908-13ad2a4559b4"))
 (label "SEL0" (at 144.78 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fc53b10e-caed-5198-a6e6-ede67f31025f"))
 (wire (pts (xy 147.32 104.14) (xy 144.78 104.14)) (stroke (width 0) (type default)) (uuid "6102c603-9caf-59fc-b26b-b004f71fbfa4"))
@@ -4212,13 +5329,13 @@
 (wire (pts (xy 147.32 111.76) (xy 144.78 111.76)) (stroke (width 0) (type default)) (uuid "717c390b-b6e4-5917-8ffb-f9dd399cdad7"))
 (label "N1" (at 144.78 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "76cb93ff-fb27-5250-8a39-8cf22cc9dd34"))
 (wire (pts (xy 147.32 114.3) (xy 144.78 114.3)) (stroke (width 0) (type default)) (uuid "e52b471e-65bc-5a66-8ef6-f17703371005"))
-(label "GND" (at 144.78 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ed9ff16c-8566-5072-ada6-a362eb8ea441"))
+(label "AOFF" (at 144.78 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ed9ff16c-8566-5072-ada6-a362eb8ea441"))
 (wire (pts (xy 157.48 132.08) (xy 157.48 134.62)) (stroke (width 0) (type default)) (uuid "0ea846dd-41d5-5a33-aab0-d3c716298066"))
 (label "-5V" (at 157.48 134.62 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54ca37dc-0a02-55b1-a0c9-210391d30ea7"))
 (wire (pts (xy 160.02 132.08) (xy 160.02 134.62)) (stroke (width 0) (type default)) (uuid "6ca9461f-d7df-51f1-bd94-a7c7a717ce1a"))
 (label "GND" (at 160.02 134.62 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "52d58636-4130-5039-8213-90975ff204c7"))
 (wire (pts (xy 162.56 96.52) (xy 162.56 93.98)) (stroke (width 0) (type default)) (uuid "a00ac552-7ac2-5a0f-96e5-41bf1e3f565b"))
-(label "+5VA" (at 162.56 93.98 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "711ff0bd-fe74-56b2-bdda-da28008debb1"))
+(label "3V3" (at 162.56 93.98 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "711ff0bd-fe74-56b2-bdda-da28008debb1"))
 (wire (pts (xy 172.72 109.22) (xy 175.26 109.22)) (stroke (width 0) (type default)) (uuid "e9176f7e-3670-516b-8f03-6ea07c5e8f3a"))
 (label "MX0" (at 175.26 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8eda411f-203e-54aa-a3b5-ea7e9976cb9a"))
 (wire (pts (xy 172.72 111.76) (xy 175.26 111.76)) (stroke (width 0) (type default)) (uuid "c0fec6fd-3666-5968-be4f-d8523a789293"))
@@ -4235,12 +5352,12 @@
 (label "MX6" (at 175.26 124.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4f7f8075-245c-5eb2-bc36-7f4e7f97d807"))
 (wire (pts (xy 172.72 127) (xy 175.26 127)) (stroke (width 0) (type default)) (uuid "4027d4d8-5080-5430-a242-dbf86941eed1"))
 (label "MX7" (at 175.26 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b3e03146-9105-5267-a276-5c617d250ce0"))
-(symbol (lib_id "Device:C") (at 185.42 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f9f201cd-c25f-5cac-9075-1fd74391b03c") (property "Reference" "C6" (at 185.42 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 185.42 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "80048902-568d-584e-9ea9-0bc05400bba5")) (pin "2" (uuid "51b7bfa7-641c-59f5-a594-e05b6aec9cbb")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C6") (unit 1)))))
+(symbol (lib_id "Device:C") (at 185.42 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f9f201cd-c25f-5cac-9075-1fd74391b03c") (property "Reference" "C6" (at 185.42 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 185.42 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 185.42 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "80048902-568d-584e-9ea9-0bc05400bba5")) (pin "2" (uuid "51b7bfa7-641c-59f5-a594-e05b6aec9cbb")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C6") (unit 1)))))
 (wire (pts (xy 185.42 95.25) (xy 185.42 92.71)) (stroke (width 0) (type default)) (uuid "f1f691ef-7801-5fb0-8b45-bbc4ee7eb221"))
-(label "+5VA" (at 185.42 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c51d1c8c-4d06-596c-bec3-7957d74428c8"))
+(label "3V3" (at 185.42 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c51d1c8c-4d06-596c-bec3-7957d74428c8"))
 (wire (pts (xy 185.42 102.87) (xy 185.42 105.41)) (stroke (width 0) (type default)) (uuid "c60bd719-f602-5572-82cb-f8057d8a02b7"))
 (label "GND" (at 185.42 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "857e2d23-adaa-5f21-ae73-d77d1243fd70"))
-(symbol (lib_id "Device:C") (at 195.58 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e3a95700-e7bf-51c3-91ac-efdfedc3055d") (property "Reference" "C7" (at 195.58 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 195.58 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6f1d3964-23d8-5bcd-b3e7-3e4e676b866c")) (pin "2" (uuid "4ac6cf5d-81d8-5a9a-95bb-e588fbc87b46")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C7") (unit 1)))))
+(symbol (lib_id "Device:C") (at 195.58 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e3a95700-e7bf-51c3-91ac-efdfedc3055d") (property "Reference" "C7" (at 195.58 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 195.58 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 195.58 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6f1d3964-23d8-5bcd-b3e7-3e4e676b866c")) (pin "2" (uuid "4ac6cf5d-81d8-5a9a-95bb-e588fbc87b46")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C7") (unit 1)))))
 (wire (pts (xy 195.58 95.25) (xy 195.58 92.71)) (stroke (width 0) (type default)) (uuid "a0859db2-d03e-5cb3-b6a3-83f2d9b5d1c4"))
 (label "-5V" (at 195.58 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1a25df0a-e504-5760-b601-38665cb65cc0"))
 (wire (pts (xy 195.58 102.87) (xy 195.58 105.41)) (stroke (width 0) (type default)) (uuid "1b4bbf38-9af2-55cd-88ea-53ddab455702"))
@@ -4252,12 +5369,12 @@
 (label "N5" (at 233.68 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "dc4ed446-4f83-5cd3-ae26-1b27f80107e4"))
 (wire (pts (xy 251.46 109.22) (xy 254 109.22)) (stroke (width 0) (type default)) (uuid "b1ff215c-7d2a-5e98-b29c-cb06bb02ce11"))
 (label "O5" (at 254 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4a34ae73-3856-5d27-a59e-d9967b9263cf"))
-(symbol (lib_id "Device:R") (at 226.06 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "89c3eeb0-80d4-501a-b9cf-a9cb6bb179b8") (property "Reference" "R9" (at 226.06 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 226.06 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "aeb36d65-c735-52cb-b39f-7123a1417545")) (pin "2" (uuid "0061ee49-98f7-59b1-9566-e649317763fe")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R9") (unit 1)))))
+(symbol (lib_id "Device:R") (at 226.06 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "89c3eeb0-80d4-501a-b9cf-a9cb6bb179b8") (property "Reference" "R9" (at 226.06 95.06 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 226.06 103.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 226.06 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "aeb36d65-c735-52cb-b39f-7123a1417545")) (pin "2" (uuid "0061ee49-98f7-59b1-9566-e649317763fe")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R9") (unit 1)))))
 (wire (pts (xy 226.06 95.25) (xy 226.06 92.71)) (stroke (width 0) (type default)) (uuid "ccf2e8af-586b-5846-be58-b7c6f22a7f4b"))
 (label "X" (at 226.06 92.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "62f7a95c-69d8-56a4-b5c3-85cab755973d"))
 (wire (pts (xy 226.06 102.87) (xy 226.06 105.41)) (stroke (width 0) (type default)) (uuid "9972ed87-9d7a-5f31-809f-cea6c07966d1"))
 (label "N5" (at 226.06 105.41 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a6b4b789-a65b-5933-b8ae-2ca939fa4425"))
-(symbol (lib_id "Device:R") (at 243.84 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "59e9b03e-65b5-55e4-ab66-50610cd94956") (property "Reference" "R10" (at 243.84 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 243.84 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1a14e7bf-a955-5cd5-8900-e2cb54e8de39")) (pin "2" (uuid "44bb39e1-f118-5448-82dc-65f011ccd146")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R10") (unit 1)))))
+(symbol (lib_id "Device:R") (at 243.84 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "59e9b03e-65b5-55e4-ab66-50610cd94956") (property "Reference" "R10" (at 243.84 89.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 243.84 97.98 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 243.84 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1a14e7bf-a955-5cd5-8900-e2cb54e8de39")) (pin "2" (uuid "44bb39e1-f118-5448-82dc-65f011ccd146")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R10") (unit 1)))))
 (wire (pts (xy 243.84 90.17) (xy 243.84 87.63)) (stroke (width 0) (type default)) (uuid "e79d1c25-5806-5b63-8311-432dd5840f94"))
 (label "N5" (at 243.84 87.63 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3c09be2b-064b-5436-a33a-68540f31be87"))
 (wire (pts (xy 243.84 97.79) (xy 243.84 100.33)) (stroke (width 0) (type default)) (uuid "53683c2b-e64b-5685-a8af-dfdf19ad5895"))
@@ -4279,17 +5396,17 @@
 (label "N6" (at 35.56 177.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "736bf3b6-0aca-5a7f-9d99-6a3a32289895"))
 (wire (pts (xy 53.34 175.26) (xy 55.88 175.26)) (stroke (width 0) (type default)) (uuid "fd3c1d48-6cf6-597c-a7af-b34f4b22160e"))
 (label "AO0" (at 55.88 175.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b062c04d-ac43-5c93-86f4-b132599deee0"))
-(symbol (lib_id "Device:R") (at 25.4 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "90d5b173-a4ef-5ced-a2d2-2f77c1ca646f") (property "Reference" "R11" (at 25.4 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 25.4 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e89bfc8d-9c6a-56c9-88af-5a3170aadbcb")) (pin "2" (uuid "d44aeb42-76df-569a-ab8f-870ddf8c11d0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R11") (unit 1)))))
+(symbol (lib_id "Device:R") (at 25.4 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "90d5b173-a4ef-5ced-a2d2-2f77c1ca646f") (property "Reference" "R11" (at 25.4 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 25.4 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C328424" (at 25.4 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e89bfc8d-9c6a-56c9-88af-5a3170aadbcb")) (pin "2" (uuid "d44aeb42-76df-569a-ab8f-870ddf8c11d0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R11") (unit 1)))))
 (wire (pts (xy 25.4 163.83) (xy 25.4 161.29)) (stroke (width 0) (type default)) (uuid "95cde352-3f79-5bca-8242-8564ddc16cc0"))
 (label "X" (at 25.4 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c229d9fc-f419-52ef-b7dc-8b74bb8f5e5f"))
 (wire (pts (xy 25.4 171.45) (xy 25.4 173.99)) (stroke (width 0) (type default)) (uuid "fea078fb-8877-546e-95f0-79a3eb776902"))
 (label "N6" (at 25.4 173.99 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e8b70bd2-18e2-5c44-9c53-83cca1776b4d"))
-(symbol (lib_id "Device:R") (at 45.72 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7c3b1bef-d3bf-5594-94ed-2a6f91e9549a") (property "Reference" "R12" (at 45.72 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 45.72 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "05e61ff4-dff8-5f46-8ac7-3be8d40adac8")) (pin "2" (uuid "78d92081-ce79-5946-b45d-0358ef84f693")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R12") (unit 1)))))
+(symbol (lib_id "Device:R") (at 45.72 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7c3b1bef-d3bf-5594-94ed-2a6f91e9549a") (property "Reference" "R12" (at 45.72 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 45.72 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 45.72 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "05e61ff4-dff8-5f46-8ac7-3be8d40adac8")) (pin "2" (uuid "78d92081-ce79-5946-b45d-0358ef84f693")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R12") (unit 1)))))
 (wire (pts (xy 45.72 156.21) (xy 45.72 153.67)) (stroke (width 0) (type default)) (uuid "ba774e0c-3056-57c7-89ad-21289cfeeec8"))
 (label "N6" (at 45.72 153.67 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "19a69c22-2ff9-5c70-877d-6cbf3482d8a1"))
 (wire (pts (xy 45.72 163.83) (xy 45.72 166.37)) (stroke (width 0) (type default)) (uuid "0ceb6e82-1ff8-5739-9353-b31406a708ab"))
 (label "AO0" (at 45.72 166.37 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "48ba15a1-962e-5538-bf45-8a7a18def9d9"))
-(symbol (lib_id "Device:R") (at 66.04 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3dc8cf22-28da-5fb8-a808-6137967cc8c1") (property "Reference" "R13" (at 66.04 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 66.04 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4646b83c-65aa-53d9-b342-50f73ab9fee4")) (pin "2" (uuid "1ff701b7-98ff-536c-a460-0afe08e80fcc")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R13") (unit 1)))))
+(symbol (lib_id "Device:R") (at 66.04 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3dc8cf22-28da-5fb8-a808-6137967cc8c1") (property "Reference" "R13" (at 66.04 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 66.04 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C21190" (at 66.04 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4646b83c-65aa-53d9-b342-50f73ab9fee4")) (pin "2" (uuid "1ff701b7-98ff-536c-a460-0afe08e80fcc")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R13") (unit 1)))))
 (wire (pts (xy 66.04 163.83) (xy 66.04 161.29)) (stroke (width 0) (type default)) (uuid "4e9e3a7f-4a0e-5379-8e4d-4ed70a6c9850"))
 (label "AO0" (at 66.04 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6e2045c8-c96b-5398-91c3-b45bcb6b8bf5"))
 (wire (pts (xy 66.04 171.45) (xy 66.04 173.99)) (stroke (width 0) (type default)) (uuid "2110d4d0-9557-5152-8acf-171bf3803f61"))
@@ -4301,7 +5418,7 @@
 (label "ADC0" (at 78.74 193.04 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0916c445-4963-5774-948a-85965b703146"))
 (wire (pts (xy 86.36 185.42) (xy 88.9 185.42)) (stroke (width 0) (type default)) (uuid "303331f4-f44c-5e5b-8167-f81eb43492d0"))
 (label "3V3" (at 88.9 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8940f728-f2c7-5807-ad7d-ed21b96b85cd"))
-(symbol (lib_id "Device:C") (at 93.98 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce9c0703-ad87-5e10-b6c9-f825f5afaba4") (property "Reference" "C8" (at 93.98 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 93.98 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0049bacd-532f-5bdc-b9da-e0825f75fd82")) (pin "2" (uuid "1cd6be22-f486-5148-8df9-9fa4bea39fd3")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C8") (unit 1)))))
+(symbol (lib_id "Device:C") (at 93.98 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce9c0703-ad87-5e10-b6c9-f825f5afaba4") (property "Reference" "C8" (at 93.98 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 93.98 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C343870" (at 93.98 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0049bacd-532f-5bdc-b9da-e0825f75fd82")) (pin "2" (uuid "1cd6be22-f486-5148-8df9-9fa4bea39fd3")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C8") (unit 1)))))
 (wire (pts (xy 93.98 181.61) (xy 93.98 179.07)) (stroke (width 0) (type default)) (uuid "aaacd29e-7fbe-5d58-a36b-5e64bdd309ed"))
 (label "ADC0" (at 93.98 179.07 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c891fd7e-7c0b-5960-8f78-4c5d0ddeb3f6"))
 (wire (pts (xy 93.98 189.23) (xy 93.98 191.77)) (stroke (width 0) (type default)) (uuid "d1f301a6-cb06-54b8-8367-933917bc3d5b"))
@@ -4313,17 +5430,17 @@
 (label "N7" (at 119.38 177.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "22ccf518-0a32-507b-b8d3-4107cf2dce11"))
 (wire (pts (xy 137.16 175.26) (xy 139.7 175.26)) (stroke (width 0) (type default)) (uuid "20768deb-e5e7-5029-aaf5-f7f56823c5c7"))
 (label "AO1" (at 139.7 175.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7962076-b87c-5493-aee2-719781418900"))
-(symbol (lib_id "Device:R") (at 109.22 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8d3e2554-bc96-5ba6-af8c-c90c7d98235a") (property "Reference" "R14" (at 109.22 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 109.22 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cf4cfe4d-6fe3-5c89-ba86-fe2dc040c176")) (pin "2" (uuid "9cf895c8-d84c-5dfa-a4c9-d6f65193d994")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R14") (unit 1)))))
+(symbol (lib_id "Device:R") (at 109.22 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8d3e2554-bc96-5ba6-af8c-c90c7d98235a") (property "Reference" "R14" (at 109.22 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 109.22 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C328424" (at 109.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cf4cfe4d-6fe3-5c89-ba86-fe2dc040c176")) (pin "2" (uuid "9cf895c8-d84c-5dfa-a4c9-d6f65193d994")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R14") (unit 1)))))
 (wire (pts (xy 109.22 163.83) (xy 109.22 161.29)) (stroke (width 0) (type default)) (uuid "ff63e81c-b574-52d5-bc95-3d1e49c8f332"))
 (label "YM" (at 109.22 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "02f9054b-2505-501d-a4e2-438120856710"))
 (wire (pts (xy 109.22 171.45) (xy 109.22 173.99)) (stroke (width 0) (type default)) (uuid "d2a02d72-d00a-53f4-a409-648c7d1bf7ff"))
 (label "N7" (at 109.22 173.99 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3e7bc4d4-59c1-5950-bdd0-e9872c3be307"))
-(symbol (lib_id "Device:R") (at 129.54 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04cbbc68-97f8-5de3-8c30-20be1dde3eca") (property "Reference" "R15" (at 129.54 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 129.54 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "755938e3-7f7b-5d5d-a3c2-769a9ebaca07")) (pin "2" (uuid "3940520e-57c1-5acb-96af-792bb0489663")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R15") (unit 1)))))
+(symbol (lib_id "Device:R") (at 129.54 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04cbbc68-97f8-5de3-8c30-20be1dde3eca") (property "Reference" "R15" (at 129.54 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 129.54 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 129.54 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "755938e3-7f7b-5d5d-a3c2-769a9ebaca07")) (pin "2" (uuid "3940520e-57c1-5acb-96af-792bb0489663")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R15") (unit 1)))))
 (wire (pts (xy 129.54 156.21) (xy 129.54 153.67)) (stroke (width 0) (type default)) (uuid "a3538de8-2943-5cc0-bc32-876ef4a39fd0"))
 (label "N7" (at 129.54 153.67 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6d96051d-9c9e-5831-ba31-f7889d99f72e"))
 (wire (pts (xy 129.54 163.83) (xy 129.54 166.37)) (stroke (width 0) (type default)) (uuid "12b8e176-2417-5c53-8965-ae1efe93ed01"))
 (label "AO1" (at 129.54 166.37 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f76a43e1-6e89-5927-88d9-9ca6e81a0a2c"))
-(symbol (lib_id "Device:R") (at 149.86 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b96f52ba-02f9-5838-84fa-ce4e6b99eb3d") (property "Reference" "R16" (at 149.86 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 149.86 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "be41ad71-7b43-51df-8d4a-f85c077aec0d")) (pin "2" (uuid "79c9c3a2-f750-5593-b3af-5d50725fe5e0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R16") (unit 1)))))
+(symbol (lib_id "Device:R") (at 149.86 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b96f52ba-02f9-5838-84fa-ce4e6b99eb3d") (property "Reference" "R16" (at 149.86 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 149.86 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C21190" (at 149.86 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "be41ad71-7b43-51df-8d4a-f85c077aec0d")) (pin "2" (uuid "79c9c3a2-f750-5593-b3af-5d50725fe5e0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R16") (unit 1)))))
 (wire (pts (xy 149.86 163.83) (xy 149.86 161.29)) (stroke (width 0) (type default)) (uuid "4916d42d-c196-5675-9685-491655080efa"))
 (label "AO1" (at 149.86 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9beec41-49e9-5924-b6a2-298bf1d35524"))
 (wire (pts (xy 149.86 171.45) (xy 149.86 173.99)) (stroke (width 0) (type default)) (uuid "339b670f-f717-56ed-9b2b-181d571e01d4"))
@@ -4335,7 +5452,7 @@
 (label "ADC1" (at 165.1 193.04 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c78ffa1e-a373-5d97-95ff-707a98c2cad9"))
 (wire (pts (xy 172.72 185.42) (xy 175.26 185.42)) (stroke (width 0) (type default)) (uuid "35f40423-6ca6-5282-b0e8-7acb11e0f8e9"))
 (label "3V3" (at 175.26 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b1a34195-d337-56d2-8258-73426ea94470"))
-(symbol (lib_id "Device:C") (at 180.34 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "41289c8a-243b-5830-a329-737f795dc20a") (property "Reference" "C9" (at 180.34 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 180.34 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5e6d8a50-010b-5764-b3bb-57e2d748194f")) (pin "2" (uuid "6a8ea423-0e91-5c8d-9133-ef210124b3e0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C9") (unit 1)))))
+(symbol (lib_id "Device:C") (at 180.34 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "41289c8a-243b-5830-a329-737f795dc20a") (property "Reference" "C9" (at 180.34 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 180.34 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C343870" (at 180.34 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5e6d8a50-010b-5764-b3bb-57e2d748194f")) (pin "2" (uuid "6a8ea423-0e91-5c8d-9133-ef210124b3e0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C9") (unit 1)))))
 (wire (pts (xy 180.34 181.61) (xy 180.34 179.07)) (stroke (width 0) (type default)) (uuid "8f028c31-6b90-5ad7-8794-82400b1ca595"))
 (label "ADC1" (at 180.34 179.07 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "852b9405-804a-53b0-8047-bb00ee4e480e"))
 (wire (pts (xy 180.34 189.23) (xy 180.34 191.77)) (stroke (width 0) (type default)) (uuid "d7d3676b-aac3-55ed-ab6b-4a736693a221"))
@@ -4347,17 +5464,17 @@
 (label "N8" (at 205.74 177.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d40c1ef9-719d-5e4f-acc3-768b51e6b108"))
 (wire (pts (xy 223.52 175.26) (xy 226.06 175.26)) (stroke (width 0) (type default)) (uuid "aee8cbfb-1db9-5c06-90cc-1c087e51e347"))
 (label "AO2" (at 226.06 175.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "020bfff2-df3f-5bc0-b87f-24e669b16a69"))
-(symbol (lib_id "Device:R") (at 195.58 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "18200cfc-f390-598b-ac18-4f3a02d054f5") (property "Reference" "R17" (at 195.58 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 195.58 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a6c6db13-295c-5633-9239-bfcd7d52c7e5")) (pin "2" (uuid "dd09f3d9-2ecf-5b7d-bdcd-4aba8dd260bd")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R17") (unit 1)))))
+(symbol (lib_id "Device:R") (at 195.58 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "18200cfc-f390-598b-ac18-4f3a02d054f5") (property "Reference" "R17" (at 195.58 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "20k 0.1%" (at 195.58 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C328424" (at 195.58 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a6c6db13-295c-5633-9239-bfcd7d52c7e5")) (pin "2" (uuid "dd09f3d9-2ecf-5b7d-bdcd-4aba8dd260bd")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R17") (unit 1)))))
 (wire (pts (xy 195.58 163.83) (xy 195.58 161.29)) (stroke (width 0) (type default)) (uuid "d902d038-e3d5-5b11-8220-b1c8ff78c5f7"))
 (label "Z" (at 195.58 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "172af700-36de-5075-aceb-7042febc8a63"))
 (wire (pts (xy 195.58 171.45) (xy 195.58 173.99)) (stroke (width 0) (type default)) (uuid "1072cdd8-5916-5a64-9f94-08759cc4cfc5"))
 (label "N8" (at 195.58 173.99 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0a95c79d-03b5-51ab-93f9-f5f16d6a1ad2"))
-(symbol (lib_id "Device:R") (at 215.9 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a0a9db60-4970-5e60-b828-d45a917f460d") (property "Reference" "R18" (at 215.9 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 215.9 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "70b7aec2-0e88-5fef-b3de-384f072af564")) (pin "2" (uuid "7aefca54-ff44-5a0c-b2c7-ccb7a29523a6")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R18") (unit 1)))))
+(symbol (lib_id "Device:R") (at 215.9 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a0a9db60-4970-5e60-b828-d45a917f460d") (property "Reference" "R18" (at 215.9 156.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 0.1%" (at 215.9 164.02 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95204" (at 215.9 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "70b7aec2-0e88-5fef-b3de-384f072af564")) (pin "2" (uuid "7aefca54-ff44-5a0c-b2c7-ccb7a29523a6")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R18") (unit 1)))))
 (wire (pts (xy 215.9 156.21) (xy 215.9 153.67)) (stroke (width 0) (type default)) (uuid "04faaa33-efcf-5342-a10e-f7a53f5739d4"))
 (label "N8" (at 215.9 153.67 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d30123fc-8344-5928-9614-5a1e24cbc611"))
 (wire (pts (xy 215.9 163.83) (xy 215.9 166.37)) (stroke (width 0) (type default)) (uuid "e02198a1-ea16-5f7f-a469-652a94e6ae6f"))
 (label "AO2" (at 215.9 166.37 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "654a2af7-6cd2-561a-b7c3-b380f98a3523"))
-(symbol (lib_id "Device:R") (at 236.22 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ee750a87-214b-54fd-a5e3-11fec34163a5") (property "Reference" "R19" (at 236.22 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 236.22 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "798626f6-eb09-51af-b395-28843247290c")) (pin "2" (uuid "5d432c25-1ac0-5c93-8e9b-5a1323f91dc1")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R19") (unit 1)))))
+(symbol (lib_id "Device:R") (at 236.22 167.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ee750a87-214b-54fd-a5e3-11fec34163a5") (property "Reference" "R19" (at 236.22 163.64 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 1%" (at 236.22 171.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C21190" (at 236.22 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "798626f6-eb09-51af-b395-28843247290c")) (pin "2" (uuid "5d432c25-1ac0-5c93-8e9b-5a1323f91dc1")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R19") (unit 1)))))
 (wire (pts (xy 236.22 163.83) (xy 236.22 161.29)) (stroke (width 0) (type default)) (uuid "2e932069-4597-5ea6-bd8a-d97da529c5fb"))
 (label "AO2" (at 236.22 161.29 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9ed121c-42fe-5739-a1b4-49b3d7756849"))
 (wire (pts (xy 236.22 171.45) (xy 236.22 173.99)) (stroke (width 0) (type default)) (uuid "55e54822-8c1c-58b6-b16f-d55ea72df682"))
@@ -4369,7 +5486,7 @@
 (label "ADC2" (at 248.92 193.04 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "005f166e-eb38-5996-ae67-72f495fcbec0"))
 (wire (pts (xy 256.54 185.42) (xy 259.08 185.42)) (stroke (width 0) (type default)) (uuid "9e458dcb-d021-5cba-941b-d7d74e0d141d"))
 (label "3V3" (at 259.08 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf753ba8-a580-539b-af37-6880c41d117b"))
-(symbol (lib_id "Device:C") (at 264.16 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3f1a9257-d4e0-5f21-b949-af21573cd0d5") (property "Reference" "C10" (at 264.16 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 264.16 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d8c53beb-d9ca-5335-8d0d-8936a185ec2e")) (pin "2" (uuid "e8cc8948-464b-53b6-9325-9048781c9db0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C10") (unit 1)))))
+(symbol (lib_id "Device:C") (at 264.16 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3f1a9257-d4e0-5f21-b949-af21573cd0d5") (property "Reference" "C10" (at 264.16 181.42 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7n" (at 264.16 189.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C343870" (at 264.16 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d8c53beb-d9ca-5335-8d0d-8936a185ec2e")) (pin "2" (uuid "e8cc8948-464b-53b6-9325-9048781c9db0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C10") (unit 1)))))
 (wire (pts (xy 264.16 181.61) (xy 264.16 179.07)) (stroke (width 0) (type default)) (uuid "70c0dd64-59e8-5981-8b70-2187dc9236bf"))
 (label "ADC2" (at 264.16 179.07 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9a699cc0-76d9-526b-b651-34d69c40ad0a"))
 (wire (pts (xy 264.16 189.23) (xy 264.16 191.77)) (stroke (width 0) (type default)) (uuid "f12aa1ec-026a-5744-a6fb-5ea5f3013a7a"))
@@ -4379,17 +5496,17 @@
 (label "+5VA" (at 266.7 165.1 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "72869d79-995a-5694-bcf2-09bc86bfbd17"))
 (wire (pts (xy 266.7 182.88) (xy 266.7 185.42)) (stroke (width 0) (type default)) (uuid "488d6cc6-a5e1-56d3-88f8-fdddf6f2dc51"))
 (label "-5V" (at 266.7 185.42 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "66b2e5ec-d4d0-5050-92c2-acfd745ab34a"))
-(symbol (lib_id "Device:C") (at 281.94 170.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c28a1804-5494-50f3-b4f4-7fbd460c3740") (property "Reference" "C11" (at 281.94 166.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 281.94 174.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0d1e6346-1c12-5bfc-a4b9-d5008e105c44")) (pin "2" (uuid "3db7ffe2-03ed-529d-a495-e50bdf912c15")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C11") (unit 1)))))
+(symbol (lib_id "Device:C") (at 281.94 170.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c28a1804-5494-50f3-b4f4-7fbd460c3740") (property "Reference" "C11" (at 281.94 166.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 281.94 174.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 281.94 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0d1e6346-1c12-5bfc-a4b9-d5008e105c44")) (pin "2" (uuid "3db7ffe2-03ed-529d-a495-e50bdf912c15")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C11") (unit 1)))))
 (wire (pts (xy 281.94 166.37) (xy 281.94 163.83)) (stroke (width 0) (type default)) (uuid "3ab66230-3397-50b6-a1dd-5c6a96e0b50a"))
 (label "+5VA" (at 281.94 163.83 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2810cd6a-a0e7-51d4-8571-6efa36dc5d86"))
 (wire (pts (xy 281.94 173.99) (xy 281.94 176.53)) (stroke (width 0) (type default)) (uuid "ef896724-76b7-5cce-92e8-2cb708d6617b"))
 (label "GND" (at 281.94 176.53 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4df00218-4f91-5841-8438-5eb3a45870b4"))
-(symbol (lib_id "Device:C") (at 289.56 170.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "530e2472-b9da-5f66-a0eb-f3fc8723045e") (property "Reference" "C12" (at 289.56 166.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 289.56 174.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "dae1591e-bd15-5e2b-b64d-ec092c3b94f7")) (pin "2" (uuid "c32bff0e-2f8a-5f20-a1f2-354900f642a0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C12") (unit 1)))))
+(symbol (lib_id "Device:C") (at 289.56 170.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "530e2472-b9da-5f66-a0eb-f3fc8723045e") (property "Reference" "C12" (at 289.56 166.18 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 289.56 174.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 289.56 170.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "dae1591e-bd15-5e2b-b64d-ec092c3b94f7")) (pin "2" (uuid "c32bff0e-2f8a-5f20-a1f2-354900f642a0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C12") (unit 1)))))
 (wire (pts (xy 289.56 166.37) (xy 289.56 163.83)) (stroke (width 0) (type default)) (uuid "21f3c8f6-d60b-5820-a02a-0f82db1271d0"))
 (label "-5V" (at 289.56 163.83 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "670ef030-8048-5f16-9d4c-5bc20d0a518a"))
 (wire (pts (xy 289.56 173.99) (xy 289.56 176.53)) (stroke (width 0) (type default)) (uuid "d5389b8b-adcb-5ff7-8982-ce73f7e71f15"))
 (label "GND" (at 289.56 176.53 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d413ea6-0450-5c56-8809-62a72fb22621"))
-(symbol (lib_id "Device:R") (at 40.64 236.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "757c597a-f7d4-50c2-8991-51793d929e38") (property "Reference" "R20" (at 40.64 232.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7k 1%" (at 40.64 240.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5b2e9f5b-114b-51e1-b3bf-015f099058c3")) (pin "2" (uuid "80390a15-77a5-5daa-817f-409cf930cc39")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R20") (unit 1)))))
+(symbol (lib_id "Device:R") (at 40.64 236.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "757c597a-f7d4-50c2-8991-51793d929e38") (property "Reference" "R20" (at 40.64 232.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7k 1%" (at 40.64 240.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C23162" (at 40.64 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5b2e9f5b-114b-51e1-b3bf-015f099058c3")) (pin "2" (uuid "80390a15-77a5-5daa-817f-409cf930cc39")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R20") (unit 1)))))
 (wire (pts (xy 40.64 232.41) (xy 40.64 229.87)) (stroke (width 0) (type default)) (uuid "2e3ddd6c-9915-53a2-b8c9-5b1cdf289bac"))
 (label "+5VA" (at 40.64 229.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8b185df0-9095-57a6-b23b-0fff71b344f5"))
 (wire (pts (xy 40.64 240.03) (xy 40.64 242.57)) (stroke (width 0) (type default)) (uuid "3e761eb3-21d7-59f0-bdcf-a0bd369dd806"))
@@ -4399,32 +5516,32 @@
 (label "GND" (at 54.61 243.84 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "db698e95-3389-5cd1-a2f9-a6db323d6a64"))
 (wire (pts (xy 64.77 243.84) (xy 67.31 243.84)) (stroke (width 0) (type default)) (uuid "d7fbb64d-2f73-559f-b54b-8de8d7d57bed"))
 (label "VREF" (at 67.31 243.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "06e364df-fe95-581a-9f6c-897f2fb10f34"))
-(symbol (lib_id "Device:C") (at 76.2 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "61983972-500c-50ed-9d30-edad7369c9f9") (property "Reference" "C13" (at 76.2 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 76.2 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ce71dbe7-2d01-5b96-abda-bb0db368d4de")) (pin "2" (uuid "3cd9a9d1-c46c-52ff-91e5-301430c39bf4")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C13") (unit 1)))))
+(symbol (lib_id "Device:C") (at 76.2 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "61983972-500c-50ed-9d30-edad7369c9f9") (property "Reference" "C13" (at 76.2 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 76.2 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 76.2 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ce71dbe7-2d01-5b96-abda-bb0db368d4de")) (pin "2" (uuid "3cd9a9d1-c46c-52ff-91e5-301430c39bf4")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C13") (unit 1)))))
 (wire (pts (xy 76.2 240.03) (xy 76.2 237.49)) (stroke (width 0) (type default)) (uuid "dba65f37-148e-523c-b3e3-494b75f5eb82"))
 (label "VREF" (at 76.2 237.49 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "37dd2684-59f4-5001-a89c-82af53093cb1"))
 (wire (pts (xy 76.2 247.65) (xy 76.2 250.19)) (stroke (width 0) (type default)) (uuid "137e1354-fd20-54e3-a701-f876d9fe5e05"))
 (label "GND" (at 76.2 250.19 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9ea75f12-bbe7-5133-9c9b-4489e0114d3d"))
-(symbol (lib_id "Device:R") (at 93.98 236.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6fec09fa-1175-5c99-ae10-175d37d2f311") (property "Reference" "R21" (at 93.98 232.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "15k 1%" (at 93.98 240.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2b50de15-f411-5665-9ea2-9d8851ce791a")) (pin "2" (uuid "eb9810fb-798e-52b1-9c44-9de3c9f3ed17")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R21") (unit 1)))))
+(symbol (lib_id "Device:R") (at 93.98 236.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6fec09fa-1175-5c99-ae10-175d37d2f311") (property "Reference" "R21" (at 93.98 232.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "15k 1%" (at 93.98 240.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C177614" (at 93.98 236.22 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2b50de15-f411-5665-9ea2-9d8851ce791a")) (pin "2" (uuid "eb9810fb-798e-52b1-9c44-9de3c9f3ed17")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R21") (unit 1)))))
 (wire (pts (xy 93.98 232.41) (xy 93.98 229.87)) (stroke (width 0) (type default)) (uuid "9e937b81-487d-58ae-9972-2fc16274134d"))
 (label "VREF" (at 93.98 229.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ea8978ee-ad85-5184-b519-148b838fc271"))
 (wire (pts (xy 93.98 240.03) (xy 93.98 242.57)) (stroke (width 0) (type default)) (uuid "62593b81-9506-5b8d-abd7-ee3deecb9d1d"))
 (label "VB" (at 93.98 242.57 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "749b0605-d3ed-58f0-9907-3a2d671fadc4"))
-(symbol (lib_id "Device:R") (at 93.98 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25390fdc-4e96-5ae3-91b3-bfed3b14cb56") (property "Reference" "R22" (at 93.98 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "11.8k 1%" (at 93.98 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "640841cf-f44e-5d48-897a-904112b2f55d")) (pin "2" (uuid "766302f0-1a4e-5264-8ac9-e2336d1a7718")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R22") (unit 1)))))
+(symbol (lib_id "Device:R") (at 93.98 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25390fdc-4e96-5ae3-91b3-bfed3b14cb56") (property "Reference" "R22" (at 93.98 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "11.8k 1%" (at 93.98 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C22861" (at 93.98 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "640841cf-f44e-5d48-897a-904112b2f55d")) (pin "2" (uuid "766302f0-1a4e-5264-8ac9-e2336d1a7718")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R22") (unit 1)))))
 (wire (pts (xy 93.98 250.19) (xy 93.98 247.65)) (stroke (width 0) (type default)) (uuid "65f9392f-4d68-5351-8a2d-4cc0ccf4c3e4"))
 (label "VB" (at 93.98 247.65 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dd6bc398-b117-590a-afec-10f153a98792"))
 (wire (pts (xy 93.98 257.81) (xy 93.98 260.35)) (stroke (width 0) (type default)) (uuid "3da5d63d-a192-57b9-b935-21bda1740ce1"))
 (label "GND" (at 93.98 260.35 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6252ae31-97a2-5e92-83b9-a6bf9aac55ef"))
-(symbol (lib_id "Device:C") (at 109.22 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "332cc3b9-50d3-5394-9cfb-1e9742cc4619") (property "Reference" "C14" (at 109.22 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 109.22 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "437256b6-0d61-5c4e-9ab6-929661c233a7")) (pin "2" (uuid "418388b7-134d-518d-a415-deb4944a5720")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C14") (unit 1)))))
+(symbol (lib_id "Device:C") (at 109.22 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "332cc3b9-50d3-5394-9cfb-1e9742cc4619") (property "Reference" "C14" (at 109.22 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 109.22 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 109.22 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "437256b6-0d61-5c4e-9ab6-929661c233a7")) (pin "2" (uuid "418388b7-134d-518d-a415-deb4944a5720")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C14") (unit 1)))))
 (wire (pts (xy 109.22 250.19) (xy 109.22 247.65)) (stroke (width 0) (type default)) (uuid "4a411bff-a1ee-5451-9452-d0a4f259a316"))
 (label "VB" (at 109.22 247.65 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d83b2517-a840-5c40-8b2e-e87effa2b1ea"))
 (wire (pts (xy 109.22 257.81) (xy 109.22 260.35)) (stroke (width 0) (type default)) (uuid "612e203a-fbdf-5799-9470-4eb295f5f2f0"))
 (label "GND" (at 109.22 260.35 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4bd4674e-12d2-5a5e-a32e-55e7b666679a"))
-(symbol (lib_id "Device:FerriteBead") (at 160.02 238.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8e4ea741-85aa-512d-8886-4bb2b2674a5d") (property "Reference" "FB1" (at 160.02 234.76 0) (effects (font (size 1.27 1.27)))) (property "Value" "600R@100MHz" (at 160.02 242.76 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_0805_2012Metric" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "TBD" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7193787d-0210-5f2d-9032-5214c2c4a472")) (pin "2" (uuid "93f919e2-1085-5e6f-8b22-3dd244e9c619")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "FB1") (unit 1)))))
+(symbol (lib_id "Device:FerriteBead") (at 160.02 238.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8e4ea741-85aa-512d-8886-4bb2b2674a5d") (property "Reference" "FB1" (at 160.02 234.76 0) (effects (font (size 1.27 1.27)))) (property "Value" "600R@100MHz" (at 160.02 242.76 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_0805_2012Metric" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C1017" (at 160.02 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7193787d-0210-5f2d-9032-5214c2c4a472")) (pin "2" (uuid "93f919e2-1085-5e6f-8b22-3dd244e9c619")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "FB1") (unit 1)))))
 (wire (pts (xy 160.02 234.95) (xy 160.02 232.41)) (stroke (width 0) (type default)) (uuid "a960c7bb-4b2a-5096-8a69-464632627ad9"))
 (label "VBUS" (at 160.02 232.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6a3a6fa9-418f-5888-837e-13d981d777f5"))
 (wire (pts (xy 160.02 242.57) (xy 160.02 245.11)) (stroke (width 0) (type default)) (uuid "0fde5a67-3b2b-5490-957f-a99265450e4c"))
 (label "+5VA" (at 160.02 245.11 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "61d5a2d2-8066-52b1-aba9-6fdeffaa7e81"))
-(symbol (lib_id "Device:C") (at 172.72 238.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "70c6b30c-57d1-5e88-8134-77b24fdd63be") (property "Reference" "C15" (at 172.72 234.76 0) (effects (font (size 1.27 1.27)))) (property "Value" "10u" (at 172.72 242.76 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cb2f2864-ee5b-5b89-aa04-38d13efd1c44")) (pin "2" (uuid "a9f49c73-ed88-5d84-9199-97c351ef7808")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C15") (unit 1)))))
+(symbol (lib_id "Device:C") (at 172.72 238.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "70c6b30c-57d1-5e88-8134-77b24fdd63be") (property "Reference" "C15" (at 172.72 234.76 0) (effects (font (size 1.27 1.27)))) (property "Value" "10u" (at 172.72 242.76 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C15850" (at 172.72 238.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cb2f2864-ee5b-5b89-aa04-38d13efd1c44")) (pin "2" (uuid "a9f49c73-ed88-5d84-9199-97c351ef7808")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C15") (unit 1)))))
 (wire (pts (xy 172.72 234.95) (xy 172.72 232.41)) (stroke (width 0) (type default)) (uuid "1d52c370-66a2-5889-b8bc-2703e6675be2"))
 (label "+5VA" (at 172.72 232.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2b19613a-ee71-57da-a11c-90a104914bca"))
 (wire (pts (xy 172.72 242.57) (xy 172.72 245.11)) (stroke (width 0) (type default)) (uuid "80ee837b-46fa-5391-82ea-5406cae44ce1"))
@@ -4451,37 +5568,135 @@
 (label "VFB" (at 233.68 246.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c3111a2f-fb0e-5642-ba6f-efeedafe027b"))
 (wire (pts (xy 231.14 251.46) (xy 233.68 251.46)) (stroke (width 0) (type default)) (uuid "3b0503af-3538-5bbf-9c7d-14de6b15a356"))
 (label "CPOUT" (at 233.68 251.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e43f5318-a15b-558f-b28e-78170d225208"))
-(symbol (lib_id "Device:C") (at 195.58 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e5ff0ea-00f2-59aa-a6cf-820a4b8a962e") (property "Reference" "C16" (at 195.58 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "2.2u" (at 195.58 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4255b1ed-992a-5959-861b-9fb67cc47f75")) (pin "2" (uuid "fbe4664c-bdfb-5355-952a-324801b7cb5a")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C16") (unit 1)))))
+(symbol (lib_id "Device:C") (at 195.58 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e5ff0ea-00f2-59aa-a6cf-820a4b8a962e") (property "Reference" "C16" (at 195.58 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7u" (at 195.58 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C7472969" (at 195.58 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4255b1ed-992a-5959-861b-9fb67cc47f75")) (pin "2" (uuid "fbe4664c-bdfb-5355-952a-324801b7cb5a")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C16") (unit 1)))))
 (wire (pts (xy 195.58 240.03) (xy 195.58 237.49)) (stroke (width 0) (type default)) (uuid "98facf8c-9728-5ccf-921e-4c6c8a3ec1a6"))
 (label "VBUS" (at 195.58 237.49 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "19143858-e079-5c40-8583-bc9b38674451"))
 (wire (pts (xy 195.58 247.65) (xy 195.58 250.19)) (stroke (width 0) (type default)) (uuid "9f463297-93de-56da-90d6-ecc51405802b"))
 (label "GND" (at 195.58 250.19 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "73cee3b4-4113-538e-af54-653a0835593a"))
-(symbol (lib_id "Device:C") (at 200.66 261.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e8f13c3-045c-5e22-beee-9d91530c45ec") (property "Reference" "C17" (at 200.66 257.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "1u" (at 200.66 265.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ecc19ab1-c36e-5f67-8c7b-63ec752ed481")) (pin "2" (uuid "aef635de-440d-53ca-bdfe-faf9de15dc95")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C17") (unit 1)))))
+(symbol (lib_id "Device:C") (at 200.66 261.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e8f13c3-045c-5e22-beee-9d91530c45ec") (property "Reference" "C17" (at 200.66 257.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "1u" (at 200.66 265.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C91186" (at 200.66 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ecc19ab1-c36e-5f67-8c7b-63ec752ed481")) (pin "2" (uuid "aef635de-440d-53ca-bdfe-faf9de15dc95")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C17") (unit 1)))))
 (wire (pts (xy 200.66 257.81) (xy 200.66 255.27)) (stroke (width 0) (type default)) (uuid "56376286-4e55-51b1-9d96-3aeeab65e013"))
 (label "CP+" (at 200.66 255.27 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e2bfdf82-9194-585f-9e97-f3bfbf6a560c"))
 (wire (pts (xy 200.66 265.43) (xy 200.66 267.97)) (stroke (width 0) (type default)) (uuid "8816184a-91ba-5fcf-8ff5-ccf9836f201e"))
 (label "CP-" (at 200.66 267.97 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c329fdf1-ece5-543b-ab33-0fe6572d8260"))
-(symbol (lib_id "Device:C") (at 243.84 261.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "657294f3-8d3b-5b71-ac96-4778b04f57eb") (property "Reference" "C18" (at 243.84 257.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "2.2u" (at 243.84 265.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "49f1681a-fbb2-5533-a59f-b920ff4845f4")) (pin "2" (uuid "4b46ddc4-30cc-5895-94ca-dc37dc1ad897")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C18") (unit 1)))))
+(symbol (lib_id "Device:C") (at 243.84 261.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "657294f3-8d3b-5b71-ac96-4778b04f57eb") (property "Reference" "C18" (at 243.84 257.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7u" (at 243.84 265.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C7472969" (at 243.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "49f1681a-fbb2-5533-a59f-b920ff4845f4")) (pin "2" (uuid "4b46ddc4-30cc-5895-94ca-dc37dc1ad897")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C18") (unit 1)))))
 (wire (pts (xy 243.84 257.81) (xy 243.84 255.27)) (stroke (width 0) (type default)) (uuid "8855a946-fe12-5b00-beaf-76311457eb7c"))
 (label "CPOUT" (at 243.84 255.27 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bbff0fb0-7f1a-554a-bc78-46cc5e3a8f39"))
 (wire (pts (xy 243.84 265.43) (xy 243.84 267.97)) (stroke (width 0) (type default)) (uuid "572de9cd-d599-5385-a695-2d2e89d7f3e1"))
 (label "GND" (at 243.84 267.97 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "07c6c88e-90b1-5022-89f9-ac9db7120dee"))
-(symbol (lib_id "Device:C") (at 254 248.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "816c66ff-a827-52f8-8d08-e221c890226a") (property "Reference" "C19" (at 254 244.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "2.2u" (at 254 252.92 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4de7505d-3303-57d7-a6af-46580f2717e9")) (pin "2" (uuid "a058e4c0-7221-5d99-8cbb-7db1c1c6edee")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C19") (unit 1)))))
+(symbol (lib_id "Device:C") (at 254 248.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "816c66ff-a827-52f8-8d08-e221c890226a") (property "Reference" "C19" (at 254 244.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7u" (at 254 252.92 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C7472969" (at 254 248.92 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4de7505d-3303-57d7-a6af-46580f2717e9")) (pin "2" (uuid "a058e4c0-7221-5d99-8cbb-7db1c1c6edee")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C19") (unit 1)))))
 (wire (pts (xy 254 245.11) (xy 254 242.57)) (stroke (width 0) (type default)) (uuid "80c9f8fb-d5dc-528d-8c9b-f96d33f31708"))
 (label "-5V" (at 254 242.57 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c75be5f-019d-52d9-b7eb-a4e81cc890d7"))
 (wire (pts (xy 254 252.73) (xy 254 255.27)) (stroke (width 0) (type default)) (uuid "213aa7c2-412c-5b31-9157-7f514ce54d5c"))
 (label "GND" (at 254 255.27 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4b737a97-b446-5b15-b653-ba7767ae9583"))
-(symbol (lib_id "Device:R") (at 264.16 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "885a8fe3-aaef-5318-9fed-7bf5f886043b") (property "Reference" "R23" (at 264.16 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "270k 1%" (at 264.16 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fb2cc4f5-e8bd-5f92-891b-f9da63663128")) (pin "2" (uuid "c114b176-a541-590c-b84c-2f9e6d9f8a7e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R23") (unit 1)))))
+(symbol (lib_id "Device:R") (at 264.16 243.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "885a8fe3-aaef-5318-9fed-7bf5f886043b") (property "Reference" "R23" (at 264.16 239.84 0) (effects (font (size 1.27 1.27)))) (property "Value" "220k 1%" (at 264.16 247.84 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C22961" (at 264.16 243.84 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fb2cc4f5-e8bd-5f92-891b-f9da63663128")) (pin "2" (uuid "c114b176-a541-590c-b84c-2f9e6d9f8a7e")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R23") (unit 1)))))
 (wire (pts (xy 264.16 240.03) (xy 264.16 237.49)) (stroke (width 0) (type default)) (uuid "9edc85a6-c19f-5214-87de-119337964f40"))
 (label "-5V" (at 264.16 237.49 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d7af16da-d8f2-55e2-8365-fd0b17fdf5d0"))
 (wire (pts (xy 264.16 247.65) (xy 264.16 250.19)) (stroke (width 0) (type default)) (uuid "59e8ab9b-c087-5f06-b772-1a42e0684bcb"))
 (label "VFB" (at 264.16 250.19 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2c74fdfb-0267-532f-8add-5e287e9ec62f"))
-(symbol (lib_id "Device:R") (at 274.32 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dc8210f0-cb1b-536a-beae-4059cf4bcea3") (property "Reference" "R24" (at 274.32 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 1%" (at 274.32 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a2270b17-b8cb-5e33-8dc1-4e21eff89df6")) (pin "2" (uuid "9047a202-0fda-560c-9515-e6a55dbb27fd")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R24") (unit 1)))))
+(symbol (lib_id "Device:R") (at 274.32 254 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dc8210f0-cb1b-536a-beae-4059cf4bcea3") (property "Reference" "R24" (at 274.32 250 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 1%" (at 274.32 258 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25803" (at 274.32 254 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a2270b17-b8cb-5e33-8dc1-4e21eff89df6")) (pin "2" (uuid "9047a202-0fda-560c-9515-e6a55dbb27fd")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R24") (unit 1)))))
 (wire (pts (xy 274.32 250.19) (xy 274.32 247.65)) (stroke (width 0) (type default)) (uuid "a2028bb7-c63f-59f8-80fd-afd070279537"))
 (label "VFB" (at 274.32 247.65 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ec1d0617-7c65-5fbc-bd9c-3f32749ffe2e"))
 (wire (pts (xy 274.32 257.81) (xy 274.32 260.35)) (stroke (width 0) (type default)) (uuid "a835263e-32a1-5e18-9e96-1443cc72b053"))
 (label "GND" (at 274.32 260.35 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "098dad82-dc56-55dc-a8db-2b70313cc4be"))
-(symbol (lib_id "Device:R") (at 320.04 139.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9f557fe1-c0f5-5ec5-86ce-09f1494215b4") (property "Reference" "R25" (at 320.04 135.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "0R " (at 320.04 143.7 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "283861b6-a1bf-53b5-a686-a5791ca9ecec")) (pin "2" (uuid "55d88678-cd7c-5ac8-a60d-1ec5e7a1c07f")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R25") (unit 1)))))
+(symbol (lib_id "Analog_Switch:CD4053B") (at 60.96 314.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86820e75-426c-5a8f-9e97-3fdd1bfea7c5") (property "Reference" "U6" (at 60.96 310.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "74HC4053" (at 60.96 318.96 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 60.96 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 60.96 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 60.96 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C507178" (at 60.96 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "11" (uuid "d68e4b32-7340-5aa2-9fdb-af1b98152af9")) (pin "10" (uuid "6f4a2c76-48ad-528f-b5fd-0174cb9ea40b")) (pin "9" (uuid "d28d7f97-3dda-5383-9412-1589f37d6bf0")) (pin "14" (uuid "63409200-7c0c-530c-9084-2b6c26f8429e")) (pin "15" (uuid "b06966d1-cec8-5bf3-b1f6-2de99a144107")) (pin "4" (uuid "86da48cb-eabd-532f-bd60-3e07a98673c8")) (pin "6" (uuid "30c9c008-6987-5683-9bf4-d11d80d47a86")) (pin "7" (uuid "bdfbe5ae-bf0a-5801-828d-cb0ffee0744a")) (pin "8" (uuid "dfc5b310-5097-5cee-931b-ba3ad423bc52")) (pin "16" (uuid "139829d0-9950-59e0-810f-58ef8a571117")) (pin "12" (uuid "deee923d-0a93-5345-baab-f4909f2ab93c")) (pin "13" (uuid "5d4d1d2a-ae91-5aa5-8dcd-7adbb6fdde4f")) (pin "2" (uuid "f93ef845-78f9-5a62-92cb-e75c7680d887")) (pin "1" (uuid "6f7124cd-38fe-570d-9eb7-8f74c9fc0eef")) (pin "5" (uuid "ee4df388-dad8-52c3-b5e2-2b41569513e3")) (pin "3" (uuid "e1b308ad-6a04-570c-87f7-0543bcbb9f30")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "U6") (unit 1)))))
+(wire (pts (xy 48.26 302.26) (xy 45.72 302.26)) (stroke (width 0) (type default)) (uuid "f6c3ecda-7be0-5246-9fad-694c0dc18cd7"))
+(label "CAL" (at 45.72 302.26 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1d5b64a0-1c7a-5697-a434-b6071550fe2d"))
+(wire (pts (xy 48.26 304.8) (xy 45.72 304.8)) (stroke (width 0) (type default)) (uuid "62bfd621-8526-54c2-a78a-81a93f0c09ae"))
+(label "CAL" (at 45.72 304.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "875a6af2-768b-5476-b630-35549731378e"))
+(wire (pts (xy 48.26 307.34) (xy 45.72 307.34)) (stroke (width 0) (type default)) (uuid "daf7bb57-4448-54ec-b5dd-8e967c2ff301"))
+(label "CAL" (at 45.72 307.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c85d4c6b-d5db-523a-a2c7-09563ba7c624"))
+(wire (pts (xy 48.26 309.88) (xy 45.72 309.88)) (stroke (width 0) (type default)) (uuid "22802e23-6839-562a-be92-79666c4ab062"))
+(label "S1" (at 45.72 309.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "82eb0239-4c15-5953-a4a8-c6732a66d141"))
+(wire (pts (xy 48.26 317.5) (xy 45.72 317.5)) (stroke (width 0) (type default)) (uuid "7f3beb6b-c1f9-55b3-bae4-c5a8c656db3a"))
+(label "S2" (at 45.72 317.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3213809c-f75e-5e7a-b100-5c1f8534ee44"))
+(wire (pts (xy 48.26 325.12) (xy 45.72 325.12)) (stroke (width 0) (type default)) (uuid "af7dbafe-3be1-5c8d-83a9-f647b633cfd4"))
+(label "S3" (at 45.72 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "70603595-7306-5e45-b910-b5fd0502ff4e"))
+(wire (pts (xy 48.26 327.66) (xy 45.72 327.66)) (stroke (width 0) (type default)) (uuid "1966d149-75c1-582e-bbc5-87a3b25b0f84"))
+(label "GND" (at 45.72 327.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fc2503d6-1ea9-536f-a55a-e3d019ac3dd0"))
+(wire (pts (xy 58.42 332.74) (xy 58.42 335.28)) (stroke (width 0) (type default)) (uuid "d5520859-7dfe-56d5-b6cb-3b2ae5ab8ce8"))
+(label "-5V" (at 58.42 335.28 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5b2f58c-261d-58c7-8d71-677cca90cedc"))
+(wire (pts (xy 60.96 332.74) (xy 60.96 335.28)) (stroke (width 0) (type default)) (uuid "225890f2-1f9e-5d10-8c0c-fb1d31051a8b"))
+(label "GND" (at 60.96 335.28 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f40da61e-7ad5-505f-9af8-ddbbe4f52f9f"))
+(wire (pts (xy 63.5 297.18) (xy 63.5 294.64)) (stroke (width 0) (type default)) (uuid "2b8b8cd7-8818-544b-a0fd-13b89b41371b"))
+(label "3V3" (at 63.5 294.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "48b3e9cf-c520-5d75-8fcc-7baaccc93c8c"))
+(wire (pts (xy 73.66 309.88) (xy 76.2 309.88)) (stroke (width 0) (type default)) (uuid "7ba98808-c612-5d98-8e76-a2132038c428"))
+(label "N1" (at 76.2 309.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "666129e2-8910-5a05-b5bf-0268128d92a9"))
+(wire (pts (xy 73.66 312.42) (xy 76.2 312.42)) (stroke (width 0) (type default)) (uuid "27cd457c-b92b-5c98-bded-2a7b03145e30"))
+(label "GND" (at 76.2 312.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "67bdd434-a8f6-5343-b6af-485e8f30e96f"))
+(wire (pts (xy 73.66 317.5) (xy 76.2 317.5)) (stroke (width 0) (type default)) (uuid "78d879ed-2013-5c6a-b0bd-eb6bbbd694a2"))
+(label "N1" (at 76.2 317.5 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "22c3ae3f-6ef1-58dc-a5f8-65e448491713"))
+(wire (pts (xy 73.66 320.04) (xy 76.2 320.04)) (stroke (width 0) (type default)) (uuid "d2267209-a93e-5935-bb68-398f6f3f5bb4"))
+(label "GND" (at 76.2 320.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "76093c2f-9f6e-5c78-a20b-797f7df41ee4"))
+(wire (pts (xy 73.66 325.12) (xy 76.2 325.12)) (stroke (width 0) (type default)) (uuid "f2ef011d-c753-5f66-b1de-b6356dae1cac"))
+(label "N1" (at 76.2 325.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dda77e3b-83ac-5237-b313-eefb9c65dde8"))
+(wire (pts (xy 73.66 327.66) (xy 76.2 327.66)) (stroke (width 0) (type default)) (uuid "c0e0de03-3e03-54a6-97a6-a7253e59acd3"))
+(label "GND" (at 76.2 327.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b72ccd16-01f5-507f-af7e-5a7501300ada"))
+(symbol (lib_id "Analog_Switch:CD4053B") (at 160.02 314.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b9e5e73c-85a5-53bf-9c4f-7d3229cccb96") (property "Reference" "U7" (at 160.02 310.96 0) (effects (font (size 1.27 1.27)))) (property "Value" "74HC4053" (at 160.02 318.96 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 160.02 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 160.02 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 160.02 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C507178" (at 160.02 314.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "11" (uuid "c8dd7e16-e303-544c-9649-a3e7cfa7917a")) (pin "10" (uuid "c95a5289-5516-5dfc-8925-d7c3adbd2463")) (pin "9" (uuid "31dd3112-4382-5f30-9812-f13757f254ab")) (pin "14" (uuid "32efc2eb-a0fb-5af9-acc6-c88abb81e3c8")) (pin "15" (uuid "a6371fcb-6dfc-586f-a0fd-82dea292b0a5")) (pin "4" (uuid "ab040043-8191-57db-85db-40d88d00e74f")) (pin "6" (uuid "82d47bbf-a462-592b-925d-887167cef795")) (pin "7" (uuid "e0cff37b-f145-5732-b502-10b1fdee5e57")) (pin "8" (uuid "b71b44bf-5de2-5dbb-ba44-d05c5e4785a7")) (pin "16" (uuid "355e081b-127c-510a-a1d1-e939e81b5231")) (pin "12" (uuid "232d355f-f69a-5376-98b8-4909c7f033de")) (pin "13" (uuid "da63230e-8c40-51d9-815b-7ec365feed97")) (pin "2" (uuid "ae0e72be-9e0b-51fe-b367-e755d0660835")) (pin "1" (uuid "abc5ccfe-8ac8-5c96-83b5-ba6dab4c7433")) (pin "5" (uuid "fbe45c35-4757-5a53-b6e9-56c2a34c956b")) (pin "3" (uuid "72c90fee-ff5f-53f6-92a3-93dbf2ca6bbd")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "U7") (unit 1)))))
+(wire (pts (xy 147.32 302.26) (xy 144.78 302.26)) (stroke (width 0) (type default)) (uuid "bafca465-468e-55bf-b437-4ba7d601a02d"))
+(label "RST" (at 144.78 302.26 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e56b5450-8dec-5a05-b33c-6614026f408b"))
+(wire (pts (xy 147.32 304.8) (xy 144.78 304.8)) (stroke (width 0) (type default)) (uuid "831989f3-8e96-5a62-97cd-de39c7f07aca"))
+(label "RST" (at 144.78 304.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e2115fdc-6eeb-5392-b693-9bf7a6abad3a"))
+(wire (pts (xy 147.32 307.34) (xy 144.78 307.34)) (stroke (width 0) (type default)) (uuid "6cc58d5a-c2cc-556e-93b5-88a3fda674e2"))
+(label "RST" (at 144.78 307.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ada1cde3-f00b-5619-b2c6-8acc57593d24"))
+(wire (pts (xy 147.32 309.88) (xy 144.78 309.88)) (stroke (width 0) (type default)) (uuid "643aa66f-ee8c-5f79-91ac-5aa8c535517a"))
+(label "N1" (at 144.78 309.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e18b9395-c9a4-564f-870c-0b462af34cc8"))
+(wire (pts (xy 147.32 317.5) (xy 144.78 317.5)) (stroke (width 0) (type default)) (uuid "905c3208-226b-55ad-92d2-4fa69a64eeae"))
+(label "N2" (at 144.78 317.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c86af9b4-c4b3-5a78-9e04-f24eb9eb7078"))
+(wire (pts (xy 147.32 325.12) (xy 144.78 325.12)) (stroke (width 0) (type default)) (uuid "f5e662d2-6bd1-5d61-ab68-d8059820862c"))
+(label "N3" (at 144.78 325.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "547b0a61-0843-5f68-a0d4-abadc137b7eb"))
+(wire (pts (xy 147.32 327.66) (xy 144.78 327.66)) (stroke (width 0) (type default)) (uuid "163ce9d6-674c-5176-94a5-67b633bd7153"))
+(label "GND" (at 144.78 327.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4dbfaa18-94f5-5d2e-961d-fecbe3b25995"))
+(wire (pts (xy 157.48 332.74) (xy 157.48 335.28)) (stroke (width 0) (type default)) (uuid "65cbc567-420a-537c-a5b6-4f041c2caa9e"))
+(label "-5V" (at 157.48 335.28 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "80a8218f-e29d-5911-8518-49a471c134a6"))
+(wire (pts (xy 160.02 332.74) (xy 160.02 335.28)) (stroke (width 0) (type default)) (uuid "ad6b2189-a7e6-5cad-a542-51e1f639e2f7"))
+(label "GND" (at 160.02 335.28 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d723584b-e620-59e7-86ba-2ef634c329e4"))
+(wire (pts (xy 162.56 297.18) (xy 162.56 294.64)) (stroke (width 0) (type default)) (uuid "b2a51066-0b4c-5a1b-887a-b01985a394bd"))
+(label "3V3" (at 162.56 294.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "aba5dfe8-a248-53a8-ac86-c1d18c11d0f1"))
+(no_connect (at 172.72 309.88) (uuid "b270ff03-60db-51be-9a9f-5333a30c9468"))
+(wire (pts (xy 172.72 312.42) (xy 175.26 312.42)) (stroke (width 0) (type default)) (uuid "bc5a6e6d-a3a0-53d1-b202-05d831794fca"))
+(label "Z" (at 175.26 312.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8c8d7fd0-0c09-530a-9b17-9cb4855d3bd8"))
+(no_connect (at 172.72 317.5) (uuid "223ae6cd-a2d3-532a-a2ae-15387014566b"))
+(wire (pts (xy 172.72 320.04) (xy 175.26 320.04)) (stroke (width 0) (type default)) (uuid "e491d53f-7db8-518e-8239-da7496459bea"))
+(label "YM" (at 175.26 320.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "95bf37e7-96be-50e2-8dbd-9a6c699866e0"))
+(no_connect (at 172.72 325.12) (uuid "714eb465-ffe6-533e-a360-63601356c882"))
+(wire (pts (xy 172.72 327.66) (xy 175.26 327.66)) (stroke (width 0) (type default)) (uuid "dba574e4-47fe-5f38-a6ab-e2e80ef5c0f4"))
+(label "X" (at 175.26 327.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "71f9b3f0-36d6-5796-93cf-691fc7bb7c75"))
+(symbol (lib_id "Device:C") (at 83.82 304.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb47b7b9-60aa-5034-9531-7f6f81ada32d") (property "Reference" "C20" (at 83.82 300.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 83.82 308.8 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 83.82 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 83.82 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 83.82 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 83.82 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "51b4eb51-8ee1-55e1-947e-194d3b6ecaaf")) (pin "2" (uuid "4aec9aa6-4b42-5e9d-a8dc-99eb692178c0")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C20") (unit 1)))))
+(wire (pts (xy 83.82 300.99) (xy 83.82 298.45)) (stroke (width 0) (type default)) (uuid "c249b20f-95cf-5d8e-a30a-fe181cc5bb31"))
+(label "3V3" (at 83.82 298.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0c05344e-a0ed-52e6-b589-2b6f2073b2fa"))
+(wire (pts (xy 83.82 308.61) (xy 83.82 311.15)) (stroke (width 0) (type default)) (uuid "353da140-043d-5411-b0f1-37ffd37eed54"))
+(label "GND" (at 83.82 311.15 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e7fc75a0-4562-5dd2-8fe9-8edf2ad71973"))
+(symbol (lib_id "Device:C") (at 91.44 304.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f32f6536-7885-53e3-b830-d754086464d6") (property "Reference" "C21" (at 91.44 300.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 91.44 308.8 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 91.44 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 91.44 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 91.44 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 91.44 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "464f25e7-933d-5fda-b0ab-a877b48ec2dc")) (pin "2" (uuid "9c54e0fc-26c9-586f-8afb-f34edc19c20c")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C21") (unit 1)))))
+(wire (pts (xy 91.44 300.99) (xy 91.44 298.45)) (stroke (width 0) (type default)) (uuid "6c3729a1-e43f-51c1-b6af-7cc968f69ec7"))
+(label "-5V" (at 91.44 298.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2027d63b-faeb-567f-8966-050b428dc164"))
+(wire (pts (xy 91.44 308.61) (xy 91.44 311.15)) (stroke (width 0) (type default)) (uuid "33de5219-6256-5d7b-8cd4-c262a0ad8898"))
+(label "GND" (at 91.44 311.15 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3473afd9-2863-510a-acfa-71522979091b"))
+(symbol (lib_id "Device:C") (at 185.42 304.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b3cffa84-6798-5656-ad45-49df9930e23f") (property "Reference" "C22" (at 185.42 300.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 185.42 308.8 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 185.42 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 185.42 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 185.42 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 185.42 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fd94006d-5b99-55fa-b055-6971977596d2")) (pin "2" (uuid "ecb12d87-805d-5640-952f-2ac1c3f977ba")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C22") (unit 1)))))
+(wire (pts (xy 185.42 300.99) (xy 185.42 298.45)) (stroke (width 0) (type default)) (uuid "87b79fc1-6cbb-5c16-a490-703d4f3a2cff"))
+(label "3V3" (at 185.42 298.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3c159c38-ac4b-5a96-98e2-49afa23080ee"))
+(wire (pts (xy 185.42 308.61) (xy 185.42 311.15)) (stroke (width 0) (type default)) (uuid "9ae7b813-a61a-53d1-95c5-5d5ed599307c"))
+(label "GND" (at 185.42 311.15 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0a4926c-091f-5deb-adcf-037ff789b086"))
+(symbol (lib_id "Device:C") (at 193.04 304.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1a5cde14-80fc-523e-815d-8aae83be4a59") (property "Reference" "C23" (at 193.04 300.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "100n" (at 193.04 308.8 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 193.04 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 193.04 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 193.04 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 193.04 304.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3c01bd86-cc6c-546b-9f79-adbdc6b59093")) (pin "2" (uuid "aa6ffdba-d046-5e8c-b060-c67dc9487042")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "C23") (unit 1)))))
+(wire (pts (xy 193.04 300.99) (xy 193.04 298.45)) (stroke (width 0) (type default)) (uuid "9b91e662-9549-5ddc-b7ef-a6e111c8f159"))
+(label "-5V" (at 193.04 298.45 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "71c9a171-1707-5d94-9783-ca5a7b1b0732"))
+(wire (pts (xy 193.04 308.61) (xy 193.04 311.15)) (stroke (width 0) (type default)) (uuid "c3a86fea-0c8a-5317-99d8-0735d76de36b"))
+(label "GND" (at 193.04 311.15 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a15a9fa5-94dd-5f55-bd88-b696c570e661"))
+(symbol (lib_id "Device:R") (at 231.14 299.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "23f19453-9b99-5a8c-af34-db63dada9a64") (property "Reference" "R26" (at 231.14 295.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 1%" (at 231.14 303.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 231.14 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 231.14 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 231.14 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25803" (at 231.14 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0d94218a-6d6d-5832-bcc6-9eee93ef662e")) (pin "2" (uuid "e5951e82-d7fc-58d0-812f-848ecd07aaa6")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R26") (unit 1)))))
+(wire (pts (xy 231.14 295.91) (xy 231.14 293.37)) (stroke (width 0) (type default)) (uuid "4aee353d-dc05-5bd2-8fbc-d02a4713ebc7"))
+(label "CAL" (at 231.14 293.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3ccb77f6-6372-50f5-9f4f-e1ae80c3cbb5"))
+(wire (pts (xy 231.14 303.53) (xy 231.14 306.07)) (stroke (width 0) (type default)) (uuid "0c537f48-0c1f-5489-8e34-bb5c1bd00e38"))
+(label "GND" (at 231.14 306.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f8d91b63-7428-523b-9f92-8925aae22ad7"))
+(symbol (lib_id "Device:R") (at 238.76 299.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3cf37580-a850-53c5-b89f-7576ef35d33e") (property "Reference" "R27" (at 238.76 295.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 1%" (at 238.76 303.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 238.76 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 238.76 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 238.76 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25803" (at 238.76 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "c07c7a57-e700-57cc-9592-2e86518f84f7")) (pin "2" (uuid "e0154ddd-e838-533e-a695-1924f0864e55")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R27") (unit 1)))))
+(wire (pts (xy 238.76 295.91) (xy 238.76 293.37)) (stroke (width 0) (type default)) (uuid "0f3c5fbd-0a67-5fa1-b48d-a235c7879e26"))
+(label "RST" (at 238.76 293.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "df049cec-402c-5a1f-a430-052de23fc4ff"))
+(wire (pts (xy 238.76 303.53) (xy 238.76 306.07)) (stroke (width 0) (type default)) (uuid "3a9db103-ec9c-5c00-81b4-0ca92821a927"))
+(label "GND" (at 238.76 306.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c5c0d11-135f-56be-9807-5de48d0c06e8"))
+(symbol (lib_id "Device:R") (at 248.92 299.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e58185c4-84d4-5fd8-a38d-bfa253eeb337") (property "Reference" "R28" (at 248.92 295.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k 1%" (at 248.92 303.72 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 248.92 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 248.92 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 248.92 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25803" (at 248.92 299.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "166412b5-cb94-5be5-8247-8a30ef088e45")) (pin "2" (uuid "4f27affb-428d-5cd7-9600-af443898ab4d")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R28") (unit 1)))))
+(wire (pts (xy 248.92 295.91) (xy 248.92 293.37)) (stroke (width 0) (type default)) (uuid "4816bb19-1f69-53e8-a44b-bd235c7767dd"))
+(label "AOFF" (at 248.92 293.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cae7c05d-38ef-53ed-b347-6f50fcc81467"))
+(wire (pts (xy 248.92 303.53) (xy 248.92 306.07)) (stroke (width 0) (type default)) (uuid "98a88b1a-b93c-5bcb-b691-b280e9e26056"))
+(label "GND" (at 248.92 306.07 270) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e8b7a08f-1ae2-5190-bd55-ed48912ea546"))
+(symbol (lib_id "Device:R") (at 320.04 139.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9f557fe1-c0f5-5ec5-86ce-09f1494215b4") (property "Reference" "R25" (at 320.04 135.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "0R " (at 320.04 143.7 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C21189" (at 320.04 139.7 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "283861b6-a1bf-53b5-a686-a5791ca9ecec")) (pin "2" (uuid "55d88678-cd7c-5ac8-a60d-1ec5e7a1c07f")) (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "R25") (unit 1)))))
 (wire (pts (xy 320.04 135.89) (xy 320.04 133.35)) (stroke (width 0) (type default)) (uuid "968f3983-eed3-5309-a8fe-bb106c690672"))
 (label "AGND" (at 320.04 133.35 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5e7d16a5-ed73-501a-80fe-13790ea45e87"))
 (wire (pts (xy 320.04 143.51) (xy 320.04 146.05)) (stroke (width 0) (type default)) (uuid "b3e40d65-e457-513f-863e-71be9fd92ad3"))
@@ -4497,9 +5712,12 @@
 (label "SEL1" (at 314.96 91.44 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b2ffd081-a4cf-53eb-bbc3-027456a40973"))
 (wire (pts (xy 317.5 93.98) (xy 314.96 93.98)) (stroke (width 0) (type default)) (uuid "751a69a4-ca1b-51c0-8f8b-fcbc918cd78a"))
 (label "SEL2" (at 314.96 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c2e64930-5a01-596b-b12b-e987999538f4"))
-(no_connect (at 317.5 96.52) (uuid "4d65ab5f-2f2c-5719-a2b1-cad113a2bf7a"))
-(no_connect (at 317.5 99.06) (uuid "e84a6d0d-75bb-5afa-b8d1-cc5665f2db10"))
-(no_connect (at 317.5 101.6) (uuid "123d9cdd-b68c-5502-989d-1489938f766e"))
+(wire (pts (xy 317.5 96.52) (xy 314.96 96.52)) (stroke (width 0) (type default)) (uuid "ff2fc472-5b1b-5d63-ab55-38fc4a521838"))
+(label "CAL" (at 314.96 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "262c985e-5f3f-5fbe-b796-ee2991047770"))
+(wire (pts (xy 317.5 99.06) (xy 314.96 99.06)) (stroke (width 0) (type default)) (uuid "ad36642d-6b3e-5cd5-b766-d9bec2472c5f"))
+(label "RST" (at 314.96 99.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1d06e83d-f817-57c0-9bd5-7ba746fe6eed"))
+(wire (pts (xy 317.5 101.6) (xy 314.96 101.6)) (stroke (width 0) (type default)) (uuid "5e9cefb5-7e79-5bdf-9900-4a12494a7d1a"))
+(label "AOFF" (at 314.96 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "431bc8ed-792a-50b2-a24d-df055087c745"))
 (no_connect (at 317.5 104.14) (uuid "1d54935f-2592-5b2d-b903-a70bb95351b9"))
 (no_connect (at 317.5 106.68) (uuid "72c33672-e3a0-57c2-be92-665a62ab7050"))
 (no_connect (at 317.5 109.22) (uuid "12d8447b-2d02-52b7-a666-1e9a910a7013"))
@@ -4556,12 +5774,15 @@
 (symbol (lib_id "Mechanical:MountingHole") (at 330.2 210.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "757becac-038f-502d-ac27-abe009f653b7") (property "Reference" "H2" (at 330.2 206.82 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 330.2 214.82 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 330.2 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 330.2 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 330.2 210.82 0) (effects (font (size 1.27 1.27)) (hide yes)))  (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "H2") (unit 1)))))
 (symbol (lib_id "Mechanical:MountingHole") (at 340.36 210.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ecf73c86-19a9-5463-bd69-155bcf0632ea") (property "Reference" "H3" (at 340.36 206.82 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 340.36 214.82 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 340.36 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 340.36 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 340.36 210.82 0) (effects (font (size 1.27 1.27)) (hide yes)))  (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "H3") (unit 1)))))
 (symbol (lib_id "Mechanical:MountingHole") (at 350.52 210.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "60a1f0b2-82ab-5cbe-9900-b6ce926a4aab") (property "Reference" "H4" (at 350.52 206.82 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 350.52 214.82 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 350.52 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 350.52 210.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 350.52 210.82 0) (effects (font (size 1.27 1.27)) (hide yes)))  (instances (project "jerk" (path "/82da0098-4d57-585a-b18d-dc12a93140db" (reference "H4") (unit 1)))))
-(text "Jerk core:  dz/dt = -(1/RC)[A z + y + x - 2 max(x,0) + V0]   =>   x''' = -A x'' - x' + |x| - 1   (V0 = 1 V unit, RC = 20k x 47n)" (exclude_from_sim no) (at 20 20 0) (effects (font (size 2.2 2.2)) (justify left bottom)) (uuid "2ad78ded-7d00-50b6-9a44-b09dcc8b3844"))
-(text "A select: R(A) = 20k/A, Z -> 74HCT4051 -> U1A sum node" (exclude_from_sim no) (at 20 85 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "faa69883-6e19-5248-ac37-fbfff9a81ad1"))
+(text "Jerk core:  dz/dt = -(1/RC)[A z + y + x - 2 max(x,0) + V0]   =>   x''' = -A x'' - x' + |x| - 1   (V0 = 1 V unit, RC = 100k x 47n = 4.7 ms)" (exclude_from_sim no) (at 20 20 0) (effects (font (size 2.2 2.2)) (justify left bottom)) (uuid "2ad78ded-7d00-50b6-9a44-b09dcc8b3844"))
+(text "A select: R(A) = 100k/A, Z -> 74HC4051 -> U1A sum node (AOFF disables)" (exclude_from_sim no) (at 20 85 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "faa69883-6e19-5248-ac37-fbfff9a81ad1"))
 (text "|x| term: HW = -max(X,0), precision half-wave" (exclude_from_sim no) (at 215 85 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "47a0de44-91fa-595d-a5e6-41c314ce3042"))
 (text "ADC level shift: out = 1.65 V - 0.5*in; 1k + BAT54S clamp; 4.7n anti-alias" (exclude_from_sim no) (at 20 150 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "78278697-e857-598c-bb80-1a49ab69b107"))
 (text "Reference: LM4040 2.5 V; V0 = 2.5*20k/49.9k = 1.002 V; VB = 1.10 V" (exclude_from_sim no) (at 20 215 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "024b40b7-c3a1-5768-a1d1-b746fb940a64"))
-(text "Power: VBUS -> ferrite -> +5VA; LM27761 -> -5V rail (~ -4.5 V; TODO check FB divider, TI SNVSA85 Eq. 5)" (exclude_from_sim no) (at 150 215 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "50dcce38-0e3a-5303-94d7-d13abbe9b227"))
-(text "Raspberry Pi Pico 2 on headers: USB power + 3-channel ADC stream; GP2-4 = A select" (exclude_from_sim no) (at 310 50 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "7bc928e7-ce72-5624-8db9-1a626a95d48a"))
+(text "Power: VBUS -> ferrite -> +5VA; LM27761 -> -5V rail (VOUT = -1.22*(R23+R24)/R24 = -3.9 V, TI SNVSA85 Eq. 5)" (exclude_from_sim no) (at 150 215 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "50dcce38-0e3a-5303-94d7-d13abbe9b227"))
+(text "CAL (U6): R1-R3 to GND instead of N1, with AOFF high -> U1A ramps on VREF only; fit Z, YM, X ramps -> C1, C2, C3" (exclude_from_sim no) (at 20 280 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "e6fa4dc9-7226-537e-a44f-41d7794d82a8"))
+(text "RST (U7): shorts C1-C3 -> all integrators at 0; release = known initial state for every run" (exclude_from_sim no) (at 20 286 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "0b9af485-9eeb-501e-a47f-aaa81f9ee247"))
+(text "Pull-downs: default = running (CAL, RST, AOFF low)" (exclude_from_sim no) (at 220 290 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "ecb751e7-7c4c-559d-942b-e04eccc2e45c"))
+(text "Pico 2: USB power, 3-ch ADC; GP2-4 A select, GP5 CAL, GP6 RST, GP7 AOFF" (exclude_from_sim no) (at 310 50 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "7bc928e7-ce72-5624-8db9-1a626a95d48a"))
 (sheet_instances (path "/" (page "1")))
 )
