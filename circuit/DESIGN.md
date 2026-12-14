@@ -76,3 +76,33 @@ Op-amps: a quad that runs on ±5 V with an input range including the negative ra
 3. Layout, DRC, Gerbers, BOM/CPL (mind JLC CPL rotation, as on Maiana).
 4. Pico 2 firmware: DMA ADC streaming, mux control, timestamped binary output.
 5. Order.
+
+---
+
+## 7. Decisions (Marty, 2026-12-14)
+
+Yes to all three: Pico 2 on the board, mux A-sweep, and assemble 2 boards.
+
+## 8. SPICE check of the real netlist (`spice/`, ngspice via ctypes on KiCad's libngspice)
+
+Behavioral op-amps (gain 1e5, GBW 3 MHz, output clamp ±4.6 V), 1N4148 model, the precision half-wave rectifier as drawn, R = 100 k, C = 10 n.
+- Signal ranges match the ideal ODE to 0.01 V at A = 0.55, 0.60, 0.65 and 0.80. The rectifier and op-amp non-idealities don't matter at this frequency.
+- Peak spacing ≈ 6.3 ms (about 158 Hz).
+- **The chaotic window has periodic windows inside it:** A = 0.55 (period 3) and 0.59 are periodic, while 0.57, 0.60, 0.61 and 0.63 are chaotic.
+- Tolerance Monte Carlo at A = 0.60 (0.1 % R, 1 % C): 4 of 6 boards chaotic, 2 of 6 periodic. **So any one mux setting may land chaotic or periodic on a given board.** That's fine: truth comes from the measured components either way, and the 8 settings span the window. Proposed set: A = 0.56, 0.57, 0.58, 0.60, 0.61, 0.62, 0.63, 0.80, using the nearest 0.1 % values, with A computed from the actual R/A + mux R_on.
+
+## 9. JLC parts shortlist (jlcsearch, 2026-12-14; all "extended" unless noted)
+
+| Function | Part | LCSC | Price | Note |
+|---|---|---|---|---|
+| Quad op-amp ×2 | OPA4171AIDR (SOIC-14) | C46269 | $1.47 | 36 V, rail-to-rail output, input includes V−. Good on ±5 V. TL074CDR (C12594, $0.28) is a cheaper fallback but has poor swing on ±5 V. |
+| 8:1 mux | 74HC4051 (SOP-16) | C507180 | $0.13 | VCC +5 / VEE −5 (≤10 V total), R_on ≈ 70 Ω; logic from Pico 3.3 V (check VIH). CD4051B (C21379) needs a level shift. |
+| −5 V rail | LM27761DSGR (charge pump + LDO, −5 V reg.) | C129351 | $1.32 | 250 mA, from USB 5 V |
+| Reference | LM4040AIM3-2.5 (SOT-23) | C111866 | $0.89 | 0.1 % initial |
+| Rectifier diodes | 1N4148W (SOD-123) | C81598 | $0.01 | **basic** |
+| ADC clamps | BAT54S (SOT-23) | C408389 | $0.02 | |
+| Integrator caps ×3 | 47 nF C0G ±1 % 1206 | C1864482 | $0.50 | Only 1 % C0G found near 10 nF; so R = 20 k → RC ≈ 0.94 ms |
+| Precision R | RT0603BRD07 series, 0.1 % thin film | e.g. C95204 (10 k), C326733 (15 k) | ~$0.03 | Pick exact values from stock |
+| MCU/ADC | Raspberry Pi Pico 2 module on headers | (hand-solder) | ~$5 | |
+
+Total parts per board are roughly $10–15 plus the Pico. Five PCBs + 2 assembled: expect about $40–70 plus shipping.
