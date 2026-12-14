@@ -1,0 +1,12 @@
+ERC report (2026-12-14T09:16:46-0500, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol '1N4148W' doesn't match copy in library 'Diode'
+    ; warning
+    @(269.24 mm, 99.06 mm): Symbol D1 [1N4148W]
+[lib_symbol_mismatch]: Symbol '1N4148W' doesn't match copy in library 'Diode'
+    ; warning
+    @(269.24 mm, 119.38 mm): Symbol D2 [1N4148W]
+
+ ** ERC messages: 2  Errors 0  Warnings 2

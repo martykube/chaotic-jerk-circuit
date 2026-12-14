@@ -2,3 +2,7 @@ data/raw/
 *.npz
 .venv/
 __pycache__/
+refs/
+*.kicad_prl
+*-backups/
+fp-info-cache
