@@ -1,0 +1,4 @@
+data/raw/
+*.npz
+.venv/
+__pycache__/
