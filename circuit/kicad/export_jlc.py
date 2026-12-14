@@ -1,0 +1,50 @@
+"""JLCPCB fabrication outputs: Gerbers + drill (zip), BOM csv, CPL csv.
+
+SMT parts only; A1 (Pico sockets), J1, H1-H4 are hand-soldered / not assembled.
+CPL rotation = KiCad rotation + per-package offset (offsets from earlier JLC orders;
+ALWAYS confirm pin 1 in JLC's placement preview before ordering).
+"""
+import csv, os, re, subprocess, zipfile, collections
+import pcbnew
+
+OUT = 'jlcpcb'
+os.makedirs(f'{OUT}/gerbers', exist_ok=True)
+subprocess.run(['kicad-cli', 'pcb', 'export', 'gerbers', '--no-protel-ext', '--subtract-soldermask',
+                '-l', 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts',
+                '-o', f'{OUT}/gerbers/', 'jerk.kicad_pcb'], check=True, capture_output=True)
+subprocess.run(['kicad-cli', 'pcb', 'export', 'drill', '--format', 'excellon', '--excellon-separate-th',
+                '--generate-map', '--map-format', 'gerberx2', '-o', f'{OUT}/gerbers/', 'jerk.kicad_pcb'],
+               check=True, capture_output=True)
+with zipfile.ZipFile(f'{OUT}/jerk-gerbers-JLCPCB.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(os.listdir(f'{OUT}/gerbers')):
+        z.write(f'{OUT}/gerbers/{f}', f)
+
+net = open('jerk.net').read()
+lcsc = {}
+for m in re.finditer(r'\(comp \(ref "([^"]+)"\)(.*?)\(sheetpath', net, re.S):
+    f = re.search(r'\(field \(name "LCSC"\) "([^"]*)"\)', m.group(2))
+    lcsc[m.group(1)] = f.group(1) if f else ''
+
+OFFSET = [('SOIC', -90), ('SOT-23', 180), ('WSON', 0), ('SOD-123', 0)]
+SKIP = re.compile(r'^(A|J|H)\d')
+b = pcbnew.LoadBoard('jerk.kicad_pcb')
+bom = collections.OrderedDict(); cpl = []
+for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
+    ref = fp.GetReference()
+    if SKIP.match(ref): continue
+    pid = lcsc.get(ref, '')
+    assert re.fullmatch(r'C\d+', pid), (ref, pid)
+    name = fp.GetFPID().GetLibItemName().wx_str()
+    key = (fp.GetValue(), name, pid)
+    bom.setdefault(key, []).append(ref)
+    rot = fp.GetOrientationDegrees() + next((o for k, o in OFFSET if k in name), 0)
+    p = fp.GetPosition()
+    cpl.append([ref, f'{pcbnew.ToMM(p.x):.3f}mm', f'{-pcbnew.ToMM(p.y):.3f}mm',
+                'Top' if fp.GetLayer() == pcbnew.F_Cu else 'Bottom', f'{rot % 360:.0f}'])
+with open(f'{OUT}/jerk-BOM-JLCPCB.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
+    for (val, fpn, pid), refs in bom.items():
+        w.writerow([val, ','.join(sorted(refs, key=lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r))))), fpn, pid])
+with open(f'{OUT}/jerk-CPL-JLCPCB.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation']); w.writerows(cpl)
+print(f'{len(bom)} BOM lines, {len(cpl)} placements, zip has {len(os.listdir(OUT + "/gerbers"))} files')

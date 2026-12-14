@@ -6,3 +6,9 @@ refs/
 *.kicad_prl
 *-backups/
 fp-info-cache
+circuit/kicad/jerk.dsn
+circuit/kicad/jerk.ses
+circuit/kicad/jerk.placed.kicad_pcb
+circuit/kicad/drc0.rpt
+circuit/kicad/*.kicad_prl
+circuit/kicad/jerk-backups/
