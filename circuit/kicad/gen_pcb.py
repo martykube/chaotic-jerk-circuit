@@ -133,5 +133,9 @@ prerouted('/VBUS', pcbnew.F_Cu, [(ux + 0.95, uy + 0.25), (ux + 1.9, uy + 0.25), 
 v = pcbnew.PCB_VIA(b); v.SetPosition(VECTOR2I(MM(X0 + ux + 2.6), MM(Y0 + uy + 0.95))); v.SetWidth(MM(0.6)); v.SetDrill(MM(0.3))
 v.SetNet(net('/VBUS')); v.SetLocked(True); b.Add(v)
 
+# --- keep tracks and vias out from under the exposed-gold art on the back
+sys.path.insert(0, '../art'); import to_kicad
+print('gold keepout (board mm):', [round(v, 1) for v in to_kicad.add_keepout(b)])
+
 pcbnew.SaveBoard('jerk.kicad_pcb', b)
 print('saved', len(fps), 'footprints,', len(nets), 'nets')

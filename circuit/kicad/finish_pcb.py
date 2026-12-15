@@ -11,7 +11,10 @@ for v in [t for t in b.GetTracks() if isinstance(t, pcbnew.PCB_VIA) and t.IsLock
     p = v.GetPosition()
     used = any(t is not v and not isinstance(t, pcbnew.PCB_VIA) and t.GetLayer() != pcbnew.F_Cu and p in (t.GetStart(), t.GetEnd())
                for t in b.GetTracks())
-    if not used: b.Remove(v); print('removed unused via at', pcbnew.ToMM(p.x), pcbnew.ToMM(p.y))
+    if not used:
+        b.Remove(v); print('removed unused via at', pcbnew.ToMM(p.x), pcbnew.ToMM(p.y))
+        for t in [t for t in b.GetTracks() if not isinstance(t, pcbnew.PCB_VIA) and t.IsLocked() and p in (t.GetStart(), t.GetEnd())]:
+            b.Remove(t); print('  and its stub segment')
 ns = b.GetDesignSettings().m_NetSettings
 ns.GetDefaultNetclass().SetClearance(MM(0.19))
 for _n, _c in ns.GetNetclasses().items(): _c.SetClearance(MM(0.19))
@@ -31,6 +34,7 @@ import re as _re
 for fp in b.GetFootprints():
     if _re.match(r'^(R|C|D|FB)\d', fp.GetReference()):
         t = fp.Reference(); t.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8))); t.SetTextThickness(MM(0.15))
+import sys; sys.path.insert(0, '../art'); import to_kicad; to_kicad.add_art(b)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard('jerk.kicad_pcb', b)
 print('tracks', len(b.GetTracks()))
