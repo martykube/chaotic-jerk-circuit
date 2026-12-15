@@ -133,6 +133,8 @@ def front():
     d.text((mm(x0), mm(59.2)), 'CHAOTIC JERK CIRCUIT  v1.1', font=font(FB, 1.9), fill=255)
     d.text((mm(x0), mm(62.0)), 'x‴ = −A x″ − x′ + |x| − 1', font=font(FB, 1.6), fill=255)
     d.text((mm(x0), mm(64.6)), 'Marty Kube 2026  •  CERN-OHL-S-2.0', font=font(FB, 1.2), fill=255)
+    # JLC order-number marker: with 'Specify a location' JLC replaces this text with the order number
+    d.text((mm(x0), mm(66.8)), 'JLCJLCJLCJLC', font=font(FM, 1.0), fill=255)
     # hidden under the Pico (visible only with the Pico unplugged)
     text_center(d, (13.0, 22.0), 'IF YOU CAN READ', font(FB, 1.3)); text_center(d, (13.0, 24.2), 'THIS, PLUG IN', font(FB, 1.3))
     text_center(d, (13.0, 26.4), 'THE PICO', font(FB, 1.3))
