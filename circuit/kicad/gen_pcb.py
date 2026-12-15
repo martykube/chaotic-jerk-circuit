@@ -135,7 +135,7 @@ v.SetNet(net('/VBUS')); v.SetLocked(True); b.Add(v)
 
 # --- keep tracks and vias out from under the exposed-gold art on the back
 sys.path.insert(0, '../art'); import to_kicad
-print('gold keepout (board mm):', [round(v, 1) for v in to_kicad.add_keepout(b)])
+_ko = to_kicad.add_keepout(b); print('gold keepout (board mm):', _ko and [round(v, 1) for v in _ko])
 
 pcbnew.SaveBoard('jerk.kicad_pcb', b)
 print('saved', len(fps), 'footprints,', len(nets), 'nets')

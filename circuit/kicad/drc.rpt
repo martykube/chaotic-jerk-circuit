@@ -1,8 +1,8 @@
 ** Drc report for jerk.kicad_pcb **
-** Created on 2026-12-14T21:39:45-0500 **
+** Created on 2026-12-14T21:43:14-0500 **
 ** Report includes: Errors, Warnings **
 
-** Found 16 DRC violations **
+** Found 15 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(146.2000 mm, 107.0700 mm): Reference field of C13
@@ -43,9 +43,6 @@
     Rule: board setup constraints silk; warning
     @(129.9387 mm, 110.2350 mm): Segment of C16 on F.Silkscreen
     @(130.2000 mm, 110.4200 mm): Reference field of C19
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(129.1000 mm, 111.4000 mm): Polygon on B.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(142.0000 mm, 121.6000 mm): Reference field of D1

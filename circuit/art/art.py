@@ -120,8 +120,7 @@ def jerk_walk(img, x0, y0, w, h):
 def back():
     s = Image.new('L', (mm(W), mm(H)), 0); g = Image.new('L', (mm(W), mm(H)), 0)
     logo(s, g, 15.5, 15.5, 12.5)
-    dragon(s, g, 45, 7.0, 24, 19)
-    jerk_walk(s, 6, 33, 60, 14)
+    # dragon() and jerk_walk() dropped 2026-12-14 (Marty: too close to home); kept as functions for reference
     d = ImageDraw.Draw(s)
     text_center(d, (38, 56.0), 'NOT TO BE USED FOR NAVIGATION', font(FB, 2.0))
     text_center(d, (38, 59.0), 'or weather forecasting', font(FB, 1.4))

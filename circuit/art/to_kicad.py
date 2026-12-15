@@ -44,6 +44,7 @@ def gold_bbox(margin=0.8):
 
 def add_keepout(board):
     """B.Cu rule area under the gold art: no tracks, no vias (the GND pour still fills it)"""
+    if not load('back_gold.png'): return None     # no exposed-copper art -> no keepout
     x1, y1, x2, y2 = gold_bbox()
     z = pcbnew.ZONE(board); z.SetIsRuleArea(True); z.SetLayer(pcbnew.B_Cu)
     z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False)
