@@ -1,0 +1,15 @@
+# Pico 2 firmware
+
+Streams X, YM and Z over USB and drives the board's switches (mux, CAL, RST, AOFF). Protocol: `PROTOCOL.md`. Laptop side: `../bench/capture.py`.
+
+**Build** (Pico SDK 2.2.0 at /data/marty/pico-sdk, or set PICO_SDK_PATH):
+
+    mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j8
+
+**Flash:** hold BOOTSEL while plugging in USB, then copy `build/jerk_fw.uf2` to the RP2350 drive. After the first flash, `BOOT` over serial reboots into the bootloader, so the button isn't needed again.
+
+**Check:** the LED blinks once a second when idle and fast while streaming. Run `python bench/capture.py id`.
+
+At power-up the mux sits on channel 4 (A = 0.625, robustly chaotic) with CAL, RST and AOFF low, so the circuit runs without the laptop.
+
+Not yet tested on hardware (boards ordered 2026-12-14). `capture.py --fake` exercises the host side against a simulated board.
