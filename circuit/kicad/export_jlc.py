@@ -2,6 +2,7 @@
 
 SMT parts only; A1 (Pico sockets), J1, H1-H4 are hand-soldered / not assembled.
 CPL rotation = KiCad rotation + per-package offset (offsets from earlier JLC orders;
+# WSON -90: JLC preview 2026-12-14 showed U4 pin 1 bottom-left at 0 (silk pin 1 top-left).
 ALWAYS confirm pin 1 in JLC's placement preview before ordering).
 """
 import csv, os, re, subprocess, zipfile, collections
@@ -25,7 +26,7 @@ for m in re.finditer(r'\(comp \(ref "([^"]+)"\)(.*?)\(sheetpath', net, re.S):
     f = re.search(r'\(field \(name "LCSC"\) "([^"]*)"\)', m.group(2))
     lcsc[m.group(1)] = f.group(1) if f else ''
 
-OFFSET = [('SOIC', -90), ('SOT-23', 180), ('WSON', 0), ('SOD-123', 0)]
+OFFSET = [('SOIC', -90), ('SOT-23', 180), ('WSON', -90), ('SOD-123', 0)]
 SKIP = re.compile(r'^(A|J|H)\d')
 b = pcbnew.LoadBoard('jerk.kicad_pcb')
 bom = collections.OrderedDict(); cpl = []
