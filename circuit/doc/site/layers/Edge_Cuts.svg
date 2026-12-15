@@ -22,40 +22,13 @@ L100.0000 170.0000
 <circle cx="196.5000" cy="103.5000" r="1.6000" /> 
 </g>
 <g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="103.5000" cy="166.5000" r="1.6000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="130.0000" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="132.5400" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="135.0800" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="137.6200" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="140.1600" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="142.7000" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="145.2400" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="147.7800" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="150.3200" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="152.8600" cy="166.0000" r="0.5000" /> 
-</g>
-<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
 <circle cx="160.0000" cy="103.5000" r="1.6000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="196.5000" cy="166.5000" r="1.6000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="103.5000" cy="166.5000" r="1.6000" /> 
 </g>
 <g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
 <circle cx="103.5000" cy="103.0000" r="0.5000" /> 
@@ -178,5 +151,32 @@ L100.0000 170.0000
 <circle cx="121.2800" cy="103.0000" r="0.5000" /> 
 </g>
 <g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
-<circle cx="196.5000" cy="166.5000" r="1.6000" /> 
+<circle cx="130.0000" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="132.5400" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="135.0800" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="137.6200" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="140.1600" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="142.7000" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="145.2400" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="147.7800" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="150.3200" cy="166.0000" r="0.5000" /> 
+</g>
+<g style="fill:currentColor; fill-opacity:1.0000; stroke:none;">
+<circle cx="152.8600" cy="166.0000" r="0.5000" /> 
 </g> 
