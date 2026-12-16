@@ -12,4 +12,6 @@ Streams X, YM and Z over USB and drives the board's switches (mux, CAL, RST, AOF
 
 At power-up the mux sits on channel 4 (A = 0.625, robustly chaotic) with CAL, RST and AOFF low, so the circuit runs without the laptop.
 
-Not yet tested on hardware (boards ordered 2026-12-14). `capture.py --fake` exercises the host side against a simulated board.
+**Test without a board:** `python bench/test_firmware.py` compiles this same `main.c` for the PC (`hosttest/`), connects it to a simulated jerk board, and checks the commands, the eight settings, switch timestamps, calibration and stopping. `--fake` in `capture.py` and `live.py` runs the same thing.
+
+Not yet tested on hardware (boards ordered 2026-12-14). The PC test cannot check the real ADC, DMA, USB or pin wiring.

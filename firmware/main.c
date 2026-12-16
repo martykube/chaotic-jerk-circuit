@@ -21,7 +21,7 @@
 #include "pico/unique_id.h"
 #include "tusb.h"
 
-#define FW_VERSION "0.1"
+#define FW_VERSION "0.2"
 #define PIN_SEL0 2
 #define PIN_CAL 5
 #define PIN_RST 6
@@ -160,14 +160,21 @@ static void choose_rate(void) {
     half_len = frames_per_half * NCH * D;
 }
 
+// RP2350 erratum E5: a channel stopped while still enabled can restart itself or its partner, so disable both first.
+static void dma_stop(void) {
+    for (int i = 0; i < 2; i++) hw_clear_bits(&dma_hw->ch[dma_ch[i]].al1_ctrl, DMA_CH0_CTRL_TRIG_EN_BITS);
+    for (int i = 0; i < 2; i++) dma_channel_abort(dma_ch[i]);
+    for (int i = 0; i < 2; i++) dma_channel_acknowledge_irq0(dma_ch[i]);
+}
+
 static void adc_start(void) {
     adc_run(false);
+    dma_stop();
     adc_fifo_drain();
     adc_select_input(0);
     adc_set_round_robin(0x7);
     adc_fifo_setup(true, true, 1, false, false);
     for (int i = 0; i < 2; i++) {
-        dma_channel_abort(dma_ch[i]);
         dma_channel_config c = dma_channel_get_default_config(dma_ch[i]);
         channel_config_set_transfer_data_size(&c, DMA_SIZE_16);
         channel_config_set_read_increment(&c, false);
@@ -187,8 +194,7 @@ static void adc_start(void) {
 
 static void adc_stop(void) {
     adc_run(false);
-    for (int i = 0; i < 2; i++) dma_channel_abort(dma_ch[i]);
-    for (int i = 0; i < 2; i++) dma_channel_acknowledge_irq0(dma_ch[i]);
+    dma_stop();
     adc_fifo_drain();
     adc_set_round_robin(0);
     dpkt_close();
@@ -281,7 +287,9 @@ static void command(char *line) {
     else if (!strcmp(cmd, "RST") && (v == 0 || v == 1)) set_pins((pins_state & ~(1 << 4)) | (v << 4), 'R');
     else if (!strcmp(cmd, "AOFF") && (v == 0 || v == 1)) set_pins((pins_state & ~(1 << 5)) | (v << 5), 'A');
     else if (!strcmp(cmd, "RATE") && v > 0 && !streaming) {
-        cfg_fs = v; cfg_d = a2 ? (uint32_t)atoi(a2) : 0;
+        int d = a2 ? atoi(a2) : 0;
+        if (d < 0 || d > HALF_MAX / NCH || (d && ADC_CLK_HZ / ((double)NCH * d * v) > 65535)) { send_text("ERR RATE"); return; }
+        cfg_fs = v; cfg_d = d;
         choose_rate(); state_text();
     } else if (!strcmp(cmd, "RUN") && !streaming) {
         run_frames = a1 ? strtoull(a1, NULL, 10) : 0;
@@ -332,6 +340,11 @@ int main(void) {
         tud_task();
         read_commands();
         if (streaming) process();
+        if (!tud_cdc_connected()) {              // laptop closed the port: stop, release CAL, RST and AOFF, keep SEL
+            if (streaming) adc_stop();
+            if (pins_state & ~7) set_pins(pins_state & 7, 'N');
+            q_tail = q_head;                     // nobody is left to read the queue
+        }
         usb_send();
         uint32_t now = to_ms_since_boot(get_absolute_time());
         if (now - t_led > (streaming ? 100u : 1000u)) { gpio_xor_mask(1u << PIN_LED); t_led = now; }

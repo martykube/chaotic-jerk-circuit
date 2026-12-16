@@ -1,5 +1,5 @@
 """Host side of the Pico 2 protocol (firmware/PROTOCOL.md), plus a fake board for testing without hardware."""
-import struct, time, re
+import os, re, struct
 import numpy as np
 
 MAGIC = b'\xa5\x5a'
@@ -81,82 +81,23 @@ class Device:
 
 
 class FakeDevice:
-    """Simulates the firmware: jerk ODE x''' = -A x'' - x' + |x| - 1 in units of RC, RST/CAL/AOFF honoured.
-    Wall-clock paced so the host code sees realistic timing."""
-    RC = 100e3 * 47e-9
-    A = [0.605, 0.571, 0.583, 0.595, 0.625, 0.645, 0.617, 0.833]
+    """The real firmware compiled for this PC (firmware/hosttest), running a simulated board.
+    speed 1 = real time; larger is faster, as far as the PC can manage."""
+    def __init__(self, seed=0, speed=1, stall=0, ramp=False):
+        import subprocess, tempfile
+        here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'firmware', 'hosttest')
+        subprocess.run(['make', '-s', '-C', here], check=True)
+        self.log = tempfile.NamedTemporaryFile('a')        # every switch change with its true reading index
+        env = dict(os.environ, MOCK_SEED=str(seed + 1), MOCK_SPEED=str(speed), MOCK_STALL=str(stall))
+        if ramp: env['MOCK_RAMP'] = '1'
+        self.proc = subprocess.Popen([os.path.join(here, 'jerk_host')], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=self.log, bufsize=0, env=env)
 
-    def __init__(self, seed=0):
-        self.rng = np.random.default_rng(seed)
-        self.out = bytearray(); self.seq = 0
-        self.pins = 4; self.fs = 5000.0; self.D = 32
-        self.stream = False; self.nout = 0; self.state = np.array([-1.0, 0.0, 0.0]) + 0.1 * self.rng.standard_normal(3)
-        self.uid = 'FA4E00000000BEEF'
-
-    def _pkt(self, typ, pay, flags=0):
-        self.out += encode(typ, pay, flags, self.seq); self.seq += 1
-
-    def _text(self, s): self._pkt('T', s.encode())
-
-    def _statestr(self):
-        p = self.pins
-        return (f'STATE fw=fake id={self.uid} sel={p & 7} cal={p >> 3 & 1} rst={p >> 4 & 1} aoff={p >> 5 & 1} '
-                f'fs={self.fs:.6f} D={self.D} raw={self.fs * 3 * self.D:.3f} div=0 stream={int(self.stream)} '
-                f'overflow=0 qdrop=0')
-
-    def _event(self, code):
-        raw = int(self.nout * 3 * self.D) if self.stream else 0
-        self._pkt('E', struct.pack('<QIBBBB', raw, 3 * self.D, self.pins, ord(code), int(self.stream), 0))
-
-    def write(self, line):
-        w = line.split(); c = w[0].upper(); v = int(w[1]) if len(w) > 1 else None
-        bit = dict(CAL=3, RST=4, AOFF=5)
-        if c in ('ID', 'STATE'): self._text(self._statestr())
-        elif c == 'SEL': self.pins = (self.pins & ~7) | v; self._event('S')
-        elif c in bit: self.pins = (self.pins & ~(1 << bit[c])) | (v << bit[c]); self._event(c[0])
-        elif c == 'RATE': self.fs = float(v); self.D = int(w[2]) if len(w) > 2 else max(1, int(500000 / (3 * v))); self._text(self._statestr())
-        elif c == 'RUN':
-            self.nrun = v or 0; self.nout = 0; self.stream = True; self.t0 = time.time()
-            self._text(self._statestr()); self._event('G')
-        elif c == 'STOP':
-            self.stream = False; self._text(f'DONE frames={self.nout} overflow=0 qdrop=0')
-
-    def _advance(self, nframes):
-        """Plain floats, not numpy: a 3-number RK4 step is several times faster this way, so it keeps up with real time."""
-        dt = 1.0 / self.fs / self.RC / 4
-        rst, cal = self.pins >> 4 & 1, self.pins >> 3 & 1
-        a = 0.0 if self.pins >> 5 & 1 else self.A[self.pins & 7]
-        if rst: f = lambda x, y, z: (-50.0 * x, -50.0 * y, -50.0 * z)      # caps shorted, decay to 0
-        elif cal: f = lambda x, y, z: (y, z, -1.004)                       # only VREF drives integrator 1
-        else: f = lambda x, y, z: (y, z, -a * z - y + abs(x) - 1.0)
-        clip = lambda v: min(4.9, max(-3.8, v))
-        x, y, z = map(float, self.state)
-        out = np.empty((nframes, 3)); h = dt / 2; w = dt / 6
-        for k in range(nframes):
-            for _ in range(4):
-                a1, b1, c1 = f(x, y, z)
-                a2, b2, c2 = f(x + h * a1, y + h * b1, z + h * c1)
-                a3, b3, c3 = f(x + h * a2, y + h * b2, z + h * c2)
-                a4, b4, c4 = f(x + dt * a3, y + dt * b3, z + dt * c3)
-                x = clip(x + w * (a1 + 2 * a2 + 2 * a3 + a4))
-                y = clip(y + w * (b1 + 2 * b2 + 2 * b3 + b4))
-                z = clip(z + w * (c1 + 2 * c2 + 2 * c3 + c4))
-            out[k] = x, -y, z                                               # board nodes X, YM = -y, Z
-        self.state = np.array([x, y, z])
-        return out + 0.002 * self.rng.standard_normal(out.shape)
-
+    def write(self, line): self.proc.stdin.write((line + '\n').encode())
     def read(self):
-        time.sleep(0.01)
-        if self.stream:
-            due = int((time.time() - self.t0) * self.fs)
-            if self.nrun: due = min(due, self.nrun)
-            while self.nout < due:
-                n = min(64, due - self.nout)
-                v = volts_to_codes(self._advance(n))
-                self._pkt('D', struct.pack('<QHH', self.nout, n, 0) + v.astype('<u2').tobytes())
-                self.nout += n
-            if self.nrun and self.nout >= self.nrun:
-                self.stream = False; self._text(f'DONE frames={self.nout} overflow=0 qdrop=0')
-        b = bytes(self.out); self.out.clear(); return b
-
-    def close(self): pass
+        import select
+        return os.read(self.proc.stdout.fileno(), 65536) if select.select([self.proc.stdout], [], [], 0.05)[0] else b''
+    def close(self):
+        self.proc.stdin.close()
+        try: self.proc.wait(5)
+        except Exception: self.proc.kill()

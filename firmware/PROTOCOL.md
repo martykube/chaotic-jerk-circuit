@@ -1,4 +1,4 @@
-# Pico 2 ↔ laptop protocol (firmware 0.1)
+# Pico 2 ↔ laptop protocol (firmware 0.2)
 
 USB CDC serial (the baud setting is ignored). The USB serial-number string is the RP2350 unique ID, so each board identifies itself.
 
@@ -17,6 +17,8 @@ ASCII lines ending in `\n`, case-insensitive.
 | `RUN [n]` | Start streaming; stop by itself after n frames (0 or none: until `STOP`) |
 | `STOP` | Stop streaming |
 | `BOOT` | Reboot into the UF2 bootloader (for reflashing without the button) |
+
+When the laptop closes the port, the board stops streaming and releases CAL, RST and AOFF; SEL stays as it was.
 
 Every switch command sends an `E` packet, also while streaming, so switch changes are timestamped against the data.
 
