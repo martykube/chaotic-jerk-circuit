@@ -90,7 +90,7 @@ class FakeDevice:
         self.rng = np.random.default_rng(seed)
         self.out = bytearray(); self.seq = 0
         self.pins = 4; self.fs = 5000.0; self.D = 32
-        self.stream = False; self.state = np.array([-1.0, 0.0, 0.0]) + 0.1 * self.rng.standard_normal(3)
+        self.stream = False; self.nout = 0; self.state = np.array([-1.0, 0.0, 0.0]) + 0.1 * self.rng.standard_normal(3)
         self.uid = 'FA4E00000000BEEF'
 
     def _pkt(self, typ, pay, flags=0):
@@ -121,24 +121,28 @@ class FakeDevice:
         elif c == 'STOP':
             self.stream = False; self._text(f'DONE frames={self.nout} overflow=0 qdrop=0')
 
-    def _deriv(self, s):
-        x, y, z = s
-        if self.pins >> 4 & 1: return -s * 50.0                       # RST: caps shorted, decay to 0
-        a = 0.0 if self.pins >> 5 & 1 else self.A[self.pins & 7]
-        if self.pins >> 3 & 1:                                          # CAL: only VREF drives integrator 1
-            return np.array([y, z, -1.004])
-        return np.array([y, z, -a * z - y + abs(x) - 1.0])
-
     def _advance(self, nframes):
-        h = 1.0 / self.fs / self.RC; sub = 4
-        out = np.empty((nframes, 3))
+        """Plain floats, not numpy: a 3-number RK4 step is several times faster this way, so it keeps up with real time."""
+        dt = 1.0 / self.fs / self.RC / 4
+        rst, cal = self.pins >> 4 & 1, self.pins >> 3 & 1
+        a = 0.0 if self.pins >> 5 & 1 else self.A[self.pins & 7]
+        if rst: f = lambda x, y, z: (-50.0 * x, -50.0 * y, -50.0 * z)      # caps shorted, decay to 0
+        elif cal: f = lambda x, y, z: (y, z, -1.004)                       # only VREF drives integrator 1
+        else: f = lambda x, y, z: (y, z, -a * z - y + abs(x) - 1.0)
+        clip = lambda v: min(4.9, max(-3.8, v))
+        x, y, z = map(float, self.state)
+        out = np.empty((nframes, 3)); h = dt / 2; w = dt / 6
         for k in range(nframes):
-            for _ in range(sub):
-                s = self.state; dt = h / sub
-                k1 = self._deriv(s); k2 = self._deriv(s + dt / 2 * k1); k3 = self._deriv(s + dt / 2 * k2); k4 = self._deriv(s + dt * k3)
-                self.state = np.clip(s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4), -3.8, 4.9)
-            x, y, z = self.state
-            out[k] = (x, -y, z)                                         # board nodes X, YM = -y, Z
+            for _ in range(4):
+                a1, b1, c1 = f(x, y, z)
+                a2, b2, c2 = f(x + h * a1, y + h * b1, z + h * c1)
+                a3, b3, c3 = f(x + h * a2, y + h * b2, z + h * c2)
+                a4, b4, c4 = f(x + dt * a3, y + dt * b3, z + dt * c3)
+                x = clip(x + w * (a1 + 2 * a2 + 2 * a3 + a4))
+                y = clip(y + w * (b1 + 2 * b2 + 2 * b3 + b4))
+                z = clip(z + w * (c1 + 2 * c2 + 2 * c3 + c4))
+            out[k] = x, -y, z                                               # board nodes X, YM = -y, Z
+        self.state = np.array([x, y, z])
         return out + 0.002 * self.rng.standard_normal(out.shape)
 
     def read(self):
