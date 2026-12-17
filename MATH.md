@@ -64,6 +64,25 @@ At $x^* = +1$ the picture flips: one real root is positive (0.588, the escape di
 
 Units: per $\tau$ (multiply by 213 s⁻¹ for per second). $A = R/R_A$ is set by the multiplexer channel.
 
-## 6. From ideal to real
+## 6. Nominal, then calibrated, then compare
 
-The real board is not ideal: resistor and capacitor tolerances, switch on-resistance and op-amp offsets move $A$, the time constants and the "1" in $|x| - 1$ slightly (for example $x^* \approx -1.005$ V rather than $-1$). The same three steps apply with the actual values; `circuit/doc/analysis.py` does them with every part's tolerance and a 4000-board Monte Carlo, giving each eigenvalue with its uncertainty. The calibration switches measure the integrator time constants against a 2.5 V reference, which pins down the largest source of error.
+Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus switch on-resistance and op-amp offsets. So each board's answer is found in three steps, and checked at each.
+
+1. **Nominal:** the table above, from the schematic's part values.
+2. **Tolerance band:** what a board built from parts anywhere within their ratings could give. `circuit/doc/analysis.py` repeats steps 2 to 4 for 4000 simulated boards with random parts within tolerance. The capacitors dominate: the growth rate moves about 2 % for each 1 % in C3.
+3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $R_iC_i$. Redo steps 2 to 4 with the measured values: the matrix becomes
+
+$$J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}).$$
+
+4. **Compare:** each calibrated board should land inside the tolerance band. If one does not, something is wrong with that board or with the model, and we find out before using its data. The calibrated value, with its much narrower range, is that board's answer key for the benchmark.
+
+Channel 0 ($A = 0.605$) at $x^* = -1$, 95 % ranges from the Monte Carlo:
+
+| | $\lambda_r$ | Growth rate Re $\lambda_c$ | Rotation Im $\lambda_c$ | $x^*$ (V) |
+|---|---|---|---|---|
+| Nominal (schematic) | −0.837 | 0.116 | 1.087 | −1.005 |
+| Parts as rated, uncalibrated | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
+| After calibration (simulated) | −0.839 to −0.836 | 0.115 to 0.117 (±0.7 %) | 1.085 to 1.088 | −1.011 to −0.998 |
+| Board 1 to 5, calibrated | *at bring-up* | | | |
+
+($x^*$ nominal is −1.005 V rather than −1 because the switch on-resistance and the reference divider are included. Calibration measures time constants, not the reference, so it does not narrow $x^*$; the fixed point's location is the easy part for every method anyway.)
