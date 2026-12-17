@@ -6,7 +6,7 @@ It implements the piecewise-linear jerk system
 
     x''' = -A x'' - x' + |x| - 1        (time in units of RC = 100 kΩ × 47 nF = 4.7 ms)
 
-and the attractor winds around the saddle focus at x* = −1. A Raspberry Pi Pico 2 streams X, YM and Z over USB. Software switches select A (8 values, 0.571–0.833), calibrate the integrator time constants against a 2.5 V reference, and reset the integrators for repeatable starts.
+and the attractor winds around the saddle focus at x* = −1. How the fixed points and eigenvalues follow from the equation, step by step: [MATH.md](MATH.md). A Raspberry Pi Pico 2 streams X, YM and Z over USB. Software switches select A (8 values, 0.571–0.833), calibrate the integrator time constants against a 2.5 V reference, and reset the integrators for repeatable starts.
 
 | Path | What |
 |---|---|

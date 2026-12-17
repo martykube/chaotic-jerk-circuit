@@ -1,0 +1,69 @@
+# The answer key: fixed points and eigenvalues from the circuit equations
+
+The point of this board is that its fixed points and their eigenvalues can be **worked out by hand** from its equation, then compared with what a method estimates from the recorded signal. Three steps: find the fixed points, linearise around each one, take eigenvalues.
+
+## 1. The equation as three first-order equations
+
+The circuit solves
+
+$$\dddot x = -A\,\ddot x - \dot x + |x| - 1$$
+
+with time in units of $\tau = RC = 100\ \text{k}\Omega \times 47\ \text{nF} = 4.7$ ms and $x$ in volts. The three integrator outputs are $x$, $y = \dot x$ and $z = \ddot x$, so the board is really
+
+$$\dot x = y, \qquad \dot y = z, \qquad \dot z = -A z - y + |x| - 1 .$$
+
+## 2. Fixed points: set every rate to zero
+
+$\dot x = 0$ gives $y = 0$. $\dot y = 0$ gives $z = 0$. Then $\dot z = 0$ leaves
+
+$$|x| - 1 = 0 \quad\Rightarrow\quad x^* = -1 \ \text{ or } \ x^* = +1 .$$
+
+Two fixed points, at $(\mp 1, 0, 0)$, whatever $A$ is. The chaotic attractor winds around $x^* = -1$.
+
+## 3. Linearise: the Jacobian
+
+Near a fixed point, write $x = x^* + \delta x$ (and the same for $y, z$) and keep only first-order terms. The small offsets obey $\dot{\boldsymbol\delta} = J\,\boldsymbol\delta$, where $J$ is the matrix of partial derivatives:
+
+$$J = \begin{pmatrix} \partial\dot x/\partial x & \partial\dot x/\partial y & \partial\dot x/\partial z \\ \partial\dot y/\partial x & \cdots & \\ \partial\dot z/\partial x & \cdots & \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix}, \qquad s = \frac{d|x|}{dx} = \operatorname{sign}(x^*) .$$
+
+The only curve in the circuit is the corner of $|x|$ at $x = 0$. Away from it, $|x|$ is a straight line with slope $s = -1$ (at $x^* = -1$) or $s = +1$ (at $x^* = +1$), so near either fixed point the linear equations are not an approximation: they are exact as long as $x$ stays on the same side of zero.
+
+## 4. Eigenvalues
+
+Solutions of $\dot{\boldsymbol\delta} = J\boldsymbol\delta$ go as $e^{\lambda t}$, where $\lambda$ solves $\det(\lambda I - J) = 0$:
+
+$$\det\begin{pmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{pmatrix} = \lambda^3 + A\lambda^2 + \lambda - s = 0 .$$
+
+(Expanding along the first row: $\lambda[\lambda(\lambda+A) + 1] + 1\cdot[0\cdot(\lambda+A) - s] $.) For a jerk equation this is just the equation itself with $\lambda$ in place of each derivative.
+
+- At $x^* = -1$ ($s = -1$): $\lambda^3 + A\lambda^2 + \lambda + 1 = 0$.
+- At $x^* = +1$ ($s = +1$): $\lambda^3 + A\lambda^2 + \lambda - 1 = 0$.
+
+**Worked example, channel 0, $A = 0.605$, at $x^* = -1$.** The cubic has one real root and a complex pair:
+
+$$\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau).$$
+
+Check: the three roots must add to $-A$: $-0.837 + 2(0.116) = -0.605$. ✓ And multiply to $-1$: $-0.837 \times (0.116^2 + 1.087^2) = -0.837 \times 1.195 = -1.000$. ✓
+
+What it means: a **saddle focus**. Along one direction the offset dies away ($\lambda_r < 0$); in the other two it spirals outward, growing by $e^{2\pi \cdot 0.116/1.087} = 1.96\times$ per turn. In real time, divide by $\tau$: growth $0.116 / 4.7\ \text{ms} = 24.7\ \text{s}^{-1}$, rotation $1.087 / (2\pi \cdot 4.7\ \text{ms}) = 36.8$ Hz, decay $-178\ \text{s}^{-1}$.
+
+At $x^* = +1$ the picture flips: one real root is positive (0.588, the escape direction) and the pair is stable ($-0.597 \pm 1.160\,i$).
+
+## 5. All eight settings (ideal components)
+
+| Channel | $A$ | $x^* = -1$: $\lambda_r$ | $x^* = -1$: $\lambda_c$ | $x^* = +1$: real | $x^* = +1$: pair |
+|---|---|---|---|---|---|
+| 1 | 0.571 | −0.826 | 0.127 ± 1.093 i | 0.592 | −0.582 ± 1.162 i |
+| 2 | 0.583 | −0.830 | 0.124 ± 1.091 i | 0.591 | −0.587 ± 1.161 i |
+| 3 | 0.595 | −0.834 | 0.120 ± 1.089 i | 0.589 | −0.592 ± 1.161 i |
+| 0 | 0.605 | −0.837 | 0.116 ± 1.087 i | 0.588 | −0.597 ± 1.160 i |
+| 6 | 0.617 | −0.841 | 0.112 ± 1.085 i | 0.586 | −0.602 ± 1.159 i |
+| 4 | 0.625 | −0.844 | 0.110 ± 1.083 i | 0.585 | −0.605 ± 1.159 i |
+| 5 | 0.645 | −0.851 | 0.103 ± 1.079 i | 0.583 | −0.614 ± 1.157 i |
+| 7 | 0.833 | −0.923 | 0.045 ± 1.040 i | 0.561 | −0.697 ± 1.139 i |
+
+Units: per $\tau$ (multiply by 213 s⁻¹ for per second). $A = R/R_A$ is set by the multiplexer channel.
+
+## 6. From ideal to real
+
+The real board is not ideal: resistor and capacitor tolerances, switch on-resistance and op-amp offsets move $A$, the time constants and the "1" in $|x| - 1$ slightly (for example $x^* \approx -1.005$ V rather than $-1$). The same three steps apply with the actual values; `circuit/doc/analysis.py` does them with every part's tolerance and a 4000-board Monte Carlo, giving each eigenvalue with its uncertainty. The calibration switches measure the integrator time constants against a 2.5 V reference, which pins down the largest source of error.
