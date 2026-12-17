@@ -9,28 +9,37 @@ Solving the equations takes three steps: find the fixed points, linearise around
 The circuit simulates
 
 ```math
-\dddot x = -A\,\ddot x - \dot x + |x| - 1
+\dddot x = -A\,\ddot x - \dot x + |x| - 1 \tag{1}
 ```
 with time in units of $`\tau = RC = 100\ \text{k}\Omega \times 47\ \text{nF} = 4.7`$ ms and $`x`$ in volts. The three integrator outputs are $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, so the board is really
 
 ```math
-\dot x = y, \qquad \dot y = z, \qquad \dot z = -A z - y + |x| - 1 .
+\begin{aligned}
+\dot x &= y \\
+\dot y &= z \\
+\dot z &= -A z - y + |x| - 1
+\end{aligned} \tag{2}
 ```
 ## 2. Fixed points: set every rate to zero
 
 $`\dot x = 0`$ gives $`y = 0`$. $`\dot y = 0`$ gives $`z = 0`$. Then $`\dot z = 0`$ leaves
 
 ```math
-|x| - 1 = 0 \quad\Rightarrow\quad x^* = -1 \ \text{ or } \ x^* = +1 .
+|x| - 1 = 0 \quad\Rightarrow\quad x^* = -1 \ \text{ or } \ x^* = +1 . \tag{3}
 ```
 Two fixed points, at $`(\mp 1, 0, 0)`$, whatever $`A`$ is. The chaotic attractor winds around $`x^* = -1`$.
 
 ## 3. Linearise: the Jacobian
 
-Near a fixed point, write $`x = x^* + \delta x`$ (and the same for $`y, z`$) and keep only first-order terms. The small offsets obey $`\dot{\boldsymbol\delta} = J\,\boldsymbol\delta`$, where $`J`$ is the matrix of partial derivatives:
+Near a fixed point, write $`x = x^* + \delta x`$ (and the same for $`y, z`$) and keep only first-order terms. The three equations then stack into one matrix equation for the small offsets:
 
 ```math
-J = \begin{pmatrix} \dfrac{\partial \dot x}{\partial x} & \dfrac{\partial \dot x}{\partial y} & \dfrac{\partial \dot x}{\partial z} \\[8pt] \dfrac{\partial \dot y}{\partial x} & \dfrac{\partial \dot y}{\partial y} & \dfrac{\partial \dot y}{\partial z} \\[8pt] \dfrac{\partial \dot z}{\partial x} & \dfrac{\partial \dot z}{\partial y} & \dfrac{\partial \dot z}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix}
+\frac{d}{dt}\begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} = J \begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} \tag{4}
+```
+where $`J`$, the Jacobian, is the matrix of partial derivatives: row $`i`$ holds the derivatives of equation $`i`$.
+
+```math
+J = \begin{pmatrix} \dfrac{\partial \dot x}{\partial x} & \dfrac{\partial \dot x}{\partial y} & \dfrac{\partial \dot x}{\partial z} \\[8pt] \dfrac{\partial \dot y}{\partial x} & \dfrac{\partial \dot y}{\partial y} & \dfrac{\partial \dot y}{\partial z} \\[8pt] \dfrac{\partial \dot z}{\partial x} & \dfrac{\partial \dot z}{\partial y} & \dfrac{\partial \dot z}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \tag{5}
 ```
 where $`s = d|x|/dx = \operatorname{sign}(x^*)`$ is the slope of $`|x|`$ at the fixed point.
 
@@ -42,12 +51,32 @@ The only curve in the circuit is the corner of $`|x|`$ at $`x = 0`$. Away from i
 
 ## 4. Eigenvalues
 
-Solutions of $`\dot{\boldsymbol\delta} = J\boldsymbol\delta`$ go as $`e^{\lambda t}`$, where $`\lambda`$ solves $`\det(\lambda I - J) = 0`$:
+> *If I have seen further it is by standing on the shoulders of Giants.*
+> — Isaac Newton, letter to Robert Hooke, 1675/6
+
+None of this section is new. Newton did not do this analysis himself, but the giants who did came soon after. Lagrange, in *Mécanique analytique* (1788), linearised a mechanical system about its equilibrium (small oscillations of a loaded string, then the planets) and read its stability from the roots of one algebraic equation, long called the "secular equation" and now the characteristic equation. The first stability analysis of a machine was Maxwell's "On Governors" (*Proc. R. Soc.* **16**, 270, 1868), on the steam-engine governor. His rule is the one used here: the motion is stable when "all the possible roots, and all the possible parts of the impossible roots" are negative, that is, the real roots and the real parts of the complex ones. Routh (1877) and Hurwitz (1895) found tests that need no root-solving. Lyapunov (1892) proved that the linearised equations decide the stability of the full nonlinear ones whenever no eigenvalue lies on the imaginary axis.
+
+Try a solution $`\boldsymbol\delta = \mathbf v\, e^{\lambda t}`$. Then $`\lambda \mathbf v = J \mathbf v`$, that is $`(\lambda I - J)\,\mathbf v = 0`$, which has a solution $`\mathbf v \neq 0`$ only if the determinant is zero:
 
 ```math
-\det\begin{pmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{pmatrix} = \lambda^3 + A\lambda^2 + \lambda - s = 0 .
+\det(\lambda I - J) = \det\left[\, \lambda \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \right] = \begin{vmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{vmatrix} = 0 \tag{6}
 ```
-(Expanding along the first row: $`\lambda[\lambda(\lambda+A) + 1] + 1\cdot[0\cdot(\lambda+A) - s] `$.) For a jerk equation this is just the equation itself with $`\lambda`$ in place of each derivative.
+Expand along the first row (each entry times the 2×2 determinant left when its row and column are crossed out, with signs $`+,-,+`$):
+
+```math
+\begin{aligned}
+\begin{vmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{vmatrix}
+&= \lambda \begin{vmatrix} \lambda & -1 \\ 1 & \lambda + A \end{vmatrix} - (-1) \begin{vmatrix} 0 & -1 \\ -s & \lambda + A \end{vmatrix} + 0 \\[6pt]
+&= \lambda\left[\lambda(\lambda + A) + 1\right] + \left[0 - s\right] \\[4pt]
+&= \lambda^3 + A\lambda^2 + \lambda - s
+\end{aligned} \tag{7}
+```
+So the **characteristic equation** is
+
+```math
+\lambda^3 + A\lambda^2 + \lambda - s = 0 . \tag{8}
+```
+For a jerk equation this is just the equation itself with $`\lambda`$ in place of each derivative.
 
 - At $`x^* = -1`$ ($`s = -1`$): $`\lambda^3 + A\lambda^2 + \lambda + 1 = 0`$.
 - At $`x^* = +1`$ ($`s = +1`$): $`\lambda^3 + A\lambda^2 + \lambda - 1 = 0`$.
@@ -55,7 +84,7 @@ Solutions of $`\dot{\boldsymbol\delta} = J\boldsymbol\delta`$ go as $`e^{\lambda
 **Worked example, channel 0, $`A = 0.605`$, at $`x^* = -1`$.** The cubic has one real root and a complex pair:
 
 ```math
-\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau).
+\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau). \tag{9}
 ```
 Check: the three roots must add to $`-A`$: $`-0.837 + 2(0.116) = -0.605`$. ✓ And multiply to $`-1`$: $`-0.837 \times (0.116^2 + 1.087^2) = -0.837 \times 1.195 = -1.000`$. ✓
 
@@ -95,7 +124,7 @@ Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus swit
 3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$. Redo steps 2 to 4 with the measured values: the matrix becomes
 
 ```math
-J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}).
+J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \tag{10}
 ```
 4. **Compare:** each calibrated board should land inside the tolerance band. If one does not, something is wrong with that board or with the model, and we find out before using its data. The calibrated value, with its much narrower range, is that board's answer key for the benchmark.
 
