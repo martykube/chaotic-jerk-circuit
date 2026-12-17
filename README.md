@@ -1,5 +1,7 @@
 # Chaotic Jerk Circuit
 
+<img src="circuit/art/badge.png" align="right" width="150" alt="The Chaotic Jerk badge from the back of the board">
+
 An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
 
 It implements the piecewise-linear jerk system
