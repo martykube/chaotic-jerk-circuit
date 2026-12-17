@@ -34,7 +34,7 @@ Now name the signals: $`x = X`$, $`y = Y = -YM`$, $`z = Z`$ (in volts). The firs
 ```math
 -X - 2\,HW = -x + 2\max(x, 0) = |x| \qquad\qquad (2)
 ```
-so $`\tau \dot z = -A z - y + |x| - 1`$. Measuring time in units of $`\tau`$ removes the $`\tau`$, and the three lines are the system below. The only parts that set the equation are the resistor ratios ($`A`$, the 2 and the 1s) and the time constants $`RC`$, which is why those are the parts that the calibration measures: the CAL switch U6 lifts R1 to R3 off the summing node and AOFF turns the mux off, so U1A ramps on the reference alone and the Pico times the Z, YM and X ramps. That measures C1, C2 and C3 (with their resistors) on each board. RST (U7) shorts C1 to C3 so every run starts from zero.
+so $`\tau \dot z = -A z - y + |x| - 1`$. Measuring time in units of $`\tau`$ removes the $`\tau`$, and the three lines are the system below. The parts that set the equation are the resistor ratios ($`A`$, the 2 and the 1s) and the time constants $`RC`$. The 1 % capacitors are the largest uncertainty, so the calibration measures the time constants: the CAL switch U6 lifts R1 to R3 off the summing node and AOFF turns the mux off, so U1A ramps on the reference alone and the Pico times the Z, YM and X ramps. That measures C1, C2 and C3 (with their resistors) on each board. RST (U7) shorts C1 to C3 so every run starts from zero. The resistor ratios are **not** measured: the resistors are 0.1 % parts, and their tolerance is carried as uncertainty instead (section 6).
 
 ## 1. The equation as three first-order equations
 
@@ -153,7 +153,7 @@ Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus swit
 
 1. **Nominal:** the table above, from the schematic's part values.
 2. **Tolerance band:** what a board built from parts anywhere within their ratings could give. `circuit/doc/analysis.py` repeats steps 2 to 4 for 4000 simulated boards with random parts within tolerance. The capacitors dominate: the growth rate moves about 2 % for each 1 % in C3.
-3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$. Redo steps 2 to 4 with the measured values: the matrix becomes
+3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$. Redo steps 2 to 4 with the measured values: the matrix becomes This measures the time constants only. It does not measure the resistor ratios (R1 to R3, the $`A`$ resistors) or the multiplexer's on-resistance, so those 0.1 % tolerances and the 40 to 110 Ω on-resistance stay in the calibrated range below. (The $`A`$ resistors RA/RB are not yet in the Monte Carlo; at 0.1 % they would add about ±0.16 % to the growth rate, from its sensitivity of 1.6 % per 1 % in $`R_A`$.)
 
 ```math
 J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \qquad\qquad (12)
