@@ -4,12 +4,42 @@ The circuit is an analog computer: its op-amp integrators simulate a dynamical s
 
 Solving the equations takes three steps: find the fixed points, linearise around each one, take eigenvalues.
 
+## 0. From the circuit to the equation
+
+Both boards are built from one textbook block, the **inverting op-amp integrator**: an op-amp with a capacitor $`C`$ from its output back to its inverting input (the *summing node*), and each input voltage $`V_i`$ fed to that node through its own resistor $`R_i`$. The op-amp drives its output so that the summing node sits at 0 V (a *virtual ground*). Each input then pushes a current $`V_i/R_i`$ into the node. Nothing flows into the op-amp itself, so all of that current must go through the capacitor, and a capacitor's current is $`C\, dV/dt`$. With the output on the far side of the capacitor:
+
+```math
+C\,\frac{dV_{\text{out}}}{dt} = -\sum_i \frac{V_i}{R_i} \qquad\qquad (1)
+```
+That is the whole trick: **each integrator output is a state variable, and its rate of change is a weighted sum of the voltages wired into it**, with weight $`1/R_i`$ and a minus sign. Choosing the resistors chooses the equation.
+
+The jerk board chains three integrators and two helpers. Part numbers below are from the schematic ([`circuit/kicad/jerk-schematic.pdf`](circuit/kicad/jerk-schematic.pdf)); all three integrator capacitors are 47 nF C0G (1 %), and the base resistor is $`R = 100\ \text{k}\Omega`$ (0.1 %), so $`\tau = RC = 4.7`$ ms.
+
+| Block | Parts | Wired as | Gives |
+|---|---|---|---|
+| U1C, integrator → X | C3; R6 100k | YM through R6 | $`\tau\,\dot X = -YM`$ |
+| U1B, integrator → YM | C2; R5 100k | Z through R5 | $`\tau\,\dot{YM} = -Z`$ |
+| U1D, inverter → +Y | R7, R8 10k | YM, gain −1 | $`Y = -YM`$ |
+| U2A, precision half-wave rectifier → HW | R9, R10 10k; D1, D2 1N4148W | X | $`HW = -\max(X, 0)`$ |
+| U1A, integrator → Z | C1; R1 100k (+Y); R2 100k (X); R3 49.9k (HW, so about $`R/2`$); R4 249k (2.5 V reference, so 1.004 V through $`R`$); $`R/A`$ through mux U3 | Z, Y, X, HW, reference | $`\tau\,\dot Z = -(A Z + Y + X + 2\,HW + 1)`$ |
+
+The $`A`$ resistor is one of eight networks RA0 to RA7 (with RB0 to RB6 in series where needed) from Z to the summing node, picked by the 74HC4051 multiplexer U3 under the Pico's control. For channel 0 it is RA0 160k + RB0 5.1k = 165.1k, so $`A = 100\text{k}/165.1\text{k} = 0.606`$; the mux's own on-resistance adds a little and is included in the analysis. The op-amps are the four sections of U1 (OPA4171) plus U2A.
+
+(A resistor $`R/A`$ has weight $`A/R`$, so it multiplies its input by $`A`$; $`R/2`$ doubles. The multiplexer picks which $`R/A`$ resistor is connected, which is how the board steps through its eight settings.)
+
+Now name the signals: $`x = X`$, $`y = Y = -YM`$, $`z = Z`$ (in volts). The first two rows say $`\tau \dot x = y`$ and $`\tau \dot y = z`$. In the last row, the rectifier and the plain $`X`$ input combine into an absolute value, because $`|x| = 2\max(x, 0) - x`$:
+
+```math
+-X - 2\,HW = -x + 2\max(x, 0) = |x| \qquad\qquad (2)
+```
+so $`\tau \dot z = -A z - y + |x| - 1`$. Measuring time in units of $`\tau`$ removes the $`\tau`$, and the three lines are the system below. The only parts that set the equation are the resistor ratios ($`A`$, the 2 and the 1s) and the time constants $`RC`$, which is why those are the parts that the calibration measures: the CAL switch U6 lifts R1 to R3 off the summing node and AOFF turns the mux off, so U1A ramps on the reference alone and the Pico times the Z, YM and X ramps. That measures C1, C2 and C3 (with their resistors) on each board. RST (U7) shorts C1 to C3 so every run starts from zero.
+
 ## 1. The equation as three first-order equations
 
 The circuit simulates
 
 ```math
-\dddot x = -A\,\ddot x - \dot x + |x| - 1 \qquad\qquad (1)
+\dddot x = -A\,\ddot x - \dot x + |x| - 1 \qquad\qquad (3)
 ```
 with time in units of $`\tau = RC = 100\ \text{k}\Omega \times 47\ \text{nF} = 4.7`$ ms and $`x`$ in volts. The three integrator outputs are $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, so the board is really
 
@@ -18,14 +48,14 @@ with time in units of $`\tau = RC = 100\ \text{k}\Omega \times 47\ \text{nF} = 4
 \dot x &= y \\
 \dot y &= z \\
 \dot z &= -A z - y + |x| - 1
-\end{aligned} \qquad\qquad (2)
+\end{aligned} \qquad\qquad (4)
 ```
 ## 2. Fixed points: set every rate to zero
 
 $`\dot x = 0`$ gives $`y = 0`$. $`\dot y = 0`$ gives $`z = 0`$. Then $`\dot z = 0`$ leaves
 
 ```math
-|x| - 1 = 0 \quad\Rightarrow\quad x^* = -1 \ \text{ or } \ x^* = +1 . \qquad\qquad (3)
+|x| - 1 = 0 \quad\Rightarrow\quad x^* = -1 \ \text{ or } \ x^* = +1 . \qquad\qquad (5)
 ```
 Two fixed points, at $`(\mp 1, 0, 0)`$, whatever $`A`$ is. The chaotic attractor winds around $`x^* = -1`$.
 
@@ -34,12 +64,12 @@ Two fixed points, at $`(\mp 1, 0, 0)`$, whatever $`A`$ is. The chaotic attractor
 Near a fixed point, write $`x = x^* + \delta x`$ (and the same for $`y, z`$) and keep only first-order terms. The three equations then stack into one matrix equation for the small offsets:
 
 ```math
-\frac{d}{dt}\begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} = J \begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} \qquad\qquad (4)
+\frac{d}{dt}\begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} = J \begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix} \qquad\qquad (6)
 ```
 where $`J`$, the Jacobian, is the matrix of partial derivatives: row $`i`$ holds the derivatives of equation $`i`$.
 
 ```math
-J = \begin{pmatrix} \dfrac{\partial \dot x}{\partial x} & \dfrac{\partial \dot x}{\partial y} & \dfrac{\partial \dot x}{\partial z} \\[8pt] \dfrac{\partial \dot y}{\partial x} & \dfrac{\partial \dot y}{\partial y} & \dfrac{\partial \dot y}{\partial z} \\[8pt] \dfrac{\partial \dot z}{\partial x} & \dfrac{\partial \dot z}{\partial y} & \dfrac{\partial \dot z}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \qquad\qquad (5)
+J = \begin{pmatrix} \dfrac{\partial \dot x}{\partial x} & \dfrac{\partial \dot x}{\partial y} & \dfrac{\partial \dot x}{\partial z} \\[8pt] \dfrac{\partial \dot y}{\partial x} & \dfrac{\partial \dot y}{\partial y} & \dfrac{\partial \dot y}{\partial z} \\[8pt] \dfrac{\partial \dot z}{\partial x} & \dfrac{\partial \dot z}{\partial y} & \dfrac{\partial \dot z}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \qquad\qquad (7)
 ```
 where $`s = d|x|/dx = \mathrm{sign}(x^*)`$ is the slope of $`|x|`$ at the fixed point.
 
@@ -59,7 +89,7 @@ None of this section is new. Newton did not do this analysis himself, but the gi
 Try a solution $`\boldsymbol\delta = \mathbf v\, e^{\lambda t}`$. Then $`\lambda \mathbf v = J \mathbf v`$, that is $`(\lambda I - J)\,\mathbf v = 0`$, which has a solution $`\mathbf v \neq 0`$ only if the determinant is zero:
 
 ```math
-\det(\lambda I - J) = \det\left[\, \lambda \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \right] = \begin{vmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{vmatrix} = 0 \qquad\qquad (6)
+\det(\lambda I - J) = \det\left[\, \lambda \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix} \right] = \begin{vmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -s & 1 & \lambda + A \end{vmatrix} = 0 \qquad\qquad (8)
 ```
 Expand along the first row (each entry times the 2×2 determinant left when its row and column are crossed out, with signs $`+,-,+`$):
 
@@ -69,12 +99,12 @@ Expand along the first row (each entry times the 2×2 determinant left when its 
 &= \lambda \begin{vmatrix} \lambda & -1 \\ 1 & \lambda + A \end{vmatrix} - (-1) \begin{vmatrix} 0 & -1 \\ -s & \lambda + A \end{vmatrix} + 0 \\[6pt]
 &= \lambda\left[\lambda(\lambda + A) + 1\right] + \left[0 - s\right] \\[4pt]
 &= \lambda^3 + A\lambda^2 + \lambda - s
-\end{aligned} \qquad\qquad (7)
+\end{aligned} \qquad\qquad (9)
 ```
 So the **characteristic equation** is
 
 ```math
-\lambda^3 + A\lambda^2 + \lambda - s = 0 . \qquad\qquad (8)
+\lambda^3 + A\lambda^2 + \lambda - s = 0 . \qquad\qquad (10)
 ```
 For a jerk equation this is just the equation itself with $`\lambda`$ in place of each derivative.
 
@@ -84,7 +114,7 @@ For a jerk equation this is just the equation itself with $`\lambda`$ in place o
 **Worked example, channel 0, $`A = 0.605`$, at $`x^* = -1`$.** The cubic has one real root and a complex pair:
 
 ```math
-\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau). \qquad\qquad (9)
+\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau). \qquad\qquad (11)
 ```
 Check: the three roots must add to $`-A`$: $`-0.837 + 2(0.116) = -0.605`$. ✓ And multiply to $`-1`$: $`-0.837 \times (0.116^2 + 1.087^2) = -0.837 \times 1.195 = -1.000`$. ✓
 
@@ -124,7 +154,7 @@ Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus swit
 3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$. Redo steps 2 to 4 with the measured values: the matrix becomes
 
 ```math
-J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \qquad\qquad (10)
+J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \qquad\qquad (12)
 ```
 4. **Compare:** each calibrated board should land inside the tolerance band. If one does not, something is wrong with that board or with the model, and we find out before using its data. The calibrated value, with its much narrower range, is that board's answer key for the benchmark.
 
