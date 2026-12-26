@@ -75,7 +75,12 @@ Here $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\d
 
 ## 2. Solving the ODEs
 
-Everything from here works on (4) alone; the circuit has done its job.
+The circuit has done its job. Everything from here works on the jerk equation
+
+```math
+\dddot x = -A\,\ddot x - \dot x + |x| - 1 ,
+```
+in its first-order form (4): $`\dot x = y`$, $`\dot y = z`$, $`\dot z = -Az - y + |x| - 1`$.
 
 **Fixed points.** All rates zero: $`y = z = 0`$ and $`|x| = 1`$, so $`(\mp 1, 0, 0)`$. The attractor winds around $`x^* = -1`$.
 
