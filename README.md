@@ -27,7 +27,7 @@ Status: board v1.1; 5 assembled boards arrived 2026-12-25; bring-up starts 2026-
 Everything needed to have this board made, and to run it, is in this repository.
 
 1. **Order:** upload `circuit/kicad/jlcpcb/jerk-gerbers-JLCPCB.zip` to JLCPCB, choose SMT assembly, and add `jerk-BOM-JLCPCB.csv` and `jerk-CPL-JLCPCB.csv` from the same folder. Check part orientation in JLC's preview.
-2. **Solder:** JLC places the surface-mount parts only. Hand-solder the Pico 2 socket strips (parts list in `circuit/DESIGN.md`).
+2. **Solder:** JLC places the surface-mount parts only. Hand-solder the Pico 2 socket strips (parts list in `circuit/DESIGN.md`). That is the only hand work. Goal for the next revision: none, with JLC through-hole assembly for the sockets or a Pico mounted by its castellated edge as an SMT part.
 3. **Flash:** plug in a Raspberry Pi Pico 2 with headers; build and flash `firmware/` (`firmware/README.md`).
 4. **Run:** `python3 bench/live.py` to watch the attractor; `python3 bench/capture.py` to record. The bench guide in `circuit/doc/bench/` covers bring-up and calibration.
 5. **The answer:** [MATH.md](MATH.md) derives the fixed point and eigenvalues; `circuit/spice/mc.py` and `circuit/doc/` give their uncertainty from component tolerances.
