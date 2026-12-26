@@ -37,6 +37,39 @@ def libsym(lib, name):
             pins.setdefault(unit, []).append((p.group(6), p.group(5), p.group(1), float(p.group(2)), float(p.group(3)), int(p.group(4))))
     _cache[key] = (text, pins); return text, pins
 
+def body_box(lib, name, unit):
+    """Body extents (x0, y0, x1, y1) in schematic orientation (y down) from the unit's graphics (+ common unit 0)."""
+    text, _ = libsym(lib, name); xs, ys = [], []
+    for m in re.finditer(r'\(symbol "[^"]*_(\d+)_\d+"', text):
+        if int(m.group(1)) not in (0, unit): continue
+        sub = block(text, m.start())
+        sub = re.sub(r'\(pin .*?\(number "[^"]*"[^)]*\)[^)]*\)\)', '', sub, flags=re.S)
+        for q in re.finditer(r'\((?:start|end|xy|center) ([-\d.]+) ([-\d.]+)\)', sub): xs.append(float(q.group(1))); ys.append(-float(q.group(2)))
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+def field_spots(lib, name, unit, upins, nets, ref, value):
+    """Reference above the body, value below, each at the first spot clear of vertical pin stubs + labels on that side."""
+    bb = body_box(lib, name, unit)
+    if bb is None: return None
+    x0, y0, x1, y1 = bb; cw = 1.1                     # approx char width (mm) at 1.27 font
+    bands = []                                          # x-ranges blocked above (side -1) / below (+1)
+    for n, nm, typ, px, py, ang in upins:
+        if ang in (90, 270):
+            sd = 1 if ang == 90 else -1               # pin direction 90 = points up, so it sits below the body
+            bands.append((sd, px - 2.8, px + 2.8))   # stub + pin number + label
+    def free(sd, xa, xb): return not any(b[0] == sd and b[1] < xb and xa < b[2] for b in bands)
+    def pick(sd, txt):
+        w = len(txt) * cw; y = (y0 - 1.6) if sd < 0 else (y1 + 2.6)
+        for xa, j in (((x0 + x1) / 2 - w / 2, ''), (x0, ' (justify left)'), (x1 - w, ' (justify right)'), (x1 + 1.0, ' (justify left)')):
+            xb = xa + w
+            if free(sd, xa, xb):
+                ax = {'': (x0 + x1) / 2, ' (justify left)': xa, ' (justify right)': x1}[j]
+                return ax, y, j
+        return None
+    r = pick(-1, ref) or pick(1, ref); v = pick(1, value) or pick(-1, value)
+    if r and v and abs(r[1] - v[1]) < 1: v = (v[0], v[1] + 1.8, v[2])
+    return r, v
+
 parts = []   # dicts: ref, lib, name, unit, x, y, value, fp, lcsc, nets{pin:net}
 SX, SY = 1.45, 1.2   # spread the layout so labels and fields don't collide (positions only; nets unchanged)
 def P(ref, lib, name, x, y, value, fp='', nets=None, unit=1, lcsc='', note=''):
@@ -60,7 +93,7 @@ OPA = dict(lib='Amplifier_Operational', name='TL074')
 T(20, 20, 'Jerk core:  dz/dt = -(1/RC)[A z + y + x - 2 max(x,0) + V0]   =>   x\'\'\' = -A x\'\' - x\' + |x| - 1   (V0 = 1 V unit, RC = 100k x 47n = 4.7 ms)', 2.2)
 P('U1', **OPA, x=75, y=50, value='OPA4171AIDR', fp=SO14, unit=1, nets={'3': 'GND', '2': 'N1', '1': 'Z'}, lcsc='C46269')
 C('C1', 75, 35, '47n C0G 1%', 'N1', 'Z', C1206, 'C1864482')
-R('R1', 32, 45, '100k', 'YP', 'S1'); R('R2', 42, 45, '100k', 'X', 'S2'); R('R3', 52, 45, '49.9k', 'HW', 'S3'); R('R4', 22, 45, '249k', 'VREF', 'N1')
+R('R1', 32, 45, '100k', 'YP', 'S1'); R('R2', 42, 45, '100k', 'X', 'S2'); R('R3', 52, 45, '49.9k', 'HW', 'S3'); R('R4', 20, 45, '249k', 'VREF', 'N1')
 P('U1', **OPA, x=110, y=50, value='OPA4171AIDR', fp=SO14, unit=2, nets={'5': 'GND', '6': 'N2', '7': 'YM'}, lcsc='C46269')
 C('C2', 110, 35, '47n C0G 1%', 'N2', 'YM', C1206, 'C1864482'); R('R5', 92, 45, '100k', 'Z', 'N2')
 P('U1', **OPA, x=160, y=50, value='OPA4171AIDR', fp=SO14, unit=3, nets={'10': 'GND', '9': 'N3', '8': 'X'}, lcsc='C46269')
@@ -170,9 +203,16 @@ for p in parts:
     below = len(upins) == 3 and any(a == 90 for *_, a in upins)   # small 3-pin part (BAT54S) with a pin hanging below: both fields above
     rdx, rdy, vdx, vdy, j = ((2.0, -0.8, 2.0, 1.6, ' (justify left)') if side else
                              (0, -6.5, 0, -4.2, '') if below else (0, -4, 0, 4, ''))
+    if p['name'] == 'FerriteBead': rdx = vdx = 3.2                   # diagonal body is wider than a resistor
+    if p['ref'].startswith('#FLG'): rdx, rdy, vdx, vdy = 0, -5.6, 0, -3.6   # label hangs below the flag, so text goes above
+    rj = vj = j
+    if not side and not below and not p['ref'].startswith(('#', 'H')):
+        fs = field_spots(p['lib'], p['name'], p['unit'], upins, p['nets'], p['ref'], p['value'])
+        if fs and fs[0] and fs[1]:
+            (rx, ry, rj), (vx, vy, vj) = fs; rdx, rdy, vdx, vdy = rx, ry, vx, vy
     props = [('Reference', p['ref'], rdx, rdy), ('Value', p['value'], vdx, vdy), ('Footprint', p['fp'], 0, 0), ('Datasheet', '', 0, 0), ('Description', '', 0, 0)]
     if p['lcsc']: props.append(('LCSC', p['lcsc'], 0, 0))
-    ps = ' '.join(f'(property "{k}" "{v}" (at {fmt(p["x"]+dx)} {fmt(p["y"]+dy)} 0) (effects (font (size 1.27 1.27)){j if k in ("Reference","Value") else ""}{"" if k in ("Reference","Value") else hide}))' for k, v, dx, dy in props)
+    ps = ' '.join(f'(property "{k}" "{v}" (at {fmt(p["x"]+dx)} {fmt(p["y"]+dy)} 0) (effects (font (size 1.27 1.27)){rj if k == "Reference" else vj if k == "Value" else ""}{"" if k in ("Reference","Value") else hide}))' for k, v, dx, dy in props)
     pinuu = ' '.join(f'(pin "{n}" (uuid "{U(p["ref"], p["unit"], "pin", n)}"))' for n, *_ in upins)
     ref = p['ref']; isflag = ref.startswith('#')
     out.append(f'(symbol (lib_id "{p["lib"]}:{p["name"]}") (at {fmt(p["x"])} {fmt(p["y"])} 0) (unit {p["unit"]}) (exclude_from_sim no) (in_bom {"no" if isflag or ref.startswith("H") else "yes"}) (on_board {"no" if isflag else "yes"}) (dnp no) (uuid "{sid}") {ps} {pinuu} '
@@ -190,7 +230,7 @@ for p in parts:
         bx, by = ax + 2.54*d[0], ay + 2.54*d[1]
         out.append(f'(wire (pts (xy {fmt(ax)} {fmt(ay)}) (xy {fmt(bx)} {fmt(by)})) (stroke (width 0) (type default)) (uuid "{U(ref, p["unit"], "w", n)}"))')
         rot = {(-1, 0): 180, (1, 0): 0, (0, 1): 270, (0, -1): 90}[d]
-        just = 'right' if rot == 180 else 'left'
+        just = 'right' if rot in (180, 270) else 'left'   # 270 (pin below): text runs downward, away from the part
         out.append(f'(label "{net}" (at {fmt(bx)} {fmt(by)} {rot}) (effects (font (size 1.27 1.27)) (justify {just} bottom)) (uuid "{U(ref, p["unit"], "l", n)}"))')
 for x, y, s, sz in texts:
     out.append(f'(text "{s}" (exclude_from_sim no) (at {fmt(x)} {fmt(y)} 0) (effects (font (size {sz} {sz})) (justify left bottom)) (uuid "{U("t", x, y)}"))')
