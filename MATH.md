@@ -1,7 +1,5 @@
 # The answer key: fixed points and eigenvalues from the circuit equations
 
-<img src="circuit/art/badge.png" align="right" width="150" alt="The Chaotic Jerk badge from the back of the board">
-
 The circuit is an analog computer: its op-amp integrators simulate a dynamical system in real time, and the board records the result. We solve the circuit's equations for the expected answer (fixed points and eigenvalues), then measure the real board with its calibration switches and compare the expected answer with the calibrated one. Methods that estimate stability from the recorded signal are then scored against that calibrated answer.
 
 The page follows one path: **circuit → electrical engineering → ODEs → math → prediction → experiment.** The parts obey known laws, those laws give the ODEs, the ODEs give a predicted answer (fixed points and eigenvalues), tolerances and calibration say how sure that prediction is, and the board's recorded data test it.
@@ -78,7 +76,7 @@ The only curve in the circuit is the corner of $`|x|`$ at $`x = 0`$. On either s
 ## 3. The prediction: fixed points and eigenvalues
 
 > *If I have seen further it is by standing on the shoulders of Giants.*
-> — Isaac Newton, letter to Robert Hooke, 1675/6 [1]
+> — Sir Isaac Newton, letter to Robert Hooke, 1675/6 [1]
 
 None of this section is new. Newton did not do this analysis himself, but the giants who did came soon after. Lagrange, in *Mécanique analytique* (1788) [2], linearised a mechanical system about its equilibrium (small oscillations of a loaded string, then the planets) and read its stability from the roots of one algebraic equation, long called the "secular equation" and now the characteristic equation. The first stability analysis of a machine was Maxwell's "On Governors" (*Proc. R. Soc.* **16**, 270, 1868) [3], on the steam-engine governor. His rule is the one used here: the motion is stable when "all the possible roots, and all the possible parts of the impossible roots" are negative, that is, the real roots and the real parts of the complex ones. Routh (1877) [4] and Hurwitz (1895) [5] found tests that need no root-solving. Lyapunov (1892) [6] proved that the linearised equations decide the stability of the full nonlinear ones whenever no eigenvalue lies on the imaginary axis.
 
@@ -129,12 +127,7 @@ Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus swit
 
 1. **Nominal:** the table above, from the schematic's part values.
 2. **Tolerance band:** what a board built from parts anywhere within their ratings could give. `circuit/doc/analysis.py` repeats sections 2 and 3 for 4000 simulated boards with random parts within tolerance. The capacitors dominate: the growth rate moves about 2 % for each 1 % in C3.
-3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$, and the Jacobian becomes
-
-   ```math
-   J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \qquad\qquad (7)
-   ```
-   Calibration measures the time constants only, not the resistor ratios (R1 to R3, the $`A`$ resistors) or the multiplexer's 40 to 110 Ω on-resistance, so those stay in the calibrated range below. (The $`A`$ resistors are not yet in the Monte Carlo; at 0.1 % they would add about ±0.16 % to the growth rate.)
+3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$, and the Jacobian becomes $`J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}`$ with $`g_i = \tau/(R_i C_i)`$ (all 1 if nominal). Calibration measures the time constants only, not the resistor ratios (R1 to R3, the $`A`$ resistors) or the multiplexer's 40 to 110 Ω on-resistance, so those stay in the calibrated range below. (The $`A`$ resistors are not yet in the Monte Carlo; at 0.1 % they would add about ±0.16 % to the growth rate.)
 4. **Compare:** each calibrated board should land inside the tolerance band. If one does not, something is wrong with that board or with the model, and we find out before using its data. The calibrated value, with its much narrower range, is that board's answer key for the benchmark.
 
 Channel 0 ($`A = 0.605`$) at $`x^* = -1`$, 95 % ranges from the Monte Carlo:
@@ -173,14 +166,17 @@ The history in §3 and the circuit method in §1, with the original sources.
 ### The giants
 
 <table><tr>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Isaac Newton<br>1643–1727</sub></td>
+<td align="center" valign="top"><img src="circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Sir Isaac Newton<br>1643–1727</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/lagrange.jpg" width="110" alt="Joseph-Louis Lagrange"><br><sub>Joseph-Louis Lagrange<br>1736–1813</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/maxwell.jpg" width="110" alt="James Clerk Maxwell"><br><sub>James Clerk Maxwell<br>1831–1879</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/routh.jpg" width="110" alt="Edward Routh"><br><sub>Edward Routh<br>1831–1907</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/hurwitz.jpg" width="110" alt="Adolf Hurwitz"><br><sub>Adolf Hurwitz<br>1859–1919</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/lyapunov.jpg" width="110" alt="Aleksandr Lyapunov"><br><sub>Aleksandr Lyapunov<br>1857–1918</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/agarwal.jpg" width="110" alt="Anant Agarwal"><br><sub>Anant Agarwal<br>with Jeffrey H. Lang<br>circuits textbook, 2005</sub></td>
-<td align="center" valign="top"><img src="circuit/art/badge.png" width="110" alt="The Chaotic Jerk badge"><br><sub>M. Kube<br>2026 –<br><i>not to be used for navigation</i></sub></td>
 </tr></table>
 
 <sub>Portraits from Wikimedia Commons: [Isaac Newton](https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg) (public domain); [Joseph-Louis Lagrange](https://commons.wikimedia.org/wiki/File:Lagrange_crop.jpg) (cc0); [James Clerk Maxwell](https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg) (public domain); [Edward Routh](https://commons.wikimedia.org/wiki/File:Edward_J_Routh.jpg) (public domain); [Adolf Hurwitz](https://commons.wikimedia.org/wiki/File:Adolf_Hurwitz.jpg) (public domain); [Aleksandr Lyapunov](https://commons.wikimedia.org/wiki/File:Alexander_Ljapunow_jung.jpg) (public domain); [Anant Agarwal](https://commons.wikimedia.org/wiki/File:Anant_Agarwal_in_2015_New_America_panel.jpg) (New America, CC BY 3.0, cropped).</sub>
+
+---
+
+<p align="center"><img src="circuit/art/badge.png" width="90" alt="The Chaotic Jerk badge from the back of the board"><br><sub>Board artwork, from the back of the PCB. <i>Not to be used for navigation.</i></sub></p>
