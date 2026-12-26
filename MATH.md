@@ -1,14 +1,16 @@
 # The answer key: fixed points and eigenvalues from the circuit equations
 
-The board is an analog computer, and this page traces it from **circuit → ODEs → prediction → experiment**. The parts obey known laws, the laws give the ODEs, the ODEs predict the fixed points and eigenvalues, calibration says how sure that prediction is, and the board's recorded data test it.
+**Why.** Many methods claim to recover the stability of a system's fixed points from a time series: where the equilibria are, and whether small disturbances grow or die away (the eigenvalues). Testing them needs real, noisy data from a system whose answer is known exactly. Simulations have a known answer but no real noise; lab experiments have real noise but no exact answer.
+
+**What.** This board gives both. It is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time. Its signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
+
+**How.** The page goes **circuit → ODEs → prediction → experiment**: the parts' laws give the ODEs, the ODEs give the fixed points and eigenvalues, tolerances and calibration say how sure that prediction is, and the recorded data test it.
 
 ## 1. The circuit
 
 <p align="center"><img src="circuit/doc/math/jerk-circuit.svg" width="100%" alt="Simplified schematic of the jerk board: three inverting integrators U1A, U1B, U1C in a chain, an inverter U1D and a precision rectifier U2A, with labelled nets feeding back into U1A"></p>
 
-*Simplified, checked against the KiCad netlist; switches, multiplexer, ADC buffers and power left out. The exact circuit:*
-
-<p align="center"><a href="circuit/kicad/jerk-schematic.pdf"><img src="circuit/doc/math/jerk-schematic.png" width="60%" alt="The full KiCad schematic of the jerk board (click for the PDF)"></a><br><sub>Full schematic: <a href="circuit/kicad/jerk-schematic.pdf">PDF</a>, source <a href="circuit/kicad/jerk.kicad_sch"><code>circuit/kicad/jerk.kicad_sch</code></a></sub></p>
+*Simplified, checked against the KiCad netlist; switches, multiplexer, ADC buffers and power left out. The exact circuit is the full schematic ([PDF](circuit/kicad/jerk-schematic.pdf), source [`circuit/kicad/jerk.kicad_sch`](circuit/kicad/jerk.kicad_sch)).*
 
 The method is the textbook one [7]: element laws, then Kirchhoff's current law (KCL) at each node. The laws: $`v = iR`$, $`i = C\,dv/dt`$, and an ideal op-amp holds its − input at the + input's voltage (here 0 V, a *virtual ground*) while drawing no current.
 
