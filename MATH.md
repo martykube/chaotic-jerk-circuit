@@ -4,7 +4,7 @@
 
 The circuit is an analog computer: its op-amp integrators simulate a dynamical system in real time, and the board records the result. We solve the circuit's equations for the expected answer (fixed points and eigenvalues), then measure the real board with its calibration switches and compare the expected answer with the calibrated one. Methods that estimate stability from the recorded signal are then scored against that calibrated answer.
 
-The page runs in five steps: the circuit, the ODEs it obeys, the answer (fixed points and eigenvalues), how far real parts move that answer, and how a method estimates it from the recorded data.
+The page follows one path: **circuit → electrical engineering → ODEs → math → prediction → experiment.** The parts obey known laws, those laws give the ODEs, the ODEs give a predicted answer (fixed points and eigenvalues), tolerances and calibration say how sure that prediction is, and the board's recorded data test it.
 
 ## 1. The circuit
 
@@ -40,7 +40,7 @@ Now name the signals: $`x = X`$, $`y = Y = -YM`$, $`z = Z`$ (in volts). The firs
 ```
 so $`\tau \dot z = -A z - y + |x| - 1`$. Measuring time in units of $`\tau`$ removes the $`\tau`$, and the three lines are the system below. The parts that set the equation are the resistor ratios ($`A`$, the 2 and the 1s) and the time constants $`RC`$. The 1 % capacitors are the largest uncertainty, so the calibration measures the time constants: the CAL switch U6 lifts R1 to R3 off the summing node and AOFF turns the mux off, so U1A ramps on the reference alone and the Pico times the Z, YM and X ramps. That measures C1, C2 and C3 (with their resistors) on each board. RST (U7) shorts C1 to C3 so every run starts from zero. The resistor ratios are **not** measured: the resistors are 0.1 % parts, and their tolerance is carried as uncertainty instead (section 4).
 
-## 2. The circuit's ODEs
+## 2. From the circuit to the ODEs
 
 The integrator outputs are $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, with time in units of $`\tau = 4.7`$ ms and $`x`$ in volts. So the board computes the jerk equation $`\dddot x = -A\,\ddot x - \dot x + |x| - 1`$ as
 
@@ -61,7 +61,7 @@ The only curve in the circuit is the corner of $`|x|`$ at $`x = 0`$. On either s
 
 *The attractor (grey) and the fixed points. Near $`x^* = -1`$ the flow comes in along one line (blue, the real eigenvalue $`\lambda_r < 0`$) and spirals out in a plane (red, the complex pair with Re $`\lambda_c > 0`$). The chaos is the trajectory being thrown out along the spiral, folded back by the corner of $`|x|`$, and brought in again along the line.*
 
-## 3. The answer: eigenvalues
+## 3. The prediction: fixed points and eigenvalues
 
 > *If I have seen further it is by standing on the shoulders of Giants.*
 > — Isaac Newton, letter to Robert Hooke, 1675/6 [1]
@@ -109,7 +109,7 @@ Units: per $`\tau`$ (multiply by 213 s⁻¹ for per second). $`A = R/R_A`$ is se
 
 *All eight settings in the complex plane. At $`x^* = -1`$ (filled) the complex pair sits just right of the axis: slow growth, fast rotation. Raising $`A`$ pulls it toward the axis (A = 0.833 is the leftmost pair, and is periodic, not chaotic). At $`x^* = +1`$ (open) the roles swap: one real root grows, the pair decays.*
 
-## 4. Tolerances and calibration
+## 4. How sure: tolerances and calibration
 
 Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus switch on-resistance and op-amp offsets. So each board's answer is found in three steps, and checked at each.
 
@@ -134,7 +134,7 @@ Channel 0 ($`A = 0.605`$) at $`x^* = -1`$, 95 % ranges from the Monte Carlo:
 
 ($`x^*`$ nominal is −1.005 V rather than −1 because the switch on-resistance and the reference divider are included. Calibration measures time constants, not the reference, so it does not narrow $`x^*`$; the fixed point's location is the easy part for every method anyway.)
 
-## 5. Estimating it from the data
+## 5. The experiment: testing the prediction with data
 
 The board records its three integrator outputs, $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, so a method sees the full state and needs no delay embedding. The trajectory passes near $`x^* = -1`$ on every turn but never stays, so a method has to infer the fixed point and its eigenvalues from brief, repeated visits.
 
