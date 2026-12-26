@@ -1,15 +1,12 @@
 # Chaotic Jerk Circuit
 
-<p align="center"><img src="circuit/art/badge.png" width="320" alt="The Chaotic Jerk badge from the back of the board"></p>
-
-<p align="center">
-  <img src="circuit/render/jerk-angle.png" width="32%" alt="3D render of the assembled board, angled">
-  <img src="circuit/render/jerk-top.png" width="32%" alt="3D render, top">
-  <img src="circuit/render/jerk-bottom.png" width="32%" alt="3D render, bottom, with the badge">
-</p>
-<p align="center"><sub>KiCad 3D renders of board v1.1 (<code>circuit/render/</code>). Photos of the real boards to follow.</sub></p>
+<p align="center"><img src="circuit/render/jerk-angle.png" width="85%" alt="3D render of the assembled board"></p>
+<p align="center"><img src="circuit/render/jerk-top.png" width="60%" alt="3D render, top view"></p>
+<p align="center"><sub>KiCad 3D renders of board v1.1.</sub></p>
 
 An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
+
+We know the answer because we know the equations. Every part on the board obeys a known constitutive law: Ohm's law for the resistors, i = C dv/dt for the capacitors, the op-amp integrators and the diode's absolute-value stage. Together they give the circuit's ODEs exactly, and those ODEs can be written down and solved for the fixed point and its eigenvalues. Few experimental chaotic systems offer that: a real, noisy, physical system whose governing equations come from first principles, not from fitting the data.
 
 It implements the piecewise-linear jerk system
 
@@ -53,6 +50,15 @@ Each repository stands on its own, and together they hold everything needed to r
 | [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
+
+## The artwork
+
+<p align="center">
+  <img src="circuit/art/badge.png" width="180" alt="The Chaotic Jerk badge">
+  <img src="circuit/render/jerk-bottom.png" width="45%" alt="3D render of the back of the board">
+</p>
+
+The back of the board carries the house badge: the designer's headshot with a halo, ringed by the jerk equation. It's printed under a firm warning: NOT TO BE USED FOR NAVIGATION (or weather forecasting). There is also an easter egg under the Pico. Art sources and generator: `circuit/art/`.
 
 ## Licences
 - Hardware (everything under `circuit/`): **CERN-OHL-S-2.0**
