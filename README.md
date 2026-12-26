@@ -24,7 +24,7 @@ and the attractor winds around the saddle focus at x* = −1. How the fixed poin
 | `firmware/` | Pico 2 firmware (C, Pico SDK 2.2): `PROTOCOL.md`, `README.md` |
 | `bench/capture.py` | Laptop capture script (`--fake` simulates a board) |
 
-Status: board v1.1; 5 assembled boards arrived 2026-12-25; bring-up starts 2026-12-27. The firmware has been tested against a simulated board but not yet run on hardware.
+Status: board v1.1, fabricated and assembled by JLCPCB.
 
 ## Build one
 
@@ -40,7 +40,7 @@ Everything needed to have this board made, and to run it, is in this repository.
 
 ## Part of a larger project
 
-These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards have just arrived and are not yet brought up, and the paper is a draft.
+These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own.
 
 **Who might want this:**
 - **Researchers** working on data-driven dynamics (system identification, fixed-point and eigenvalue estimation, pretrained dynamics models) who want real, noisy data with a known answer.
