@@ -38,11 +38,12 @@ def libsym(lib, name):
     _cache[key] = (text, pins); return text, pins
 
 parts = []   # dicts: ref, lib, name, unit, x, y, value, fp, lcsc, nets{pin:net}
+SX, SY = 1.45, 1.2   # spread the layout so labels and fields don't collide (positions only; nets unchanged)
 def P(ref, lib, name, x, y, value, fp='', nets=None, unit=1, lcsc='', note=''):
-    g = 2.54; x = round(x/g)*g; y = round(y/g)*g
+    g = 2.54; x = round(x*SX/g)*g; y = round(y*SY/g)*g
     parts.append(dict(ref=ref, lib=lib, name=name, unit=unit, x=x, y=y, value=value, fp=fp, nets=nets or {}, lcsc=lcsc, note=note))
 texts = []
-def T(x, y, s, size=2.0): texts.append((x, y, s, size))
+def T(x, y, s, size=2.0): texts.append((x*SX, y*SY, s, size))
 
 R0603 = 'Resistor_SMD:R_0603_1608Metric'; C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'; C1206 = 'Capacitor_SMD:C_1206_3216Metric'
@@ -75,7 +76,7 @@ AV = [('160k', '5.1k'), ('100k', '75k'), ('100k', '71.5k'), ('100k', '68.1k'), (
 for i, (va, vb) in enumerate(AV):
     if vb is None: R(f'RA{i}', 25 + 14*i, 100, va, 'Z', f'MX{i}')
     else:
-        R(f'RA{i}', 25 + 14*i, 95, va, 'Z', f'MA{i}'); R(f'RB{i}', 25 + 14*i, 108, vb, f'MA{i}', f'MX{i}')
+        R(f'RA{i}', 25 + 14*i, 95, va, 'Z', f'MA{i}'); R(f'RB{i}', 25 + 14*i, 116, vb, f'MA{i}', f'MX{i}')
 mx = {'13': 'MX0', '14': 'MX1', '15': 'MX2', '12': 'MX3', '1': 'MX4', '5': 'MX5', '2': 'MX6', '4': 'MX7',
       '3': 'N1', '11': 'SEL0', '10': 'SEL1', '9': 'SEL2', '6': 'AOFF', '7': '-5V', '8': 'GND', '16': '3V3'}
 P('U3', 'Analog_Switch', 'CD4051B', 160, 115, '74HC4051', SO16, mx, lcsc='C507180')
@@ -100,8 +101,8 @@ for k, (unit, sig, inp, n, out, adc, pins) in enumerate([
     R(f'R{13+3*k}', x0+20, 168, '1k', out, adc, tol='1%')
     P(f'D{3+k}', 'Diode', 'BAT54S', x0+35, 185, 'BAT54S', 'Package_TO_SOT_SMD:SOT-23', {'1': 'GND', '2': '3V3', '3': adc}, lcsc='C408389')
     C(f'C{8+k}', x0+50, 185, '4.7n', adc, 'GND')
-P('U2', **OPA, x=270, y=175, value='OPA4171AIDR', fp=SO14, unit=5, nets={'4': '+5VA', '11': '-5V'}, lcsc='C46269')
-C('C11', 282, 170, '100n', '+5VA', 'GND'); C('C12', 290, 170, '100n', '-5V', 'GND')
+P('U2', **OPA, x=280, y=175, value='OPA4171AIDR', fp=SO14, unit=5, nets={'4': '+5VA', '11': '-5V'}, lcsc='C46269')
+C('C11', 295, 170, '100n', '+5VA', 'GND'); C('C12', 305, 170, '100n', '-5V', 'GND')
 
 # ---------------- reference ----------------
 T(20, 215, 'Reference: LM4040 2.5 V; V0 = 2.5 V*100k/249k = 1.004 V; VB = 2.5*11.8k/26.8k = 1.10 V', 2.0)
@@ -114,8 +115,8 @@ C('C14', 108, 255, '100n', 'VB', 'GND')
 # ---------------- power ----------------
 T(150, 215, 'Power: VBUS -> ferrite -> +5VA; LM27761 -> net -5V, regulated to -3.9 V (VOUT = -1.22*(R23+R24)/R24 = -3.9 V, TI SNVSA85 Eq. 5)', 2.0)
 P('FB1', 'Device', 'FerriteBead', 160, 240, '600R@100MHz', 'Inductor_SMD:L_0805_2012Metric', {'1': 'VBUS', '2': '+5VA'}, lcsc='C1017')
-C('C15', 172, 240, '10u', '+5VA', 'GND', C0805)
-P('#FLG1', 'power', 'PWR_FLAG', 180, 232, 'PWR_FLAG', '', {'1': '+5VA'})
+C('C15', 180, 240, '10u', '+5VA', 'GND', C0805)
+P('#FLG1', 'power', 'PWR_FLAG', 188, 232, 'PWR_FLAG', '', {'1': '+5VA'})
 P('U4', 'Regulator_SwitchedCapacitor', 'LM27761', 220, 250, 'LM27761DSGR', 'Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm',
   {'1': 'VBUS', '6': 'VBUS', '8': 'CP+', '7': 'CP-', '2': 'GND', '9': 'GND', '4': '-5V', '5': 'VFB', '3': 'CPOUT'}, lcsc='C129351')
 C('C16', 195, 245, '4.7u', 'VBUS', 'GND', C0805); C('C17', 200, 262, '1u', 'CP+', 'CP-', C0805)
@@ -163,10 +164,15 @@ for p in parts:
     text, pins = libsym(p['lib'], p['name'])
     sid = U(p['ref'], p['unit'])
     hide = ' (hide yes)'
-    props = [('Reference', p['ref'], 0, -4), ('Value', p['value'], 0, 4), ('Footprint', p['fp'], 0, 0), ('Datasheet', '', 0, 0), ('Description', '', 0, 0)]
-    if p['lcsc']: props.append(('LCSC', p['lcsc'], 0, 0))
-    ps = ' '.join(f'(property "{k}" "{v}" (at {fmt(p["x"]+dx)} {fmt(p["y"]+dy)} 0) (effects (font (size 1.27 1.27)){"" if k in ("Reference","Value") else hide}))' for k, v, dx, dy in props)
     upins = pins.get(p['unit'], []) + pins.get(0, [])
+    # two-pin vertical parts (R, C, ferrite): reference and value beside the body, clear of the pin stubs and labels
+    side = len(upins) == 2 and all(a in (90, 270) for *_, a in upins)
+    below = len(upins) == 3 and any(a == 90 for *_, a in upins)   # small 3-pin part (BAT54S) with a pin hanging below: both fields above
+    rdx, rdy, vdx, vdy, j = ((2.0, -0.8, 2.0, 1.6, ' (justify left)') if side else
+                             (0, -6.5, 0, -4.2, '') if below else (0, -4, 0, 4, ''))
+    props = [('Reference', p['ref'], rdx, rdy), ('Value', p['value'], vdx, vdy), ('Footprint', p['fp'], 0, 0), ('Datasheet', '', 0, 0), ('Description', '', 0, 0)]
+    if p['lcsc']: props.append(('LCSC', p['lcsc'], 0, 0))
+    ps = ' '.join(f'(property "{k}" "{v}" (at {fmt(p["x"]+dx)} {fmt(p["y"]+dy)} 0) (effects (font (size 1.27 1.27)){j if k in ("Reference","Value") else ""}{"" if k in ("Reference","Value") else hide}))' for k, v, dx, dy in props)
     pinuu = ' '.join(f'(pin "{n}" (uuid "{U(p["ref"], p["unit"], "pin", n)}"))' for n, *_ in upins)
     ref = p['ref']; isflag = ref.startswith('#')
     out.append(f'(symbol (lib_id "{p["lib"]}:{p["name"]}") (at {fmt(p["x"])} {fmt(p["y"])} 0) (unit {p["unit"]}) (exclude_from_sim no) (in_bom {"no" if isflag or ref.startswith("H") else "yes"}) (on_board {"no" if isflag else "yes"}) (dnp no) (uuid "{sid}") {ps} {pinuu} '
