@@ -4,11 +4,11 @@
 <p align="center"><img src="circuit/render/jerk-top.png" width="60%" alt="3D render, top view"></p>
 <p align="center"><sub>KiCad 3D renders of board v1.1.</sub></p>
 
-An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
+An open-hardware chaotic circuit with a **known answer**: the board's unstable fixed point and eigenvalues follow from the component values, with a stated uncertainty. The board is a physical ground truth for testing methods that estimate stability from data.
 
 We know the answer because we know the equations. Every part on the board obeys a known constitutive law: Ohm's law for the resistors, i = C dv/dt for the capacitors, the op-amp integrators and the diode's absolute-value stage. Together they give the circuit's ODEs, with coefficients known to within the component tolerances (and narrowed further by the board's calibration), and those ODEs can be written down and solved for the fixed point and its eigenvalues. Few experimental chaotic systems offer that: a real, noisy, physical system whose governing equations come from first principles, not from fitting the data.
 
-It implements the piecewise-linear jerk system
+The board implements the piecewise-linear jerk system
 
     x''' = -A x'' - x' + |x| - 1        (time in units of RC = 100 kΩ × 47 nF = 4.7 ms)
 
@@ -57,7 +57,7 @@ These repositories are parts of one larger project: testing how well the stabili
 | [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
 | [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 
-The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
+The circuit repositories make a board, record the board, and give the board's true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
 ## The artwork
 
