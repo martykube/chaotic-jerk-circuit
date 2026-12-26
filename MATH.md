@@ -129,12 +129,7 @@ Real parts differ from their ratings: resistors 0.1 %, capacitors 1 %, plus swit
 
 1. **Nominal:** the table above, from the schematic's part values.
 2. **Tolerance band:** what a board built from parts anywhere within their ratings could give. `circuit/doc/analysis.py` repeats sections 2 and 3 for 4000 simulated boards with random parts within tolerance. The capacitors dominate: the growth rate moves about 2 % for each 1 % in C3.
-3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$, and the Jacobian becomes
-
-   ```math
-   J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}, \qquad g_i = \frac{\tau}{R_i C_i}\ \ (\text{all } 1 \text{ if nominal}). \qquad\qquad (7)
-   ```
-   Calibration measures the time constants only, not the resistor ratios (R1 to R3, the $`A`$ resistors) or the multiplexer's 40 to 110 Ω on-resistance, so those stay in the calibrated range below. (The $`A`$ resistors are not yet in the Monte Carlo; at 0.1 % they would add about ±0.16 % to the growth rate.)
+3. **Calibrated:** the board's CAL switches break the loop, feed each integrator a known level from the 2.5 V reference, and the firmware times the ramp. That measures each integrator's real $`R_iC_i`$, and the Jacobian becomes $`J = \begin{pmatrix} 0 & g_1 & 0 \\ 0 & 0 & g_2 \\ s\,g_3 & -g_3 & -A g_3 \end{pmatrix}`$ with $`g_i = \tau/(R_i C_i)`$ (all 1 if nominal). Calibration measures the time constants only, not the resistor ratios (R1 to R3, the $`A`$ resistors) or the multiplexer's 40 to 110 Ω on-resistance, so those stay in the calibrated range below. (The $`A`$ resistors are not yet in the Monte Carlo; at 0.1 % they would add about ±0.16 % to the growth rate.)
 4. **Compare:** each calibrated board should land inside the tolerance band. If one does not, something is wrong with that board or with the model, and we find out before using its data. The calibrated value, with its much narrower range, is that board's answer key for the benchmark.
 
 Channel 0 ($`A = 0.605`$) at $`x^* = -1`$, 95 % ranges from the Monte Carlo:
