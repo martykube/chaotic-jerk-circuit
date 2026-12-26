@@ -1,6 +1,6 @@
 # Open chaotic-circuit board: design v0 (2026-12-14)
 
-Goal: an experimental system with a **known model** and a **saddle-focus fixed point**, whose parameters are set by precision components, so fixed-point estimates from its measured data can be scored against an analytic answer. Open hardware; 2-layer PCB, assembled by JLCPCB; data streamed to a laptop over USB.
+Goal: an experimental system with a **known model** and a **saddle-focus fixed point**, whose parameters are set by precision components, so fixed-point estimates from its measured data can be scored against an analytic answer. Open hardware; 4-layer PCB, assembled by JLCPCB; data streamed to a laptop over USB.
 
 ## 1. Model
 
@@ -57,7 +57,7 @@ Op-amps: a quad that runs on ±5 V with an input range including the negative ra
 
 ## 4. Board
 
-- 2-layer, about 70 × 90 mm. Analog ground plane, star point at the reference. Pico 2 on 2× 20-pin sockets, or castellated mounting.
+- 4-layer, about 70 × 90 mm. Analog ground plane, star point at the reference. Pico 2 on 2× 20-pin sockets, or castellated mounting.
 - JLC assembly of all SMD parts; we hand-solder the Pico headers.
 - Test points: X, YM, Z, +Y, HW, VREF, ±5 V. A 4-pin header for an external scope.
 - License: CERN-OHL-S (hardware), MIT (firmware and analysis). Publish when the paper goes out.
