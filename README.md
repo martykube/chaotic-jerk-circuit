@@ -1,5 +1,7 @@
 # Chaotic Jerk Circuit
 
+**A circuit board that does chaos with a known answer.** Op-amps solve a chaotic equation in real time, a Raspberry Pi Pico 2 records the result over USB, and the math on this page says exactly what a good analysis of that recording should find. Here is the board:
+
 <p align="center"><img src="circuit/render/jerk-angle.png" width="85%" alt="3D render of the assembled board"></p>
 <p align="center"><img src="circuit/render/jerk-top.png" width="60%" alt="3D render, top view"></p>
 <p align="center"><sub>KiCad 3D renders of board v1.1.</sub></p>
