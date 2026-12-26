@@ -2,8 +2,7 @@
 
 **A circuit board that does chaos with a known answer.** Op-amps solve a chaotic equation in real time, a Raspberry Pi Pico 2 records the result over USB, and the math on this page says exactly what a good analysis of that recording should find. Here is the board:
 
-<p align="center"><img src="circuit/render/jerk-angle.png" width="85%" alt="3D render of the assembled board"></p>
-<p align="center"><img src="circuit/render/jerk-top.png" width="60%" alt="3D render, top view"></p>
+<p align="center"><img src="circuit/render/jerk-angle.png" width="54%" alt="3D render of the assembled board"> <img src="circuit/render/jerk-top.png" width="40%" alt="3D render, top view"></p>
 <p align="center"><sub>KiCad 3D renders of board v1.1.</sub></p>
 
 An open-hardware chaotic circuit with a **known answer**: the board's unstable fixed point and eigenvalues follow from the component values, with a stated uncertainty. The board is a physical ground truth for testing methods that estimate stability from data.
