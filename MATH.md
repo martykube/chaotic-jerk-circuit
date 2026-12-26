@@ -38,21 +38,37 @@ C\,\dot{YM} &= -Z/R_5 && \text{(U1B)} \\
 C\,\dot X &= -YM/R_6 && \text{(U1C)}
 \end{aligned} \qquad\qquad (2)
 ```
-The resistors are the coefficients: 100k gives 1, R3 = 49.9k gives 2, R4 = 249k turns the 2.5 V reference into the "1", and $`R_A = R/A`$ (one of eight, picked by the multiplexer) gives $`A`$. With $`x = X`$, $`y = -YM`$, $`z = Z`$, $`\tau = RC = 4.7`$ ms, and $`-x - 2HW = |x|`$, these become the ODEs below.
+**Rescaling to the jerk equation.** Multiply each line of (2) by $`R`$ and divide by $`C`$. With $`\tau = RC = 4.7`$ ms, every term becomes a resistor ratio times a voltage:
+
+```math
+\begin{aligned}
+\tau\,\dot Z &= -\left( \tfrac{R}{R_1} Y + \tfrac{R}{R_2} X + \tfrac{R}{R_3} HW + \tfrac{R}{R_4} V_\text{REF} + \tfrac{R}{R_A} Z \right) = -\left( Y + X + 2\,HW + 1 + A Z \right) \\
+\tau\,\dot{YM} &= -Z \\
+\tau\,\dot X &= -YM
+\end{aligned} \qquad\qquad (3)
+```
+The ratios are the coefficients. R1, R2, R5 and R6 equal $`R`$, giving 1. R3 = 49.9k ≈ $`R/2`$ gives 2. R4 = 249k turns the 2.5 V reference into $`2.5 \times 100/249 = 1.004`$ V, the "1". $`R_A = R/A`$, one of eight picked by the multiplexer, gives $`A`$.
+
+Now three renamings finish the job:
+- **Signals:** $`x = X`$, $`y = -YM`$ (the inverter's output, $`Y`$), $`z = Z`$, in volts.
+- **Time:** measure it in units of $`\tau`$, so $`\tau\,d/dt`$ becomes $`d/dt`$.
+- **The absolute value:** the rectifier and the plain $`X`$ input combine, because $`-x - 2\,HW = -x + 2\max(x, 0) = |x|`$.
+
+Line by line, (3) becomes $`\dot x = y`$, $`\dot y = z`$ and $`\dot z = -Az - y + |x| - 1`$: the ideal jerk equation. The real board differs only by the small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why the nominal fixed point is at −1.005 V instead of −1.
 
 ## 2. The ODEs
 
 ```math
-\dot x = y, \qquad \dot y = z, \qquad \dot z = -A z - y + |x| - 1 \qquad\qquad (3)
+\dot x = y, \qquad \dot y = z, \qquad \dot z = -A z - y + |x| - 1 \qquad\qquad (4)
 ```
-That is the jerk equation $`\dddot x = -A\ddot x - \dot x + |x| - 1`$, with time in units of $`\tau`$.
+These are the jerk equation $`\dddot x = -A\ddot x - \dot x + |x| - 1`$ as three first-order equations, with time in units of $`\tau`$ and $`x`$ in volts. Now we solve them.
 
 **Fixed points.** All rates zero: $`y = z = 0`$ and $`|x| = 1`$, so $`(\mp 1, 0, 0)`$. The attractor winds around $`x^* = -1`$.
 
 **Linearised.** Near a fixed point, small offsets obey $`\dot{\boldsymbol\delta} = J\boldsymbol\delta`$ with
 
 ```math
-J = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix}, \qquad s = \mathrm{sign}(x^*) . \qquad\qquad (4)
+J = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix}, \qquad s = \mathrm{sign}(x^*) . \qquad\qquad (5)
 ```
 Away from the corner of $`|x|`$ at $`x = 0`$ the equations are exactly linear, so this is exact until $`x`$ crosses zero.
 
@@ -70,14 +86,14 @@ None of this is new. Lagrange (1788) [2] read the stability of an equilibrium fr
 Try $`\boldsymbol\delta = \mathbf v\, e^{\lambda t}`$; a solution needs $`\det(\lambda I - J) = 0`$, the **characteristic equation**
 
 ```math
-\lambda^3 + A\lambda^2 + \lambda - s = 0 , \qquad\qquad (5)
+\lambda^3 + A\lambda^2 + \lambda - s = 0 , \qquad\qquad (6)
 ```
 which is the jerk equation with $`\lambda`$ in place of each derivative.
 
 **Channel 0, $`A = 0.605`$, at $`x^* = -1`$:**
 
 ```math
-\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau). \qquad\qquad (6)
+\lambda_r = -0.837, \qquad \lambda_c = 0.116 \pm 1.087\,i \quad (\text{per } \tau). \qquad\qquad (7)
 ```
 A **saddle focus**: in along one direction, spiralling out in the other two, growing $`1.96\times`$ per turn. In real time: growth 24.7 s⁻¹, rotation 36.8 Hz, decay −178 s⁻¹. (Check: the roots sum to $`-A`$ and multiply to $`-1`$. ✓)
 
