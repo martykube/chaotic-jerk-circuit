@@ -1,6 +1,13 @@
 # Chaotic Jerk Circuit
 
-<img src="circuit/art/badge.png" align="right" width="150" alt="The Chaotic Jerk badge from the back of the board">
+<p align="center"><img src="circuit/art/badge.png" width="320" alt="The Chaotic Jerk badge from the back of the board"></p>
+
+<p align="center">
+  <img src="circuit/render/jerk-angle.png" width="32%" alt="3D render of the assembled board, angled">
+  <img src="circuit/render/jerk-top.png" width="32%" alt="3D render, top">
+  <img src="circuit/render/jerk-bottom.png" width="32%" alt="3D render, bottom, with the badge">
+</p>
+<p align="center"><sub>KiCad 3D renders of board v1.1 (<code>circuit/render/</code>). Photos of the real boards to follow.</sub></p>
 
 An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
 
