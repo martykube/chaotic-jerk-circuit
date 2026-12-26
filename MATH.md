@@ -147,7 +147,6 @@ Channel 0 at $`x^* = -1`$, 95 % ranges:
 | Nominal (schematic) | −0.837 | 0.116 | 1.087 | −1.005 |
 | Parts as rated, uncalibrated | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
 | After calibration (simulated) | −0.839 to −0.836 | 0.115 to 0.117 (±0.7 %) | 1.085 to 1.088 | −1.011 to −0.998 |
-| Board 1 to 5, calibrated | *at bring-up* | | | |
 
 ## 5. The experiment: testing the prediction with data
 
