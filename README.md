@@ -38,7 +38,7 @@ Everything needed to have this board made, and to run it, is in this repository.
 4. **Run:** `python3 bench/live.py` to watch the attractor; `python3 bench/capture.py` to record. The bench guide in `circuit/doc/bench/` covers bring-up and calibration.
 5. **The answer:** [MATH.md](MATH.md) derives the fixed point and eigenvalues; `circuit/spice/mc.py` and `circuit/doc/` give their uncertainty from component tolerances.
 
-## Part of an open research kit
+## Part of a larger project
 
 These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards have just arrived and are not yet brought up, and the paper is a draft.
 
