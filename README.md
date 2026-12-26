@@ -1,6 +1,13 @@
 # Chaotic Jerk Circuit
 
-<img src="circuit/art/badge.png" align="right" width="150" alt="The Chaotic Jerk badge from the back of the board">
+<p align="center"><img src="circuit/art/badge.png" width="320" alt="The Chaotic Jerk badge from the back of the board"></p>
+
+<p align="center">
+  <img src="circuit/render/jerk-angle.png" width="32%" alt="3D render of the assembled board, angled">
+  <img src="circuit/render/jerk-top.png" width="32%" alt="3D render, top">
+  <img src="circuit/render/jerk-bottom.png" width="32%" alt="3D render, bottom, with the badge">
+</p>
+<p align="center"><sub>KiCad 3D renders of board v1.1 (<code>circuit/render/</code>). Photos of the real boards to follow.</sub></p>
 
 An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
 
@@ -20,9 +27,32 @@ and the attractor winds around the saddle focus at x* = −1. How the fixed poin
 | `firmware/` | Pico 2 firmware (C, Pico SDK 2.2): `PROTOCOL.md`, `README.md` |
 | `bench/capture.py` | Laptop capture script (`--fake` simulates a board) |
 
-Status: board v1.1, 5 assembled boards ordered 2026-12-14; firmware written but not yet run on hardware.
+Status: board v1.1; 5 assembled boards arrived 2026-12-25; bring-up starts 2026-12-27. The firmware has been tested against a simulated board but not yet run on hardware.
 
-Used by the stability-from-data benchmark (a paper in preparation).
+## Build one
+
+Everything needed to have this board made, and to run it, is in this repository.
+
+1. **Order:** upload `circuit/kicad/jlcpcb/jerk-gerbers-JLCPCB.zip` to JLCPCB, choose SMT assembly, and add `jerk-BOM-JLCPCB.csv` and `jerk-CPL-JLCPCB.csv` from the same folder. Check part orientation in JLC's preview.
+2. **Solder:** JLC places the surface-mount parts only. Hand-solder the Pico 2 socket strips (parts list in `circuit/DESIGN.md`). That is the only hand work. Goal for the next revision: none, with JLC through-hole assembly for the sockets or a Pico mounted by its castellated edge as an SMT part.
+3. **Flash:** plug in a Raspberry Pi Pico 2 with headers; build and flash `firmware/` (`firmware/README.md`).
+4. **Run:** `python3 bench/live.py` to watch the attractor; `python3 bench/capture.py` to record. The bench guide in `circuit/doc/bench/` covers bring-up and calibration.
+5. **The answer:** [MATH.md](MATH.md) derives the fixed point and eigenvalues; `circuit/spice/mc.py` and `circuit/doc/` give their uncertainty from component tolerances.
+
+## Part of an open research kit
+
+Each repository stands on its own, and together they hold everything needed to reproduce the stability-from-data results and to go further.
+
+| Repository | What it gives you |
+|---|---|
+| [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper |
+| [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
+| [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
+| [tisean](https://github.com/martykube/tisean) | TISEAN 3.0.1, the classical nonlinear time-series toolkit, with fixes, modern builds and tests |
+| [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
+| [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
+
+The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
 ## Licences
 - Hardware (everything under `circuit/`): **CERN-OHL-S-2.0**
