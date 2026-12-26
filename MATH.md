@@ -49,19 +49,26 @@ C\,\dot X &= -YM/R_6 && \text{(U1C)}
 ```
 The ratios are the coefficients. R1, R2, R5 and R6 equal $`R`$, giving 1. R3 = 49.9k ≈ $`R/2`$ gives 2. R4 = 249k turns the 2.5 V reference into $`2.5 \times 100/249 = 1.004`$ V, the "1". $`R_A = R/A`$, one of eight picked by the multiplexer, gives $`A`$.
 
-Now three renamings finish the job:
-- **Signals:** $`x = X`$, $`y = -YM`$ (the inverter's output, $`Y`$), $`z = Z`$, in volts.
-- **Time:** measure it in units of $`\tau`$, so $`\tau\,d/dt`$ becomes $`d/dt`$.
-- **The absolute value:** the rectifier and the plain $`X`$ input combine, because $`-x - 2\,HW = -x + 2\max(x, 0) = |x|`$.
+Three renamings turn (3) into textbook form:
+- **Signals:** $`x = X`$, $`y = -YM`$, $`z = Z`$, in volts. U1B's output is $`-y`$ because every integrator inverts; the inverter U1D supplies $`+y`$ where it is needed, as $`Y`$.
+- **Time:** count it in units of $`\tau`$, so $`\tau\,d/dt`$ is just $`d/dt`$. One time unit on the board is 4.7 ms.
+- **The absolute value:** the rectifier and the plain $`X`$ input combine, since $`-x - 2\,HW = -x + 2\max(x, 0) = |x|`$.
 
-Line by line, (3) becomes $`\dot x = y`$, $`\dot y = z`$ and $`\dot z = -Az - y + |x| - 1`$: the ideal jerk equation. The real board differs only by the small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why the nominal fixed point is at −1.005 V instead of −1.
-
-## 2. The ODEs
+So the board computes
 
 ```math
 \dot x = y, \qquad \dot y = z, \qquad \dot z = -A z - y + |x| - 1 \qquad\qquad (4)
 ```
-These are the jerk equation $`\dddot x = -A\ddot x - \dot x + |x| - 1`$ as three first-order equations, with time in units of $`\tau`$ and $`x`$ in volts. Now we solve them.
+Read line by line, this is the circuit:
+- $`\dot x = y`$: U1C integrates $`y`$ to make $`x`$.
+- $`\dot y = z`$: U1B integrates $`z`$ to make $`y`$ (inverted, as $`YM`$).
+- $`\dot z = -Az - y + |x| - 1`$: U1A sums four currents. $`-Az`$ is the damping through $`R_A`$, $`-y`$ comes back through R1, $`|x|`$ is the rectifier plus R2, and $`-1`$ is the reference through R4.
+
+Together they are the **jerk equation** $`\dddot x = -A\ddot x - \dot x + |x| - 1`$, written as three first-order equations: $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\dot z`$ the jerk. The real board differs only by small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why its nominal fixed point is at −1.005 V instead of −1.
+
+## 2. Solving the ODEs
+
+Everything from here works on (4) alone; the circuit has done its job.
 
 **Fixed points.** All rates zero: $`y = z = 0`$ and $`|x| = 1`$, so $`(\mp 1, 0, 0)`$. The attractor winds around $`x^* = -1`$.
 
