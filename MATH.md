@@ -8,39 +8,53 @@ The page follows one path: **circuit → electrical engineering → ODEs → mat
 
 ## 1. The circuit
 
-Both boards are built from one textbook block, the **inverting op-amp integrator**: an op-amp with a capacitor $`C`$ from its output back to its inverting input (the *summing node*), and each input voltage $`V_i`$ fed to that node through its own resistor $`R_i`$. The op-amp drives its output so that the summing node sits at 0 V (a *virtual ground*). Each input then pushes a current $`V_i/R_i`$ into the node. Nothing flows into the op-amp itself, so all of that current must go through the capacitor, and a capacitor's current is $`C\, dV/dt`$. 
+<p align="center"><img src="circuit/doc/math/jerk-circuit.svg" width="100%" alt="Simplified schematic of the jerk board: three inverting integrators U1A, U1B, U1C in a chain, an inverter U1D and a precision rectifier U2A, with labelled nets feeding back into U1A"></p>
 
-<p align="center"><img src="circuit/doc/math/integrator.svg" width="560" alt="Inverting summing integrator: inputs v1 to vn through R1 to Rn into the minus input of the op-amp, capacitor C from the output back to that input, plus input grounded"></p>
+*The whole board, simplified. Every connection shown was checked against the KiCad netlist. Left out: the CAL and RST switches (U6, U7), the multiplexer that picks R/A (U3), the ADC buffers, the power supplies and the Pico. The exact circuit is the KiCad schematic:*
 
-With the output on the far side of the capacitor:
+<p align="center"><a href="circuit/kicad/jerk-schematic.pdf"><img src="circuit/doc/math/jerk-schematic.png" width="60%" alt="The full KiCad schematic of the jerk board (click for the PDF)"></a><br><sub>Full schematic: <a href="circuit/kicad/jerk-schematic.pdf">PDF</a>, source <a href="circuit/kicad/jerk.kicad_sch"><code>circuit/kicad/jerk.kicad_sch</code></a></sub></p>
 
-```math
-C\,\frac{dV_{\text{out}}}{dt} = -\sum_i \frac{V_i}{R_i} \qquad\qquad (1)
-```
-That is the whole trick: **each integrator output is a state variable, and its rate of change is a weighted sum of the voltages wired into it**, with weight $`1/R_i`$ and a minus sign. Choosing the resistors chooses the equation.
+The analysis follows the standard method of circuit theory (as in Agarwal and Lang [7]): write each element's law, apply Kirchhoff's current law (KCL) at each node, and solve for the capacitor voltages, which are the state variables.
 
-The jerk board chains three integrators and two helpers. Part numbers below are from the schematic ([`circuit/kicad/jerk-schematic.pdf`](circuit/kicad/jerk-schematic.pdf)); all three integrator capacitors are 47 nF C0G (1 %), and the base resistor is $`R = 100\ \text{k}\Omega`$ (0.1 %), so $`\tau = RC = 4.7`$ ms.
+**Element laws.**
+- Resistor: $`v = iR`$.
+- Capacitor: $`i = C\, dv/dt`$.
+- Ideal op-amp with negative feedback: its two inputs sit at the same voltage, and no current flows into them. With the + input grounded, the − input is a *virtual ground* at 0 V.
+- Ideal diode: conducts one way only.
 
-| Block | Parts | Wired as | Gives |
-|---|---|---|---|
-| U1C, integrator → X | C3; R6 100k | YM through R6 | $`\tau\,\dot X = -YM`$ |
-| U1B, integrator → YM | C2; R5 100k | Z through R5 | $`\tau\,\dot{YM} = -Z`$ |
-| U1D, inverter → +Y | R7, R8 10k | YM, gain −1 | $`Y = -YM`$ |
-| U2A, precision half-wave rectifier → HW | R9, R10 10k; D1, D2 1N4148W | X | $`HW = -\max(X, 0)`$ |
-| U1A, integrator → Z | C1; R1 100k (+Y); R2 100k (X); R3 49.9k (HW, so about $`R/2`$); R4 249k (2.5 V reference, so 1.004 V through $`R`$); $`R/A`$ through mux U3 | Z, Y, X, HW, reference | $`\tau\,\dot Z = -(A Z + Y + X + 2\,HW + 1)`$ |
+**The integrator.** Each input $`V_i`$ drives a current $`V_i/R_i`$ into the virtual ground. None enters the op-amp, so KCL says it all flows into the capacitor:
 
-The $`A`$ resistor is one of eight networks RA0 to RA7 (with RB0 to RB6 in series where needed) from Z to the summing node, picked by the 74HC4051 multiplexer U3 under the Pico's control. For channel 0 it is RA0 160k + RB0 5.1k = 165.1k, so $`A = 100\text{k}/165.1\text{k} = 0.606`$; the mux's own on-resistance adds a little and is included in the analysis. The op-amps are the four sections of U1 (OPA4171) plus U2A.
-
-(A resistor $`R/A`$ has weight $`A/R`$, so it multiplies its input by $`A`$; $`R/2`$ doubles. The multiplexer picks which $`R/A`$ resistor is connected, which is how the board steps through its eight settings.)
-
-Now name the signals: $`x = X`$, $`y = Y = -YM`$, $`z = Z`$ (in volts). The first two rows say $`\tau \dot x = y`$ and $`\tau \dot y = z`$. In the last row, the rectifier and the plain $`X`$ input combine into an absolute value, because $`|x| = 2\max(x, 0) - x`$:
+<p align="center"><img src="circuit/doc/math/integrator.svg" width="480" alt="Inverting summing integrator: inputs v1 to vn through R1 to Rn into the minus input of the op-amp, capacitor C from the output back to that input, plus input grounded"></p>
 
 ```math
--X - 2\,HW = -x + 2\max(x, 0) = |x| \qquad\qquad (2)
+C\,\frac{dV_{\text{out}}}{dt} = -\sum_i \frac{V_i}{R_i} . \qquad\qquad (1)
 ```
-so $`\tau \dot z = -A z - y + |x| - 1`$. Measuring time in units of $`\tau`$ removes the $`\tau`$, and the three lines are the system below. The parts that set the equation are the resistor ratios ($`A`$, the 2 and the 1s) and the time constants $`RC`$. The 1 % capacitors are the largest uncertainty, so the calibration measures the time constants: the CAL switch U6 lifts R1 to R3 off the summing node and AOFF turns the mux off, so U1A ramps on the reference alone and the Pico times the Z, YM and X ramps. That measures C1, C2 and C3 (with their resistors) on each board. RST (U7) shorts C1 to C3 so every run starts from zero. The resistor ratios are **not** measured: the resistors are 0.1 % parts, and their tolerance is carried as uncertainty instead (section 4).
+Each integrator output is a state variable, and its rate of change is a weighted sum of the voltages wired into it, with weight $`1/R_i`$ and a minus sign. Choosing the resistors chooses the equation.
 
-## 2. From the circuit to the ODEs
+**The inverter** (U1D). KCL at the virtual ground: $`YM/R_7 + Y/R_8 = 0`$, so $`Y = -(R_8/R_7)\,YM = -YM`$.
+
+<p align="center"><img src="circuit/doc/math/inverter.svg" width="380" alt="Inverting amplifier U1D: YM through R7 into the minus input, R8 feedback, output Y"></p>
+
+**The precision rectifier** (U2A). For $`X > 0`$, current flows in through R9, the op-amp output swings negative, D2 conducts, and KCL at the virtual ground gives $`X/R_9 + HW/R_{10} = 0`$, so $`HW = -X`$. For $`X < 0`$, the output swings positive, D1 conducts and holds the loop closed, D2 is off, no current flows in R10, and $`HW = 0`$. Together: $`HW = -\max(X, 0)`$.
+
+<p align="center"><img src="circuit/doc/math/rectifier.svg" width="460" alt="Precision half-wave rectifier U2A: X through R9 into the minus input, D1 from the output back to that input, D2 from the output to HW, R10 from HW back to the minus input"></p>
+
+**KCL at the three summing nodes.** With $`R = 100\ \text{k}\Omega`$ (0.1 %) and C1 = C2 = C3 = $`C`$ = 47 nF (C0G, 1 %):
+
+```math
+\begin{aligned}
+C\,\dot Z &= -\left( \frac{Y}{R_1} + \frac{X}{R_2} + \frac{HW}{R_3} + \frac{V_\text{REF}}{R_4} + \frac{Z}{R_A} \right) && \text{(U1A)} \\
+C\,\dot{YM} &= -Z/R_5 && \text{(U1B)} \\
+C\,\dot X &= -YM/R_6 && \text{(U1C)}
+\end{aligned} \qquad\qquad (2)
+```
+The resistors set the coefficients. R1, R2, R5 and R6 are $`R`$, so their weight is 1. R3 = 49.9k ≈ $`R/2`$, so HW counts twice. R4 = 249k turns the +2.5 V reference into $`2.5 \times 100/249 = 1.004`$ V through $`R`$, the "1". $`R_A = R/A`$ is one of eight resistor networks (RA0–RA7, with RB0–RB6 in series where needed), picked by the 74HC4051 multiplexer under the Pico's control. Channel 0 is 160k + 5.1k = 165.1k, so $`A = 0.606`$; the mux's own on-resistance adds a little and is included in the analysis.
+
+Now name the signals $`x = X`$, $`y = Y = -YM`$, $`z = Z`$ (volts) and set $`\tau = RC = 4.7`$ ms. The last two lines say $`\tau\dot x = y`$ and $`\tau\dot y = z`$. In the first, the rectifier and the plain X input combine into an absolute value, because $`-x - 2HW = -x + 2\max(x,0) = |x|`$, so $`\tau\dot z = -Az - y + |x| - 1`$.
+
+The parts that set the equation are the resistor ratios and the time constants $`RC`$. The resistors are 0.1 % parts and their tolerance is carried as uncertainty. The 1 % capacitors are the largest uncertainty, so the board measures them: the CAL switch U6 lifts R1–R3 off the summing node, the mux is turned off, U1A ramps on the reference alone, and the Pico times the Z, YM and X ramps (section 4). RST (U7) shorts C1–C3 so every run starts from zero.
+
+## 2. The ODEs
 
 The integrator outputs are $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, with time in units of $`\tau = 4.7`$ ms and $`x`$ in volts. So the board computes the jerk equation $`\dddot x = -A\,\ddot x - \dot x + |x| - 1`$ as
 
@@ -146,7 +160,7 @@ The methods and the scoring live in the companion repo, [stability-from-data](ht
 
 ## References
 
-The history in §3, with the original sources.
+The history in §3 and the circuit method in §1, with the original sources.
 
 1. I. Newton, letter to R. Hooke, 5 February 1675/6. In *The Correspondence of Isaac Newton*, vol. 1, ed. H. W. Turnbull (Cambridge University Press, 1959), p. 416.
 2. J.-L. Lagrange, *Méchanique analitique* (Paris: Veuve Desaint, 1788). Later editions: *Mécanique analytique*.
@@ -154,6 +168,7 @@ The history in §3, with the original sources.
 4. E. J. Routh, *A Treatise on the Stability of a Given State of Motion* (Adams Prize essay; London: Macmillan, 1877).
 5. A. Hurwitz, "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt," *Mathematische Annalen* **46**, 273–284 (1895). [doi:10.1007/BF01446812](https://doi.org/10.1007/BF01446812)
 6. A. M. Lyapunov, *The General Problem of the Stability of Motion* (Kharkov Mathematical Society, 1892; in Russian). English translation by A. T. Fuller, *International Journal of Control* **55**(3) (1992). [doi:10.1080/00207179208934253](https://doi.org/10.1080/00207179208934253)
+7. A. Agarwal and J. H. Lang, *Foundations of Analog and Digital Electronic Circuits* (Morgan Kaufmann, 2005). The textbook of MIT 6.002.
 
 ### The giants
 
