@@ -1,7 +1,5 @@
 # The answer key: fixed points and eigenvalues from the circuit equations
 
-<img src="circuit/art/badge.png" align="right" width="150" alt="The Chaotic Jerk badge from the back of the board">
-
 The circuit is an analog computer: its op-amp integrators simulate a dynamical system in real time, and the board records the result. We solve the circuit's equations for the expected answer (fixed points and eigenvalues), then measure the real board with its calibration switches and compare the expected answer with the calibrated one. Methods that estimate stability from the recorded signal are then scored against that calibrated answer.
 
 The page follows one path: **circuit → electrical engineering → ODEs → math → prediction → experiment.** The parts obey known laws, those laws give the ODEs, the ODEs give a predicted answer (fixed points and eigenvalues), tolerances and calibration say how sure that prediction is, and the board's recorded data test it.
