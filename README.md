@@ -6,7 +6,7 @@
 
 An open-hardware chaotic circuit with a **known answer**: its unstable fixed point and eigenvalues follow from its component values, with a stated uncertainty. It's a physical ground truth for testing methods that estimate stability from data.
 
-We know the answer because we know the equations. Every part on the board obeys a known constitutive law: Ohm's law for the resistors, i = C dv/dt for the capacitors, the op-amp integrators and the diode's absolute-value stage. Together they give the circuit's ODEs exactly, and those ODEs can be written down and solved for the fixed point and its eigenvalues. Few experimental chaotic systems offer that: a real, noisy, physical system whose governing equations come from first principles, not from fitting the data.
+We know the answer because we know the equations. Every part on the board obeys a known constitutive law: Ohm's law for the resistors, i = C dv/dt for the capacitors, the op-amp integrators and the diode's absolute-value stage. Together they give the circuit's ODEs, with coefficients known to within the component tolerances (and narrowed further by the board's calibration), and those ODEs can be written down and solved for the fixed point and its eigenvalues. Few experimental chaotic systems offer that: a real, noisy, physical system whose governing equations come from first principles, not from fitting the data.
 
 It implements the piecewise-linear jerk system
 
