@@ -2,7 +2,7 @@
 
 **Why.** Many methods claim to recover the stability of a system's fixed points from a time series: where the equilibria are, and whether small disturbances grow or die away (the eigenvalues). Testing them needs real, noisy data from a system whose answer is known exactly. Simulations have a known answer but no real noise; lab experiments have real noise but no exact answer.
 
-**What.** This board gives both. It is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time. Its signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
+**What.** This board gives both. The board is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time. The board's signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
 
 **How.** The page goes **circuit → ODEs → prediction → experiment**: the parts' laws give the ODEs, the ODEs give the fixed points and eigenvalues, tolerances and calibration say how sure that prediction is, and the recorded data test it.
 
@@ -66,7 +66,7 @@ Read line by line, this is the circuit:
 - $`\dot y = z`$: U1B integrates $`z`$ to make $`y`$ (inverted, as $`YM`$).
 - $`\dot z = -Az - y + |x| - 1`$: U1A sums four currents. $`-Az`$ is the damping through $`R_A`$, $`-y`$ comes back through R1, $`|x|`$ is the rectifier plus R2, and $`-1`$ is the reference through R4.
 
-Together they are the **jerk equation** $`\dddot x = -A\ddot x - \dot x + |x| - 1`$, written as three first-order equations: $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\dot z`$ the jerk. The real board differs only by small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why its nominal fixed point is at −1.005 V instead of −1.
+Together they are the **jerk equation** $`\dddot x = -A\ddot x - \dot x + |x| - 1`$, written as three first-order equations: $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\dot z`$ the jerk. The real board differs only by small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why the board's nominal fixed point is at −1.005 V instead of −1.
 
 ## 2. Solving the ODEs
 
