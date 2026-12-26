@@ -66,7 +66,12 @@ Read line by line, this is the circuit:
 - $`\dot y = z`$: U1B integrates $`z`$ to make $`y`$ (inverted, as $`YM`$).
 - $`\dot z = -Az - y + |x| - 1`$: U1A sums four currents. $`-Az`$ is the damping through $`R_A`$, $`-y`$ comes back through R1, $`|x|`$ is the rectifier plus R2, and $`-1`$ is the reference through R4.
 
-Together they are the **jerk equation** $`\dddot x = -A\ddot x - \dot x + |x| - 1`$, written as three first-order equations: $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\dot z`$ the jerk. The real board differs only by small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why the board's nominal fixed point is at −1.005 V instead of −1.
+Since $`y = \dot x`$ and $`z = \ddot x`$, the three equations condense to one, the **jerk equation**:
+
+```math
+\dddot x = -A\,\ddot x - \dot x + |x| - 1
+```
+Here $`x`$ is the position, $`y`$ the velocity, $`z`$ the acceleration, and $`\dot z`$ the jerk. The real board differs only by small part errors (the 1.004 V, the 49.9k), which the analysis carries along; that is why the board's nominal fixed point is at −1.005 V instead of −1.
 
 ## 2. Solving the ODEs
 
