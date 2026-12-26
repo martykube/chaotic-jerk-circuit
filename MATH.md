@@ -78,7 +78,7 @@ The only curve in the circuit is the corner of $`|x|`$ at $`x = 0`$. On either s
 ## 3. The prediction: fixed points and eigenvalues
 
 > *If I have seen further it is by standing on the shoulders of Giants.*
-> — Isaac Newton, letter to Robert Hooke, 1675/6 [1]
+> — Sir Isaac Newton, letter to Robert Hooke, 1675/6 [1]
 
 None of this section is new. Newton did not do this analysis himself, but the giants who did came soon after. Lagrange, in *Mécanique analytique* (1788) [2], linearised a mechanical system about its equilibrium (small oscillations of a loaded string, then the planets) and read its stability from the roots of one algebraic equation, long called the "secular equation" and now the characteristic equation. The first stability analysis of a machine was Maxwell's "On Governors" (*Proc. R. Soc.* **16**, 270, 1868) [3], on the steam-engine governor. His rule is the one used here: the motion is stable when "all the possible roots, and all the possible parts of the impossible roots" are negative, that is, the real roots and the real parts of the complex ones. Routh (1877) [4] and Hurwitz (1895) [5] found tests that need no root-solving. Lyapunov (1892) [6] proved that the linearised equations decide the stability of the full nonlinear ones whenever no eigenvalue lies on the imaginary axis.
 
@@ -173,7 +173,7 @@ The history in §3 and the circuit method in §1, with the original sources.
 ### The giants
 
 <table><tr>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Isaac Newton<br>1643–1727</sub></td>
+<td align="center" valign="top"><img src="circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Sir Isaac Newton<br>1643–1727</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/lagrange.jpg" width="110" alt="Joseph-Louis Lagrange"><br><sub>Joseph-Louis Lagrange<br>1736–1813</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/maxwell.jpg" width="110" alt="James Clerk Maxwell"><br><sub>James Clerk Maxwell<br>1831–1879</sub></td>
 <td align="center" valign="top"><img src="circuit/doc/math/giants/routh.jpg" width="110" alt="Edward Routh"><br><sub>Edward Routh<br>1831–1907</sub></td>
