@@ -74,3 +74,7 @@ See `LICENSE.md`.
 ## Live view
 
 No oscilloscope needed: `python3 bench/live.py`, then open http://localhost:8765. It shows the attractor as it is drawn, can replay the last two seconds 10 or 50 times slower, and has a full-screen view for filming. Add `--fake` to try it without a board. Needs numpy and pyserial. The S0 to S7 buttons change the circuit's setting. It saves nothing, and only one program can use the board at a time, so stop it before running `capture.py`.
+
+---
+
+<p align="center"><sub><i>No nonlinear dynamicists were harmed in the making of this board. Several were mildly destabilised, but returned to their attractors.</i></sub></p>
