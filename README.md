@@ -46,15 +46,12 @@ These repositories are parts of one larger project: testing how well the stabili
 - **Researchers** working on data-driven dynamics (system identification, fixed-point and eigenvalue estimation, pretrained dynamics models) who want real, noisy data with a known answer.
 - **Teachers** of nonlinear dynamics, control or circuits who want a bench demo of chaos where every equation follows from the parts.
 - **Students and hobbyists** who want to build a chaotic circuit and follow it from schematic to eigenvalues.
-- **Anyone reproducing** older nonlinear time-series results with TISEAN.
 
 | Repository | What it gives you |
 |---|---|
 | [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper draft |
 | [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
 | [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
-| [tisean](https://github.com/martykube/tisean) | TISEAN 3.0.1, the classical nonlinear time-series toolkit, with fixes, modern builds and tests |
-| [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
 | [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 
 The circuit repositories make a board, record the board, and give the board's true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
