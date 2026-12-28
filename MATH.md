@@ -148,6 +148,7 @@ Real parts are off their ratings (resistors 0.1 %, capacitors 1 %), so each boar
 1. **Nominal:** the table above.
 2. **Tolerance band:** 4000 simulated boards with random parts (`circuit/doc/analysis.py`). The capacitors dominate: 1 % in C3 moves the growth rate about 2 %.
 3. **Calibrated:** the CAL switches let the Pico time each integrator's ramp on the reference, measuring its real $`R_iC_i`$. The Jacobian's rows then scale by $`g_i = \tau/(R_iC_i)`$. Resistor ratios aren't measured; their 0.1 % stays in the range.
+3b. **Fitted on the board (the answer key):** the board records all three state variables, so the whole equation can be fitted from a recording, not only the integrator times. Least squares on the derivatives, with each equation's own constant term and the bend of $`|x|`$ found by search (`bench/fit_eq.py key`). This measures $`A`$, both halves of $`|x|`$, $`V_0`$ and the three rates on each board, in raw ADC volts. The fit leaves out the bottom of the swing ($`x < -2.1`$ V), where the board does something the equation does not describe (see [stability-from-data PROTOCOL.md](https://github.com/martykube/stability-from-data/blob/main/PROTOCOL.md)).
 4. **Compare:** each calibrated board should land inside the band. If not, something is wrong, and we find out before using its data.
 
 Channel 0 at $`x^* = -1`$, 95 % ranges:
@@ -158,13 +159,31 @@ Channel 0 at $`x^* = -1`$, 95 % ranges:
 | Parts as rated, uncalibrated | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
 | After calibration (simulated) | −0.839 to −0.836 | 0.115 to 0.117 (±0.7 %) | 1.085 to 1.088 | −1.011 to −0.998 |
 
+### Three levels for one board
+
+| Level | What it knows | Where |
+|---|---|---|
+| 1. Circuit equations | the schematic and nominal part values | sections 1-3 |
+| 2. Circuit equations fitted to the board | the equations' form; coefficients measured from the board's three recorded state variables | 3b above |
+| 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | [stability-from-data](https://github.com/martykube/stability-from-data) |
+
+Level 2 on the first two boards (2026-12-28), channel 0 ($`A = 0.605`$), fixed point $`x^* = -1`$, eigenvalues in units of the fitted $`\tau_1`$ (about 4.74 ms), $`x^*`$ in raw ADC volts:
+
+| | $`\lambda_r`$ | Re $`\lambda_c`$ | Im $`\lambda_c`$ | $`x^*`$ |
+|---|---|---|---|---|
+| Level 1 (design) | −0.837 | 0.116 | 1.087 | −1.005 V (circuit volts) |
+| Level 2, board 0006 (two sessions) | −0.842 | 0.116 | 1.086 | −1.068 / −1.067 V (raw) |
+| Level 2, board 0004 | −0.842 | 0.116 | 1.089 | −1.066 V (raw) |
+
+The eigenvalues agree with the design to about 0.5 % on every setting and both boards. $`x^*`$ differs because it is in raw ADC volts: the channels read about 47 mV low at 0 V, and the ADC's scale is not corrected. The methods see the same volts, so the comparison at level 3 is like for like.
+
 ## 5. The experiment: testing the prediction with data
 
 The board records its three integrator outputs, $`x`$, $`y = \dot x`$ and $`z = \ddot x`$, so a method sees the full state and needs no delay embedding. The trajectory passes near $`x^* = -1`$ on every turn but never stays, so a method has to infer the fixed point and its eigenvalues from brief, repeated visits.
 
 - **Easy:** the location $`x^*`$ and the rotation Im $`\lambda_c`$, which shows in every turn.
 - **Hard:** the growth rate Re $`\lambda_c = 0.116`$, small next to the rotation, and the fast decay $`\lambda_r`$, which the data barely sample.
-- **Scoring:** each estimate is compared with the board's calibrated answer and its range (section 4), in units of $`\tau`$ or per second.
+- **Scoring:** each estimate is compared with the board's fitted answer (level 2, section 4) and its range, in units of $`\tau`$ or per second, in the raw ADC volts both sides share.
 
 The methods and the scoring live in the companion repo, [stability-from-data](https://github.com/martykube/stability-from-data).
 

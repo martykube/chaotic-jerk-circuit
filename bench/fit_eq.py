@@ -16,6 +16,10 @@ The bend d is found by a grid search; with offsets corrected it should come out 
 Usage:
     python3 bench/fit_eq.py offsets data/bench/board6            # per-session offsets from the cal records
     python3 bench/fit_eq.py fit data/bench/board6 [--sel 4] [--raw]   # fit every run (offset-corrected unless --raw)
+    python3 bench/fit_eq.py key data/bench/board6 [--key-rep 0] [--out key.json]
+        # THE ANSWER KEY (PROTOCOL.md rule 1): all three equations fitted in raw ADC volts on each setting's key record,
+        # then the fixed points and eigenvalues of the fitted equations. Offsets and ADC scale are absorbed, so the
+        # key is in the same volts the methods see; no correction is applied to the data.
 """
 import argparse, glob, json, os, sys
 import numpy as np
@@ -106,19 +110,60 @@ def fit_record(v, fs, xmin=-2.1, bends=np.arange(-0.15, 0.1501, 0.005)):
     return out
 
 
+def fit_model(v, fs, xmin=-2.1, bends=np.arange(-0.15, 0.1501, 0.005)):
+    """All three equations, each with its own intercept, in the volts given (raw ADC volts for the answer key):
+        dx/dt = p1 y + p0,   dy/dt = q1 z + q0,   dz/dt = a z + b y + c max(x-d,0) + e min(x-d,0) + f,   y = -YM.
+    Channel offsets and the ADC scale are absorbed into the coefficients, so the fixed points come out in the same
+    volts the methods see."""
+    s, ds, keep = derivatives(v, fs)
+    mask = keep & (s[:, 0] > xmin)
+    x, ym, z = s[mask].T; y = -ym
+    p1, p0 = np.linalg.lstsq(np.c_[y, np.ones_like(y)], ds[mask, 0], rcond=None)[0]
+    q1, q0 = np.linalg.lstsq(np.c_[z, np.ones_like(z)], -ds[mask, 1], rcond=None)[0]
+    best = None
+    for d in bends:
+        M = np.c_[z, y, np.maximum(x - d, 0), np.minimum(x - d, 0), np.ones_like(x)]
+        c, *_ = np.linalg.lstsq(M, ds[mask, 2], rcond=None)
+        u = np.var(ds[mask, 2] - M @ c) / np.var(ds[mask, 2])
+        if best is None or u < best[0]:
+            best = (u, d, c)
+    u, d, (a, b, c, e, f) = best
+    return dict(p1=p1, p0=p0, q1=q1, q0=q0, a=a, b=b, c=c, e=e, f=f, d=float(d), unexplained=u)
+
+
+def fixed_points(m):
+    """Fixed points of the fitted model (raw volts) and their eigenvalues (1/s), one per |x| branch."""
+    ys, zs = -m['p0'] / m['p1'], -m['q0'] / m['q1']
+    rest = m['a'] * zs + m['b'] * ys + m['f']
+    out = []
+    for side, k in (('x>d', m['c']), ('x<d', m['e'])):
+        xs = m['d'] - rest / k                         # k (x - d) + rest = 0
+        if (side == 'x>d') != (xs > m['d']):
+            continue                                    # root on the wrong side of the bend: no fixed point here
+        J = np.array([[0, m['p1'], 0], [0, 0, m['q1']], [k, m['b'], m['a']]])
+        # state is (x, y, z) with dy/dt = q1 z (sign handled above: y = -YM)
+        lam = np.linalg.eigvals(J)
+        out.append(dict(x=xs, y=ys, z=zs, ym=-ys, eig=sorted(lam, key=lambda l: (abs(l.imag) > 1e-9, l.real))))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('what', choices=['offsets', 'fit'])
+    ap.add_argument('what', choices=['offsets', 'fit', 'key'])
     ap.add_argument('board_dir')
     ap.add_argument('--sel', type=int, help='only this mux setting')
     ap.add_argument('--raw', action='store_true', help='fit without the offset correction')
     ap.add_argument('--xmin', type=float, default=-2.1)
+    ap.add_argument('--key-rep', type=int, default=0, help='key: which rep of each setting gives the answer key')
+    ap.add_argument('--out', help='key: write the answer key as JSON')
     a = ap.parse_args()
     sessions = session_offsets(a.board_dir)
     if a.what == 'offsets':
         for t0, t1, o, n in sessions:
             print(f'{t0} .. {t1}  {n:2d} cal records  offset X {o[0]*1e3:+.1f}  YM {o[1]*1e3:+.1f}  Z {o[2]*1e3:+.1f} mV')
         return
+    if a.what == 'key':
+        answer_key(a); return
     pat = f'*-run-sel{a.sel}-*.npz' if a.sel is not None else '*-run-sel*.npz'
     print('record                             A nom  A fit   |x|+   |x|-   V0     bend V   1/tau1 1/tau2 1/tau3  unexpl.')
     for p in sorted(glob.glob(os.path.join(a.board_dir, pat))):
@@ -135,6 +180,35 @@ def main():
         sel = meta.get('sel')
         print(f"{os.path.basename(p):34s} {A_NOMINAL.get(sel, float('nan')):.3f}  {f['A']:.3f}  {f['k_pos']:.3f}  {f['k_neg']:.3f}  "
               f"{f['V0']:.3f}  {f['bend']:+.3f}  {f['rate1']:6.1f} {f['rate2']:6.1f} {f['rate3']:6.1f}  {f['unexplained']:.1e}")
+
+
+def answer_key(a):
+    """Answer key in raw ADC volts from each setting's key record(s) (default: rep 0 of every setting)."""
+    pat = f'*-run-sel{a.sel}-r{a.key_rep}.npz' if a.sel is not None else f'*-run-sel*-r{a.key_rep}.npz'
+    keys = []
+    for p in sorted(glob.glob(os.path.join(a.board_dir, pat))):
+        v, have, ev, meta = load(p)
+        if not have.all() or meta.get('fw') is None:
+            continue
+        v = v[int(meta.get('discard_s', 2.0) * meta['fs']):]
+        m = fit_model(v, meta['fs'], a.xmin)
+        sel = meta['sel']; A = A_NOMINAL[sel]
+        rate = -m['b']                                  # 1/tau1, sets the time unit for comparison with MATH.md
+        for fp in fixed_points(m):
+            lam = np.array(fp['eig']) / rate
+            design = np.roots([1, A, 1, -1 if fp['x'] > m['d'] else 1])
+            design = sorted(design, key=lambda l: (abs(l.imag) > 1e-9, l.real))
+            keys.append(dict(record=os.path.basename(p), sel=sel, A_nominal=A, board_uid=meta.get('board_uid'), fw=meta.get('fw'),
+                             x=fp['x'], ym=fp['ym'], z=fp['z'], eig_per_s=[[l.real, l.imag] for l in fp['eig']],
+                             rate1=rate, unexplained=m['unexplained'], bend=m['d']))
+            print(f"{os.path.basename(p):34s} sel{sel} x* {fp['x']:+.4f} V (YM* {fp['ym']:+.4f}, Z* {fp['z']:+.4f})  "
+                  f"eig/rate1 " + ', '.join(f'{l.real:+.3f}{l.imag:+.3f}i' if abs(l.imag) > 1e-9 else f'{l.real:+.3f}' for l in lam) +
+                  "   design " + ', '.join(f'{l.real:+.3f}{l.imag:+.3f}i' if abs(l.imag) > 1e-9 else f'{l.real:+.3f}' for l in design))
+    if a.out:
+        with open(a.out, 'w') as fh:
+            json.dump(dict(volts='raw ADC volts: node V = (1.65 - code/65536*3.3)/0.5, no offset or scale correction',
+                           method='bench/fit_eq.py key (fit_model + fixed_points)', keys=keys), fh, indent=1)
+        print('wrote', a.out)
 
 
 if __name__ == '__main__':
