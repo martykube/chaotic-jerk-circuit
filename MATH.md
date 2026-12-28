@@ -2,7 +2,7 @@
 
 **Why.** Many methods claim to recover the stability of a system's fixed points from a time series: where the equilibria are, and whether small disturbances grow or die away (the eigenvalues). Testing them needs real, noisy data from a system whose answer is known exactly. Simulations have a known answer but no real noise; lab experiments have real noise but no exact answer.
 
-**What.** This board gives both. The board is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time. The board's signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
+**What.** This board gives both. The board is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time, the elementary piecewise-linear flow found by Linz and Sprott in a search for the simplest chaotic flows [8]. The board's signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
 
 **How.** The page goes **circuit → ODEs → prediction → experiment**: the parts' laws give the ODEs, the ODEs give the fixed points and eigenvalues, tolerances and calibration say how sure that prediction is, and the recorded data test it.
 
@@ -116,56 +116,40 @@ which is the jerk equation with $`\lambda`$ in place of each derivative.
 ```
 A **saddle focus**: in along one direction, spiralling out in the other two, growing $`1.96\times`$ per turn. In real time: growth 24.7 s⁻¹, rotation 36.8 Hz, decay −178 s⁻¹. (Check: the roots sum to $`-A`$ and multiply to $`-1`$. ✓)
 
-![Time series: the chaotic signal, and the linear prediction near x* matching the full equation until x crosses 0](circuit/doc/math/time-series.png)
+At $`x^* = +1`$ the roles flip: one real root grows (0.588), the pair decays ($`-0.597 \pm 1.160\,i`$). Across the seven chaotic settings ($`A`$ = 0.571 to 0.645) the growth rate runs from 0.127 to 0.103 and the rotation barely moves (`circuit/jerk_design.py`); at $`A = 0.833`$ the board is periodic, not chaotic.
 
-*Top: what the board records. Bottom: the linear prediction (red) tracks the full equation (black) until $`x`$ crosses 0.*
-
-At $`x^* = +1`$ the roles flip: one real root grows (0.588), the pair decays ($`-0.597 \pm 1.160\,i`$).
-
-### All eight settings (ideal components)
-
-| Channel | $`A`$ | $`x^* = -1`$: $`\lambda_r`$ | $`x^* = -1`$: $`\lambda_c`$ | $`x^* = +1`$: real | $`x^* = +1`$: pair |
-|---|---|---|---|---|---|
-| 1 | 0.571 | −0.826 | 0.127 ± 1.093 i | 0.592 | −0.582 ± 1.162 i |
-| 2 | 0.583 | −0.830 | 0.124 ± 1.091 i | 0.591 | −0.587 ± 1.161 i |
-| 3 | 0.595 | −0.834 | 0.120 ± 1.089 i | 0.589 | −0.592 ± 1.161 i |
-| 0 | 0.605 | −0.837 | 0.116 ± 1.087 i | 0.588 | −0.597 ± 1.160 i |
-| 6 | 0.617 | −0.841 | 0.112 ± 1.085 i | 0.586 | −0.602 ± 1.159 i |
-| 4 | 0.625 | −0.844 | 0.110 ± 1.083 i | 0.585 | −0.605 ± 1.159 i |
-| 5 | 0.645 | −0.851 | 0.103 ± 1.079 i | 0.583 | −0.614 ± 1.157 i |
-| 7 | 0.833 | −0.923 | 0.045 ± 1.040 i | 0.561 | −0.697 ± 1.139 i |
-
-Per $`\tau`$; multiply by 213 s⁻¹ for per second.
-
-![Complex plane: eigenvalues at both fixed points for the eight A settings](circuit/doc/math/complex-plane.png)
-
-*Filled: $`x^* = -1`$, the pair just right of the axis. Open: $`x^* = +1`$. Channel 7 ($`A = 0.833`$) is periodic, not chaotic.*
-
-## 4. How sure: tolerances and calibration
+## 4. How sure: tolerances and fitting the board
 
 Real parts are off their ratings (resistors 0.1 %, capacitors 1 %), so each board's answer comes in steps:
 
-1. **Nominal:** the table above.
+1. **Nominal:** the numbers above.
 2. **Tolerance band:** 4000 simulated boards with random parts (`circuit/doc/analysis.py`). The capacitors dominate: 1 % in C3 moves the growth rate about 2 %.
-3. **Calibrated:** the CAL switches let the Pico time each integrator's ramp on the reference, measuring its real $`R_iC_i`$. The Jacobian's rows then scale by $`g_i = \tau/(R_iC_i)`$. Resistor ratios aren't measured; their 0.1 % stays in the range.
-3b. **Fitted on the board (the answer key):** the board records all three state variables, so the whole equation can be fitted from a recording, not only the integrator times. Least squares on the derivatives, with each equation's own constant term and the bend of $`|x|`$ found by search (`bench/fit_eq.py key`). This measures $`A`$, both halves of $`|x|`$, $`V_0`$ and the three rates on each board, in raw ADC volts. The fit leaves out the bottom of the swing ($`x < -2.1`$ V), where the board does something the equation does not describe (see [stability-from-data PROTOCOL.md](https://github.com/martykube/stability-from-data/blob/main/PROTOCOL.md)).
-4. **Compare:** each calibrated board should land inside the band. If not, something is wrong, and we find out before using its data.
+3. **Fitted on the board:** the board records all three state variables, so the equations themselves can be fitted to a recording (`bench/fit_eq.py key`). Each equation of (4) gets its own coefficients and constant term, in the volts the ADC reports:
 
-Channel 0 at $`x^* = -1`$, 95 % ranges:
+```math
+\dot x = p_1 y + p_0, \qquad \dot y = q_1 z + q_0, \qquad \dot z = a z + b y + c \max(x - d, 0) + e \min(x - d, 0) + f . \qquad\qquad (8)
+```
+   The derivatives come from a cubic Savitzky–Golay filter (7 samples, 1.4 ms at 5 kS/s); each line of (8) is then a linear least-squares fit, and the bend $`d`$ of $`|x|`$ is found by searching ±0.15 V in 5 mV steps. The fixed point follows by setting (8) to zero, and the eigenvalues from its Jacobian, (5) with the fitted numbers:
+```math
+J = \begin{pmatrix} 0 & p_1 & 0 \\ 0 & 0 & q_1 \\ k & b & a \end{pmatrix}, \qquad k = c \text{ or } e \text{ (the branch of } |x| \text{ the fixed point is on)} .
+```
+   The fit uses the first 62 s run on each setting and leaves out the bottom of the swing ($`x < -2.1`$ V), where the board does something the equation does not describe: the attractor comes out smaller than the fitted equation predicts, while near the fixed point the fit holds. The CAL switches separately time each integrator's ramp on the reference, a check on the fitted rates.
+4. **Compare:** each fitted board should land inside the band. If not, something is wrong, and we find out before using its data.
+
+Channel 0 at $`x^* = -1`$, 95 % ranges from the simulated boards:
 
 | | $`\lambda_r`$ | Growth rate Re $`\lambda_c`$ | Rotation Im $`\lambda_c`$ | $`x^*`$ (V) |
 |---|---|---|---|---|
 | Nominal (schematic) | −0.837 | 0.116 | 1.087 | −1.005 |
-| Parts as rated, uncalibrated | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
-| After calibration (simulated) | −0.839 to −0.836 | 0.115 to 0.117 (±0.7 %) | 1.085 to 1.088 | −1.011 to −0.998 |
+| Parts as rated (95 %) | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
 
 ### Three levels for one board
 
 | Level | What it knows | Where |
 |---|---|---|
 | 1. Circuit equations | the schematic and nominal part values | sections 1-3 |
-| 2. Circuit equations fitted to the board | the equations' form; coefficients measured from the board's three recorded state variables | 3b above |
-| 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | [stability-from-data](https://github.com/martykube/stability-from-data) |
+| 2. Circuit equations fitted to the board | the equations' form; coefficients fitted to the board's three recorded state variables (step 3 above) | `bench/fit_eq.py key` |
+| 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | any analysis method; compare it with level 2 |
 
 Level 2 on the first two boards (2026-12-28), channel 0 ($`A = 0.605`$), fixed point $`x^* = -1`$, eigenvalues in units of the fitted $`\tau_1`$ (about 4.74 ms), $`x^*`$ in raw ADC volts:
 
@@ -183,13 +167,12 @@ The board records its three integrator outputs, $`x`$, $`y = \dot x`$ and $`z = 
 
 - **Easy:** the location $`x^*`$ and the rotation Im $`\lambda_c`$, which shows in every turn.
 - **Hard:** the growth rate Re $`\lambda_c = 0.116`$, small next to the rotation, and the fast decay $`\lambda_r`$, which the data barely sample.
-- **Scoring:** each estimate is compared with the board's fitted answer (level 2, section 4) and its range, in units of $`\tau`$ or per second, in the raw ADC volts both sides share.
+- **Scoring:** each estimate is compared with the board's fitted answer (level 2) and its range, in the raw ADC volts both sides share.
 
-The methods and the scoring live in the companion repo, [stability-from-data](https://github.com/martykube/stability-from-data).
 
 ## References
 
-Sources for the history in §3 and the circuit method in §1.
+Sources for the history in §3, the circuit method in §1 and the equation.
 
 1. I. Newton, letter to R. Hooke, 5 February 1675/6. In *The Correspondence of Isaac Newton*, vol. 1, ed. H. W. Turnbull (Cambridge University Press, 1959), p. 416.
 2. J.-L. Lagrange, *Méchanique analitique* (Paris: Veuve Desaint, 1788). Later editions: *Mécanique analytique*.
@@ -198,6 +181,7 @@ Sources for the history in §3 and the circuit method in §1.
 5. A. Hurwitz, "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt," *Mathematische Annalen* **46**, 273–284 (1895). [doi:10.1007/BF01446812](https://doi.org/10.1007/BF01446812)
 6. A. M. Lyapunov, *The General Problem of the Stability of Motion* (Kharkov Mathematical Society, 1892; in Russian). English translation by A. T. Fuller, *International Journal of Control* **55**(3) (1992). [doi:10.1080/00207179208934253](https://doi.org/10.1080/00207179208934253)
 7. A. Agarwal and J. H. Lang, *Foundations of Analog and Digital Electronic Circuits* (Morgan Kaufmann, 2005). The textbook of MIT 6.002.
+8. S. J. Linz and J. C. Sprott, "Elementary chaotic flow," *Physics Letters A* **259**, 240–245 (1999). [sprott.physics.wisc.edu/pubs/paper240.htm](https://sprott.physics.wisc.edu/pubs/paper240.htm)
 
 ### The giants
 
@@ -215,4 +199,4 @@ Sources for the history in §3 and the circuit method in §1.
 
 ---
 
-<p align="center"><img src="circuit/art/badge.png" width="90" alt="The Chaotic Jerk badge from the back of the board"><br><sub>Board artwork, from the back of the PCB. <i>Not to be used for navigation.</i></sub></p>
+<p align="center"><sub><i>Every chaotic jerk is deterministic: it knows exactly what it will do next. It just won't tell you.</i></sub></p>
