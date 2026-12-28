@@ -137,5 +137,8 @@ v.SetNet(net('/VBUS')); v.SetLocked(True); b.Add(v)
 sys.path.insert(0, '../art'); import to_kicad
 _ko = to_kicad.add_keepout(b); print('gold keepout (board mm):', _ko and [round(v, 1) for v in _ko])
 
+# Title block (shown in KiCad's PCB editor and on PDF plots); date = the day this rev was ordered
+tb = b.GetTitleBlock(); tb.SetTitle('Chaotic jerk circuit: saddle-focus benchmark board'); tb.SetDate('2026-12-14'); tb.SetRevision('v1.1')
+tb.SetCompany('Marty Kube'); tb.SetComment(0, 'open hardware (CERN-OHL-S-2.0)'); b.SetTitleBlock(tb)
 pcbnew.SaveBoard('jerk.kicad_pcb', b)
 print('saved', len(fps), 'footprints,', len(nets), 'nets')
