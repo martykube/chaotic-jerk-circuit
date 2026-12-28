@@ -9,6 +9,11 @@ An open-hardware chaotic circuit with a **known answer**: the board's unstable f
 
 We know the answer because we know the equations. Every part on the board obeys a known constitutive law: Ohm's law for the resistors, i = C dv/dt for the capacitors, the op-amp integrators and the diode's absolute-value stage. Together they give the circuit's ODEs, with coefficients known to within the component tolerances (and narrowed further by the board's calibration), and those ODEs can be written down and solved for the fixed point and its eigenvalues. Few experimental chaotic systems offer that: a real, noisy, physical system whose governing equations come from first principles, not from fitting the data.
 
+**Three answers from one board:**
+1. **The circuit equations**, from the schematic ([MATH.md](MATH.md)).
+2. **The same equations fitted to this board**, in the volts it records: the answer key.
+3. **What a method recovers from the recording alone**; compare it with 2.
+
 The board implements the piecewise-linear jerk system
 
     x''' = -A x'' - x' + |x| - 1        (time in units of RC = 100 kΩ × 47 nF = 4.7 ms)
@@ -38,29 +43,6 @@ Everything needed to have this board made, and to run it, is in this repository.
 3. **Flash:** plug in a Raspberry Pi Pico 2 with headers; build and flash `firmware/` (`firmware/README.md`).
 4. **Run:** `python3 bench/live.py` to watch the attractor; `python3 bench/capture.py` to record. The bench guide in `circuit/doc/bench/` covers bring-up and calibration.
 5. **The answer:** [MATH.md](MATH.md) derives the fixed point and eigenvalues; `circuit/spice/mc.py` and `circuit/doc/` give their uncertainty from component tolerances.
-
-## Part of a larger project
-
-These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own.
-
-**Who might want this:**
-- **Researchers** working on data-driven dynamics (system identification, fixed-point and eigenvalue estimation, pretrained dynamics models) who want real, noisy data with a known answer.
-- **Teachers** of nonlinear dynamics, control or circuits who want a bench demo of chaos where every equation follows from the parts.
-- **Students and hobbyists** who want to build a chaotic circuit and follow it from schematic to eigenvalues.
-
-| Repository | What it gives you |
-|---|---|
-| [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper draft |
-| [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
-| [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
-| [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
-
-The circuit repositories make a board, record the board, and give the board's true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
-
-**Three answers from one board:**
-1. **The circuit equations**, from the schematic ([MATH.md](MATH.md)).
-2. **The same equations fitted to this board**, in the volts it records: the answer key.
-3. **What a method recovers from the recording alone**: what [stability-from-data](https://github.com/martykube/stability-from-data) tests against 2.
 
 ## The artwork
 

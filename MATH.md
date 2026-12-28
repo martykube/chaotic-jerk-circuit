@@ -148,7 +148,7 @@ Real parts are off their ratings (resistors 0.1 %, capacitors 1 %), so each boar
 1. **Nominal:** the table above.
 2. **Tolerance band:** 4000 simulated boards with random parts (`circuit/doc/analysis.py`). The capacitors dominate: 1 % in C3 moves the growth rate about 2 %.
 3. **Calibrated:** the CAL switches let the Pico time each integrator's ramp on the reference, measuring its real $`R_iC_i`$. The Jacobian's rows then scale by $`g_i = \tau/(R_iC_i)`$. Resistor ratios aren't measured; their 0.1 % stays in the range.
-3b. **Fitted on the board (the answer key):** the board records all three state variables, so the whole equation can be fitted from a recording, not only the integrator times. Least squares on the derivatives, with each equation's own constant term and the bend of $`|x|`$ found by search (`bench/fit_eq.py key`). This measures $`A`$, both halves of $`|x|`$, $`V_0`$ and the three rates on each board, in raw ADC volts. The fit leaves out the bottom of the swing ($`x < -2.1`$ V), where the board does something the equation does not describe (see [stability-from-data PROTOCOL.md](https://github.com/martykube/stability-from-data/blob/main/PROTOCOL.md)).
+3b. **Fitted on the board (the answer key):** the board records all three state variables, so the whole equation can be fitted from a recording, not only the integrator times. Least squares on the derivatives, with each equation's own constant term and the bend of $`|x|`$ found by search (`bench/fit_eq.py key`). This measures $`A`$, both halves of $`|x|`$, $`V_0`$ and the three rates on each board, in raw ADC volts. The fit leaves out the bottom of the swing ($`x < -2.1`$ V), where the board does something the equation does not describe: the attractor comes out smaller than the fitted equation predicts, while near the fixed point the fit holds.
 4. **Compare:** each calibrated board should land inside the band. If not, something is wrong, and we find out before using its data.
 
 Channel 0 at $`x^* = -1`$, 95 % ranges:
@@ -165,7 +165,7 @@ Channel 0 at $`x^* = -1`$, 95 % ranges:
 |---|---|---|
 | 1. Circuit equations | the schematic and nominal part values | sections 1-3 |
 | 2. Circuit equations fitted to the board | the equations' form; coefficients measured from the board's three recorded state variables | 3b above |
-| 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | [stability-from-data](https://github.com/martykube/stability-from-data) |
+| 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | any analysis method; compare it with level 2 |
 
 Level 2 on the first two boards (2026-12-28), channel 0 ($`A = 0.605`$), fixed point $`x^* = -1`$, eigenvalues in units of the fitted $`\tau_1`$ (about 4.74 ms), $`x^*`$ in raw ADC volts:
 
@@ -185,7 +185,6 @@ The board records its three integrator outputs, $`x`$, $`y = \dot x`$ and $`z = 
 - **Hard:** the growth rate Re $`\lambda_c = 0.116`$, small next to the rotation, and the fast decay $`\lambda_r`$, which the data barely sample.
 - **Scoring:** each estimate is compared with the board's fitted answer (level 2, section 4) and its range, in units of $`\tau`$ or per second, in the raw ADC volts both sides share.
 
-The methods and the scoring live in the companion repo, [stability-from-data](https://github.com/martykube/stability-from-data).
 
 ## References
 
