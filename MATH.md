@@ -199,4 +199,4 @@ Sources for the history in §3, the circuit method in §1 and the equation.
 
 ---
 
-<p align="center"><img src="circuit/art/badge.png" width="90" alt="The Chaotic Jerk badge from the back of the board"><br><sub>Board artwork, from the back of the PCB. <i>Not to be used for navigation.</i></sub></p>
+<p align="center"><sub><i>Every chaotic jerk is deterministic: it knows exactly what it will do next. It just won't tell you.</i></sub></p>
