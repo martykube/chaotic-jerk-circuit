@@ -43,4 +43,5 @@ if __name__ == '__main__':
         x = v['x'][m]; z = v['z'][m]
         # count crossings of x through -1 upward to estimate rotation freq near x*=-1
         print(f"A={A}: x[{x.min():+.2f},{x.max():+.2f}] y[{-v['ym'][m].max():+.2f},{-v['ym'][m].min():+.2f}] z[{z.min():+.2f},{z.max():+.2f}] hw[{v['hw'][m].min():+.2f},{v['hw'][m].max():+.2f}]")
-        np.savez(f'/tmp/claude-1000/s/176688904517/scratchpad/jerk_A{A}.npz', t=t, x=v['x'], ym=v['ym'], z=v['z'])
+        if len(sys.argv) > 1:                       # optional: a folder to save the traces in
+            np.savez(f'{sys.argv[1]}/jerk_A{A}.npz', t=t, x=v['x'], ym=v['ym'], z=v['z'])
