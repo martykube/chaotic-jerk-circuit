@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "gen_sch.py") (generator_version "9.0") (uuid "82da0098-4d57-585a-b18d-dc12a93140db") (paper "A2")
-(title_block (title "Chaotic jerk circuit: saddle-focus benchmark board") (rev "v1.1") (comment 1 "x''' = -A x'' - x' + |x| - 1; open hardware (CERN-OHL-S)"))
+(title_block (title "Chaotic jerk circuit: saddle-focus benchmark board") (date "2026-12-14") (rev "v1.1") (comment 1 "x''' = -A x'' - x' + |x| - 1; open hardware (CERN-OHL-S)"))
 (lib_symbols
 (symbol "Amplifier_Operational:TL074"
 		(pin_names
