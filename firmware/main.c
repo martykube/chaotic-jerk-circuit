@@ -16,12 +16,13 @@
 #include "hardware/dma.h"
 #include "hardware/gpio.h"
 #include "hardware/irq.h"
+#include "hardware/sync.h"
 #include "pico/bootrom.h"
 #include "pico/stdlib.h"
 #include "pico/unique_id.h"
 #include "tusb.h"
 
-#define FW_VERSION "0.2"
+#define FW_VERSION "0.3"
 #define PIN_SEL0 2
 #define PIN_CAL 5
 #define PIN_RST 6
@@ -201,15 +202,14 @@ static void adc_stop(void) {
     streaming = false;
 }
 
-// Raw reading index right now (to within a reading); used to timestamp switch events.
+// Raw reading index right now (to within a reading); used to timestamp switch events. Call with interrupts
+// off: a half-buffer that finished but whose interrupt is still waiting is counted here.
+// (Ported from the Lorenz firmware: the old retry loop could not see a pending half and dated the event a half early.)
 static uint64_t raw_index_now(void) {
-    uint32_t h1, h2, rem;
-    do {
-        h1 = halves_done;
-        rem = dma_hw->ch[dma_ch[h1 & 1]].transfer_count & 0x0fffffff;
-        h2 = halves_done;
-    } while (h1 != h2);
-    return (uint64_t)h1 * half_len + (half_len - rem);
+    uint32_t h = halves_done;
+    if (dma_channel_get_irq0_status(dma_ch[h & 1])) h++;
+    uint32_t rem = dma_hw->ch[dma_ch[h & 1]].transfer_count & 0x0fffffff;
+    return (uint64_t)h * half_len + (half_len - rem);
 }
 
 static void process(void) {
@@ -245,16 +245,16 @@ static void process(void) {
 
 // ---------------------------------------------------------------- switches
 static void apply_pins(void) {
-    for (int i = 0; i < 3; i++) gpio_put(PIN_SEL0 + i, (pins_state >> i) & 1);
-    gpio_put(PIN_CAL, (pins_state >> 3) & 1);
-    gpio_put(PIN_RST, (pins_state >> 4) & 1);
-    gpio_put(PIN_AOFF, (pins_state >> 5) & 1);
+    // GP2-4 SEL, GP5 CAL, GP6 RST, GP7 AOFF = pins_state bits 0-5: all six change on the same clock edge
+    gpio_put_masked(0x3fu << PIN_SEL0, (uint32_t)(pins_state & 0x3f) << PIN_SEL0);
 }
 
 static void set_pins(uint8_t ns, char code) {
+    uint32_t irq = save_and_disable_interrupts();     // the switch and its timestamp belong together
     pins_state = ns;
     apply_pins();
     uint64_t idx = streaming ? raw_index_now() : 0;
+    restore_interrupts(irq);
     uint8_t *p = pkt_begin('E', 16);
     if (!p) return;
     put_u64(p, idx);
