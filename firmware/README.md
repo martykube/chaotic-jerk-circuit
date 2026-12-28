@@ -15,3 +15,5 @@ At power-up the mux sits on channel 4 (A = 0.625, robustly chaotic) with CAL, RS
 **Test without a board:** `python bench/test_firmware.py` compiles this same `main.c` for the PC (`hosttest/`), connects it to a simulated jerk board, and checks the commands, the eight settings, switch timestamps, calibration and stopping. `--fake` in `capture.py` and `live.py` runs the same thing.
 
 **Works on hardware:** boards 0004 and 0006 (2026-12-27/28), as shown in the main README.
+
+**Calibration:** the firmware runs the calibration ramps itself (`CAL` command, `PROTOCOL.md`). How to calibrate, record and fit: [`../bench/README.md`](../bench/README.md).
