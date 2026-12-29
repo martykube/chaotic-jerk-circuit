@@ -92,7 +92,7 @@ def save(outdir, kind, codes, have, ev, st, flags, args, extra):
                 volts='node V = (1.65 - code/65536*3.3)/0.5 (nominal; ADC gain/offset not corrected)',
                 missing_frames=int((~have).sum()), flags=flags, done=st.get('done'),
                 started=now.isoformat(timespec='seconds'), room_temp_C=args.temp, host=platform.node(),
-                notes=args.notes, **extra)
+                notes=args.notes, session=args.session, **extra)
     name = f"{now:%Y%m%d-%H%M%S}-{kind}-" + (f"sel{extra['sel']}" if 'sel' in extra else 'cal') + f"-r{extra['rep']}.npz"
     path = os.path.join(outdir, name)
     np.savez_compressed(path, codes=codes, have=have, events=ev, meta=json.dumps(meta))
@@ -135,6 +135,7 @@ def main():
     ap.add_argument('--cal-fs', type=int, default=50000)
     ap.add_argument('--temp', type=float, help='room temperature, C')
     ap.add_argument('--notes', default='')
+    ap.add_argument('--session', help='session id stored in every record (default for session: <circuit>-board<N>-<UTC start>)')
     ap.add_argument('--port'); ap.add_argument('--fake', action='store_true')
     ap.add_argument('--out')
     args = ap.parse_args()
@@ -143,6 +144,9 @@ def main():
     if args.what == 'id': return
     if args.board is None: sys.exit('--board N is required')
     args.out = args.out or os.path.join(HERE, '..', 'data', 'bench' + ('-fake' if args.fake else ''), f'board{args.board}')
+    if args.what == 'session' and not args.session:
+        args.session = f"jerk-board{args.board}-{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%MZ}"
+    if args.session: print('session', args.session)
     t0 = time.time()
     if args.what in ('cal', 'session'): do_cal(b, args, args.reps or 10)
     if args.what == 'run': do_runs(b, args, args.sel, args.reps or 5)
