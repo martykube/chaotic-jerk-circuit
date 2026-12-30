@@ -11,6 +11,7 @@ One .npz per run in data/bench/board<N>/: codes (n x 3 uint16: X, YM, Z), events
 """
 import argparse, datetime, json, os, platform, sys, time
 import numpy as np
+import roomsensor
 from jerkproto import Device, FakeDevice, Parser, codes_to_volts, parse_state
 
 A_NOMINAL = {0: 0.605, 1: 0.571, 2: 0.583, 3: 0.595, 4: 0.625, 5: 0.645, 6: 0.617, 7: 0.833}
@@ -83,6 +84,13 @@ class Board:
     def close(self): self.dev.close()
 
 
+def room(args):
+    """Room temperature + humidity at the end of the record (SHT45, roomsensor.py); --temp overrides by hand."""
+    if args.temp is not None:
+        return dict(room_temp_C=args.temp, room_rh_pct=None, room_sensor='manual (--temp)')
+    return roomsensor.read(fake=args.fake)
+
+
 def save(outdir, kind, codes, have, ev, st, flags, args, extra):
     os.makedirs(outdir, exist_ok=True)
     now = datetime.datetime.now().astimezone()
@@ -91,8 +99,8 @@ def save(outdir, kind, codes, have, ev, st, flags, args, extra):
                 channel_time_offset_s=[0.0, 1 / float(st['raw']), 2 / float(st['raw'])],
                 volts='node V = (1.65 - code/65536*3.3)/0.5 (nominal; ADC gain/offset not corrected)',
                 missing_frames=int((~have).sum()), flags=flags, done=st.get('done'),
-                started=now.isoformat(timespec='seconds'), room_temp_C=args.temp, host=platform.node(),
-                notes=args.notes, session=args.session, **extra)
+                started=now.isoformat(timespec='seconds'), host=platform.node(),
+                notes=args.notes, session=args.session, **room(args), **extra)
     name = f"{now:%Y%m%d-%H%M%S}-{kind}-" + (f"sel{extra['sel']}" if 'sel' in extra else 'cal') + f"-r{extra['rep']}.npz"
     path = os.path.join(outdir, name)
     np.savez_compressed(path, codes=codes, have=have, events=ev, meta=json.dumps(meta))
@@ -133,7 +141,7 @@ def main():
     ap.add_argument('--secs', type=float, default=62.0)
     ap.add_argument('--fs', type=int, default=5000)
     ap.add_argument('--cal-fs', type=int, default=50000)
-    ap.add_argument('--temp', type=float, help='room temperature, C')
+    ap.add_argument('--temp', type=float, help='room temperature, C, typed by hand (overrides the SHT45 reading)')
     ap.add_argument('--notes', default='')
     ap.add_argument('--session', help='session id stored in every record (default for session: <circuit>-board<N>-<UTC start>)')
     ap.add_argument('--port'); ap.add_argument('--fake', action='store_true')
@@ -147,6 +155,9 @@ def main():
     if args.what == 'session' and not args.session:
         args.session = f"jerk-board{args.board}-{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%MZ}"
     if args.session: print('session', args.session)
+    r = room(args)
+    print(f"room sensor: {r['room_temp_C']} C, {r['room_rh_pct']} %RH ({r['room_sensor']})" if r['room_temp_C'] is not None
+          else f"ROOM SENSOR: NONE ({r['room_sensor']}); records get room_temp_C = null", flush=True)
     t0 = time.time()
     if args.what in ('cal', 'session'): do_cal(b, args, args.reps or 10)
     if args.what == 'run': do_runs(b, args, args.sel, args.reps or 5)
