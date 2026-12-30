@@ -8,7 +8,8 @@ Equation fit (PROTOCOL.md section 6): the design says
     dx/dt = y / tau3,   dy/dt = z / tau2,   dz/dt = (-A z - y + |x| - V0) / tau1,     y = -YM.
 From offset-corrected records: smooth with a Savitzky-Golay filter, take derivatives, and fit by least squares
     dz/dt = a z + b y + c max(x - d, 0) + e min(x - d, 0) + f
-(samples with X above --xmin, below which the bottom-of-X effect lives). With b = -1/tau1 every coefficient is
+(all samples by default; --xmin X keeps only samples with X above X. Until 2026-12-30 the default was -2.1, to leave
+out a bottom-of-X disturbance that turned out to come from the bench location, not the circuit: PROTOCOL.md rule 1, section 6). With b = -1/tau1 every coefficient is
 reported relative to 1/tau1, so tau1 cancels: A = -a/|b|, |x| halves = c/|b| and -e/|b|, V0 = -f/|b|.
 Ideal: the table A, 1, 1, 1.004 V, and d = 0.
 The bend d is found by a grid search; with offsets corrected it should come out near 0.
@@ -98,7 +99,7 @@ def fit_z(s, ds, mask, bend=0.0):
                 unexplained=r.var() / ds[mask, 2].var())
 
 
-def fit_record(v, fs, xmin=-2.1, bends=np.arange(-0.15, 0.1501, 0.005)):
+def fit_record(v, fs, xmin=-np.inf, bends=np.arange(-0.15, 0.1501, 0.005)):
     s, ds, keep = derivatives(v, fs)
     mask = keep & (s[:, 0] > xmin)
     fits = [fit_z(s, ds, mask, b) for b in bends]
@@ -110,7 +111,7 @@ def fit_record(v, fs, xmin=-2.1, bends=np.arange(-0.15, 0.1501, 0.005)):
     return out
 
 
-def fit_model(v, fs, xmin=-2.1, bends=np.arange(-0.15, 0.1501, 0.005)):
+def fit_model(v, fs, xmin=-np.inf, bends=np.arange(-0.15, 0.1501, 0.005)):
     """All three equations, each with its own intercept, in the volts given (raw ADC volts for the answer key):
         dx/dt = p1 y + p0,   dy/dt = q1 z + q0,   dz/dt = a z + b y + c max(x-d,0) + e min(x-d,0) + f,   y = -YM.
     Channel offsets and the ADC scale are absorbed into the coefficients, so the fixed points come out in the same
@@ -153,7 +154,7 @@ def main():
     ap.add_argument('board_dir')
     ap.add_argument('--sel', type=int, help='only this mux setting')
     ap.add_argument('--raw', action='store_true', help='fit without the offset correction')
-    ap.add_argument('--xmin', type=float, default=-2.1)
+    ap.add_argument('--xmin', type=float, default=-np.inf, help='fit only samples with X above this (default: all)')
     ap.add_argument('--key-rep', type=int, default=0, help='key: which rep of each setting gives the answer key')
     ap.add_argument('--out', help='key: write the answer key as JSON')
     a = ap.parse_args()
