@@ -25,7 +25,10 @@ jobs:
           fetch-depth: 0
       - name: Toolchain and Pico SDK 2.2.0
         run: |
-          sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi cmake
+          apt=$(sed -n 's/^apt=//p' firmware/FROZEN)
+          sudo apt-get update && sudo apt-get install -y $apt cmake
+          want=$(sed -n 's/^gcc=//p' firmware/FROZEN); got=$(arm-none-eabi-gcc -dumpversion)
+          [ "$got" = "$want" ] || { echo "FAILED: arm-none-eabi-gcc $got, firmware/FROZEN says $want"; exit 1; }
           git clone --depth 1 --branch 2.2.0 https://github.com/raspberrypi/pico-sdk.git $PICO_SDK_PATH
           git -C $PICO_SDK_PATH submodule update --init --depth 1 lib/tinyusb
           arm-none-eabi-gcc --version | head -1
