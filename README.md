@@ -7,6 +7,8 @@
 
 An open-hardware analog jerk system with a **known answer**: the board's unstable fixed point and eigenvalues follow from the component values, with a stated uncertainty, and eight software-selected settings change the dynamics.
 
+Companion to the [Chaotic Lorenz Circuit](https://github.com/martykube/chaotic-lorenz-circuit), which uses nonlinear analog multipliers and calibrates its own equations.
+
 We know the answer because the equation is built in. Each op-amp integrator turns currents through precision resistors into a capacitor voltage (i = C dv/dt), and the precision rectifier computes |x|, so the jerk equation, with A set by resistor ratios, follows from the parts by first principles; fitting the same equation to the board's own recordings matches the design's eigenvalues to within 0.5 % on every setting.
 
 **Two known answers from one board**, which make it a bridge between simulations, where the answer is exact, and real-world data, where nobody knows it:
