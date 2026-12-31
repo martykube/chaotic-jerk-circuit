@@ -40,9 +40,14 @@ jobs:
       - name: Rebuild the frozen release and check its hash
         run: |
           . <(grep -E '^(commit|build_date|sha256)=' firmware/FROZEN)
-          if ! git diff --quiet "$commit" HEAD -- firmware ':(exclude)firmware/*.md' ':(exclude)firmware/FROZEN'; then
-            echo "firmware changed since the frozen release $commit: skipping the hash check"; exit 0
-          fi
+          git cat-file -e "$commit^{commit}" || { echo "FAILED: frozen commit $commit not found"; exit 1; }
+          rc=0
+          git diff --quiet "$commit" HEAD -- firmware ':(exclude)firmware/*.md' ':(exclude)firmware/FROZEN' || rc=$?
+          case $rc in
+            0) ;;
+            1) echo "firmware changed since the frozen release $commit: skipping the hash check"; exit 0 ;;
+            *) echo "FAILED: git diff exited $rc"; exit 1 ;;
+          esac
           export SOURCE_DATE_EPOCH=$(date -ud "$build_date 12:00" +%s)
           cmake -S firmware -B firmware/build-frozen -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build firmware/build-frozen -j > /dev/null
@@ -67,6 +72,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Firmware against simulated boards (bench/test_firmware.py)
         run: cd bench && python test_firmware.py
+      - name: Room sensor CRC and conversion self-test
+        run: cd bench && python roomsensor.py --test
       - name: Record with capture.py --fake, fit, and recover the answer
         run: cd bench && python check_simulator.py
       - name: Live view on a simulated board (live.py --fake)
