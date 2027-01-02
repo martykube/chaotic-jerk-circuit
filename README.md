@@ -12,19 +12,19 @@ Companion to the [Chaotic Lorenz Circuit](https://github.com/martykube/chaotic-l
 We know the answer because the equation is built in. Each op-amp integrator turns currents through precision resistors into a capacitor voltage (i = C dv/dt), and the precision rectifier computes |x|, so the jerk equation, with A set by resistor ratios, follows from the parts by first principles; fitting the same equation to the board's own recordings matches the design's eigenvalues to within 0.5 % on every setting.
 
 **Two known answers from one board**, which make it a bridge between simulations, where the answer is exact, and real-world data, where nobody knows it:
-1. **The circuit equation**, from the schematic ([MATH.md §1–3](MATH.md#1-the-circuit)).
-2. **The same equation fitted to this board**, in the volts it records ([MATH.md §4](MATH.md#three-levels-for-one-board)).
+1. **The circuit equation**, from the schematic ([MATH.md §1–3](notebooks/MATH.md#1-the-circuit)).
+2. **The same equation fitted to this board**, in the volts it records ([MATH.md §4](notebooks/MATH.md#three-levels-for-one-board)).
 
 Then record a time series and see how close your method gets.
 
 The board is an analog simulation: three op-amp integrators in a chain and a precision rectifier obey the jerk equation in real time:
 
 <p align="center"><img src="circuit/doc/math/jerk-circuit.svg" width="90%" alt="Simplified schematic: three op-amp integrators in a chain, an inverter and a precision rectifier"></p>
-<p align="center"><sub>The circuit, simplified: each integrator is one differential equation (details in <a href="MATH.md">MATH.md</a>).</sub></p>
+<p align="center"><sub>The circuit, simplified: each integrator is one differential equation (details in <a href="notebooks/MATH.md">MATH.md</a>).</sub></p>
 
     x''' = -A x'' - x' + |x| - 1        (A = 0.571 to 0.833, 8 settings; one time unit = RC = 4.7 ms)
 
-The circuit, the fixed point and eigenvalues, and how sure we are, step by step: [MATH.md](MATH.md).
+The circuit, the fixed point and eigenvalues, and how sure we are, step by step: [MATH.md](notebooks/MATH.md).
 
 ## Example data
 
@@ -45,10 +45,10 @@ The circuit, the fixed point and eigenvalues, and how sure we are, step by step:
 | [`circuit/`](circuit/README.md) | The design: component values, KiCad project, fab files, SPICE and uncertainty checks |
 | [`firmware/`](firmware/README.md) | Pico 2 firmware: streams X, YM and Z over USB and drives the setting, calibration and reset switches |
 | [`bench/`](bench/README.md) | Host software: recording and the equation fit |
-| [`notebooks/`](notebooks/jerk_ode_fit.ipynb) | The answer key explained: the equations fitted from the board's own chaotic recordings, step by step, cross-checked against `bench/fit_eq.py` (runs on simulated data without the recordings) |
+| [`notebooks/`](notebooks/) | The answer key explained: [`MATH.md`](notebooks/MATH.md), the derivation from the schematic; `math.ipynb`, the same steps in code, checked against every number `MATH.md` prints; `jerk_ode_fit.ipynb`, the equations fitted from the board's own chaotic recordings, cross-checked against `bench/fit_eq.py` (runs on simulated data without the recordings) |
 | [`doc/`](doc/README.md) | Pictures of real data |
 
-Each folder's README says why it is there, what is in it, and how to use it. The math is in [MATH.md](MATH.md).
+Each folder's README says why it is there, what is in it, and how to use it. The math is in [MATH.md](notebooks/MATH.md).
 
 ## Licences
 - Hardware (everything under `circuit/`): **CERN-OHL-S-2.0**
