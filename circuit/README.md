@@ -14,7 +14,7 @@
 | `spice/` | ngspice check of the real netlist (`jerk_sim.py`) and Monte Carlo over part tolerances (`mc.py`) |
 | `doc/analysis.py` | Uncertainty of the answer from part tolerances; `doc/site/` is the design-review page it feeds |
 | `doc/bench/` | Bench guide: bring-up, calibration and capture sequence |
-| `doc/math/` | The simplified circuit drawings and figures used in `../MATH.md` and the README |
+| `doc/math/` | The simplified circuit drawings and figures used in `../notebooks/MATH.md` and the README |
 | `jlc_lookup.py` | LCSC part lookup used while picking parts |
 | `art/`, `render/` | Board artwork and KiCad 3D renders |
 

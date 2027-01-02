@@ -4,19 +4,19 @@
 
 **What.** This board gives both. The board is an analog computer: three op-amp integrators wired to solve a chaotic *jerk equation* in real time, the elementary piecewise-linear flow found by Linz and Sprott in a search for the simplest chaotic flows [8]. The board's signal circles an unstable fixed point, a saddle focus, without ever settling there. Because every part obeys a known law, the equation and therefore the answer can be written down, and the board's own calibration pins it to each physical copy. This page is the answer key.
 
-**How.** The page goes **circuit → ODEs → prediction → experiment**: the parts' laws give the ODEs, the ODEs give the fixed points and eigenvalues, tolerances and calibration say how sure that prediction is, and the recorded data test it.
+**How.** The same steps run in code, with every number on this page checked, in [`math.ipynb`](math.ipynb). The page goes **circuit → ODEs → prediction → experiment**: the parts' laws give the ODEs, the ODEs give the fixed points and eigenvalues, tolerances and calibration say how sure that prediction is, and the recorded data test it.
 
 ## 1. The circuit
 
-<p align="center"><img src="circuit/doc/math/jerk-circuit.svg" width="100%" alt="Simplified schematic of the jerk board: three inverting integrators U1A, U1B, U1C in a chain, an inverter U1D and a precision rectifier U2A, with labelled nets feeding back into U1A"></p>
+<p align="center"><img src="../circuit/doc/math/jerk-circuit.svg" width="100%" alt="Simplified schematic of the jerk board: three inverting integrators U1A, U1B, U1C in a chain, an inverter U1D and a precision rectifier U2A, with labelled nets feeding back into U1A"></p>
 
-*Simplified, checked against the KiCad netlist; switches, multiplexer, ADC buffers and power left out. The exact circuit is the full schematic ([PDF](circuit/kicad/jerk-schematic.pdf), source [`circuit/kicad/jerk.kicad_sch`](circuit/kicad/jerk.kicad_sch)).*
+*Simplified, checked against the KiCad netlist; switches, multiplexer, ADC buffers and power left out. The exact circuit is the full schematic ([PDF](../circuit/kicad/jerk-schematic.pdf), source [`circuit/kicad/jerk.kicad_sch`](../circuit/kicad/jerk.kicad_sch)).*
 
 The method is the textbook one [7]: element laws, then Kirchhoff's current law (KCL) at each node. The laws: $`v = iR`$, $`i = C\,dv/dt`$, and an ideal op-amp holds its − input at the + input's voltage (here 0 V, a *virtual ground*) while drawing no current.
 
 **Integrator.** The input currents $`V_i/R_i`$ can only flow into the capacitor:
 
-<p align="center"><img src="circuit/doc/math/integrator.svg" width="480" alt="Inverting summing integrator: inputs v1 to vn through R1 to Rn into the minus input of the op-amp, capacitor C from the output back to that input, plus input grounded"></p>
+<p align="center"><img src="../circuit/doc/math/integrator.svg" width="480" alt="Inverting summing integrator: inputs v1 to vn through R1 to Rn into the minus input of the op-amp, capacitor C from the output back to that input, plus input grounded"></p>
 
 ```math
 C\,\frac{dV_{\text{out}}}{dt} = -\sum_i \frac{V_i}{R_i} . \qquad\qquad (1)
@@ -25,11 +25,11 @@ Each output is a state variable; choosing the resistors chooses the equation.
 
 **Inverter** (U1D). KCL gives $`Y = -(R_8/R_7)\,YM = -YM`$.
 
-<p align="center"><img src="circuit/doc/math/inverter.svg" width="380" alt="Inverting amplifier U1D: YM through R7 into the minus input, R8 feedback, output Y"></p>
+<p align="center"><img src="../circuit/doc/math/inverter.svg" width="380" alt="Inverting amplifier U1D: YM through R7 into the minus input, R8 feedback, output Y"></p>
 
 **Precision rectifier** (U2A). For $`X > 0`$, D2 conducts and $`HW = -X`$; for $`X < 0`$, D1 conducts instead and $`HW = 0`$. So $`HW = -\max(X, 0)`$.
 
-<p align="center"><img src="circuit/doc/math/rectifier.svg" width="460" alt="Precision half-wave rectifier U2A: X through R9 into the minus input, D1 from the output back to that input, D2 from the output to HW, R10 from HW back to the minus input"></p>
+<p align="center"><img src="../circuit/doc/math/rectifier.svg" width="460" alt="Precision half-wave rectifier U2A: X through R9 into the minus input, D1 from the output back to that input, D2 from the output to HW, R10 from HW back to the minus input"></p>
 
 **KCL at the three integrators**, with $`R = 100\ \text{k}\Omega`$ and $`C = 47`$ nF:
 
@@ -91,7 +91,7 @@ J = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ s & -1 & -A \end{pmatrix}, \qquad 
 ```
 Away from the corner of $`|x|`$ at $`x = 0`$ the equations are exactly linear, so this is exact until $`x`$ crosses zero.
 
-![State space: the attractor, the two fixed points, the inbound direction and the outward spiral at x* = -1](circuit/doc/math/state-space.png)
+![State space: the attractor, the two fixed points, the inbound direction and the outward spiral at x* = -1](../circuit/doc/math/state-space.png)
 
 *The attractor (grey). Near $`x^* = -1`$ the flow comes in along a line (blue) and spirals out in a plane (red); the corner of $`|x|`$ folds it back.*
 
@@ -116,7 +116,7 @@ which is the jerk equation with $`\lambda`$ in place of each derivative.
 ```
 A **saddle focus**: in along one direction, spiralling out in the other two, growing $`1.96\times`$ per turn. In real time: growth 24.7 s⁻¹, rotation 36.8 Hz, decay −178 s⁻¹. (Check: the roots sum to $`-A`$ and multiply to $`-1`$. ✓)
 
-At $`x^* = +1`$ the roles flip: one real root grows (0.588), the pair decays ($`-0.597 \pm 1.160\,i`$). Across the seven chaotic settings ($`A`$ = 0.571 to 0.645) the growth rate runs from 0.127 to 0.103 and the rotation barely moves (`circuit/jerk_design.py`); at $`A = 0.833`$ the board is periodic, not chaotic.
+At $`x^* = +1`$ the roles flip: one real root grows (0.588), the pair decays ($`-0.596 \pm 1.160\,i`$). Across the seven chaotic settings ($`A`$ = 0.571 to 0.645) the growth rate runs from 0.127 to 0.103 and the rotation barely moves (`circuit/jerk_design.py`); at $`A = 0.833`$ the board is periodic, not chaotic.
 
 ## 4. How sure: tolerances and fitting the board
 
@@ -140,7 +140,7 @@ Channel 0 at $`x^* = -1`$, 95 % ranges from the simulated boards:
 
 | | $`\lambda_r`$ | Growth rate Re $`\lambda_c`$ | Rotation Im $`\lambda_c`$ | $`x^*`$ (V) |
 |---|---|---|---|---|
-| Nominal (schematic) | −0.837 | 0.116 | 1.087 | −1.005 |
+| Nominal (schematic) | −0.837 | 0.116 | 1.086 | −1.005 |
 | Parts as rated (95 %) | −0.843 to −0.831 | 0.113 to 0.119 (±2.7 %) | 1.079 to 1.094 | −1.011 to −0.999 |
 
 ### Three levels for one board
@@ -155,7 +155,7 @@ Level 2 on the first two boards (2026-12-28), channel 0 ($`A = 0.605`$), fixed p
 
 | | $`\lambda_r`$ | Re $`\lambda_c`$ | Im $`\lambda_c`$ | $`x^*`$ |
 |---|---|---|---|---|
-| Level 1 (design) | −0.837 | 0.116 | 1.087 | −1.005 V (circuit volts) |
+| Level 1 (design) | −0.837 | 0.116 | 1.086 | −1.005 V (circuit volts) |
 | Level 2, board 0006 (two sessions) | −0.842 | 0.116 | 1.086 | −1.068 / −1.067 V (raw) |
 | Level 2, board 0004 | −0.842 | 0.116 | 1.089 | −1.066 V (raw) |
 
@@ -186,13 +186,13 @@ Sources for the history in §3, the circuit method in §1 and the equation.
 ### The giants
 
 <table><tr>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Sir Isaac Newton<br>1643–1727</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/lagrange.jpg" width="110" alt="Joseph-Louis Lagrange"><br><sub>Joseph-Louis Lagrange<br>1736–1813</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/maxwell.jpg" width="110" alt="James Clerk Maxwell"><br><sub>James Clerk Maxwell<br>1831–1879</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/routh.jpg" width="110" alt="Edward Routh"><br><sub>Edward Routh<br>1831–1907</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/hurwitz.jpg" width="110" alt="Adolf Hurwitz"><br><sub>Adolf Hurwitz<br>1859–1919</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/lyapunov.jpg" width="110" alt="Aleksandr Lyapunov"><br><sub>Aleksandr Lyapunov<br>1857–1918</sub></td>
-<td align="center" valign="top"><img src="circuit/doc/math/giants/agarwal.jpg" width="110" alt="Anant Agarwal"><br><sub>Anant Agarwal<br>with Jeffrey H. Lang<br>circuits textbook, 2005</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/newton.jpg" width="110" alt="Isaac Newton"><br><sub>Sir Isaac Newton<br>1643–1727</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/lagrange.jpg" width="110" alt="Joseph-Louis Lagrange"><br><sub>Joseph-Louis Lagrange<br>1736–1813</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/maxwell.jpg" width="110" alt="James Clerk Maxwell"><br><sub>James Clerk Maxwell<br>1831–1879</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/routh.jpg" width="110" alt="Edward Routh"><br><sub>Edward Routh<br>1831–1907</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/hurwitz.jpg" width="110" alt="Adolf Hurwitz"><br><sub>Adolf Hurwitz<br>1859–1919</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/lyapunov.jpg" width="110" alt="Aleksandr Lyapunov"><br><sub>Aleksandr Lyapunov<br>1857–1918</sub></td>
+<td align="center" valign="top"><img src="../circuit/doc/math/giants/agarwal.jpg" width="110" alt="Anant Agarwal"><br><sub>Anant Agarwal<br>with Jeffrey H. Lang<br>circuits textbook, 2005</sub></td>
 </tr></table>
 
 <sub>Portraits from Wikimedia Commons: [Isaac Newton](https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg) (public domain); [Joseph-Louis Lagrange](https://commons.wikimedia.org/wiki/File:Lagrange_crop.jpg) (cc0); [James Clerk Maxwell](https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg) (public domain); [Edward Routh](https://commons.wikimedia.org/wiki/File:Edward_J_Routh.jpg) (public domain); [Adolf Hurwitz](https://commons.wikimedia.org/wiki/File:Adolf_Hurwitz.jpg) (public domain); [Aleksandr Lyapunov](https://commons.wikimedia.org/wiki/File:Alexander_Ljapunow_jung.jpg) (public domain); [Anant Agarwal](https://commons.wikimedia.org/wiki/File:Anant_Agarwal_in_2015_New_America_panel.jpg) (New America, CC BY 3.0, cropped).</sub>
