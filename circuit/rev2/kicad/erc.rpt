@@ -1,0 +1,24 @@
+ERC report (2027-01-02T02:17:07-0500, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(99.06 mm, 375.92 mm): Symbol U6 Pin 13 [A1, Bidirectional, Line]
+    @(492.76 mm, 154.94 mm): Symbol A1 Pin 3 [GND, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(99.06 mm, 383.54 mm): Symbol U6 Pin 1 [B1, Bidirectional, Line]
+    @(492.76 mm, 154.94 mm): Symbol A1 Pin 3 [GND, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(99.06 mm, 391.16 mm): Symbol U6 Pin 3 [C1, Bidirectional, Line]
+    @(492.76 mm, 154.94 mm): Symbol A1 Pin 3 [GND, Power output, Line]
+[lib_symbol_mismatch]: Symbol '1N4148W' doesn't match copy in library 'Diode'
+    ; warning
+    @(388.62 mm, 119.38 mm): Symbol D1 [1N4148W]
+[lib_symbol_mismatch]: Symbol '1N4148W' doesn't match copy in library 'Diode'
+    ; warning
+    @(388.62 mm, 144.78 mm): Symbol D2 [1N4148W]
+
+ ** ERC messages: 5  Errors 0  Warnings 5
