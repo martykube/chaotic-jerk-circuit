@@ -45,6 +45,7 @@ The circuit, the fixed point and eigenvalues, and how sure we are, step by step:
 | [`circuit/`](circuit/README.md) | The design: component values, KiCad project, fab files, SPICE and uncertainty checks |
 | [`firmware/`](firmware/README.md) | Pico 2 firmware: streams X, YM and Z over USB and drives the setting, calibration and reset switches |
 | [`bench/`](bench/README.md) | Host software: recording and the equation fit |
+| [`notebooks/`](notebooks/jerk_ode_fit.ipynb) | The answer key explained: the equations fitted from the board's own chaotic recordings, step by step, cross-checked against `bench/fit_eq.py` (runs on simulated data without the recordings) |
 | [`doc/`](doc/README.md) | Pictures of real data |
 
 Each folder's README says why it is there, what is in it, and how to use it. The math is in [MATH.md](MATH.md).
