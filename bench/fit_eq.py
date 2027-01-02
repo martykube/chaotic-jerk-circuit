@@ -1,15 +1,15 @@
 """Jerk board: ADC offset correction, and the circuit equation fitted from the board's own recordings.
 
-Offset (PROTOCOL.md rule 1): every calibration record starts with RST on, which shorts the integrator capacitors, so
+Offset (stability-from-data data/HARDWARE.md rule 1): every calibration record starts with RST on, which shorts the integrator capacitors, so
 X, YM and Z are at 0 V. Whatever the ADC reads there is the channel offset (about -47 mV on rev 1). Subtract the
 session's mean before any method sees the data.
 
-Equation fit (PROTOCOL.md section 6): the design says
+Equation fit (doc/results/ripple-and-equation-fit.md): the design says
     dx/dt = y / tau3,   dy/dt = z / tau2,   dz/dt = (-A z - y + |x| - V0) / tau1,     y = -YM.
 From offset-corrected records: smooth with a Savitzky-Golay filter, take derivatives, and fit by least squares
     dz/dt = a z + b y + c max(x - d, 0) + e min(x - d, 0) + f
 (all samples by default; --xmin X keeps only samples with X above X. Until 2026-12-30 the default was -2.1, to leave
-out a bottom-of-X disturbance that turned out to come from the bench location, not the circuit: PROTOCOL.md rule 1, section 6). With b = -1/tau1 every coefficient is
+out a bottom-of-X disturbance that turned out to come from the bench location, not the circuit: doc/results/ripple-and-equation-fit.md). With b = -1/tau1 every coefficient is
 reported relative to 1/tau1, so tau1 cancels: A = -a/|b|, |x| halves = c/|b| and -e/|b|, V0 = -f/|b|.
 Ideal: the table A, 1, 1, 1.004 V, and d = 0.
 The bend d is found by a grid search; with offsets corrected it should come out near 0.
@@ -18,7 +18,7 @@ Usage:
     python3 bench/fit_eq.py offsets data/bench/board6            # per-session offsets from the cal records
     python3 bench/fit_eq.py fit data/bench/board6 [--sel 4] [--raw]   # fit every run (offset-corrected unless --raw)
     python3 bench/fit_eq.py key data/bench/board6 [--key-rep 0] [--out key.json]
-        # THE ANSWER KEY (PROTOCOL.md rule 1): all three equations fitted in raw ADC volts on each setting's key record,
+        # THE ANSWER KEY (stability-from-data data/HARDWARE.md rule 1): all three equations fitted in raw ADC volts on each setting's key record,
         # then the fixed points and eigenvalues of the fitted equations. Offsets and ADC scale are absorbed, so the
         # key is in the same volts the methods see; no correction is applied to the data.
 """

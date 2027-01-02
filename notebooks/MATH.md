@@ -151,15 +151,15 @@ Channel 0 at $`x^* = -1`$, 95 % ranges from the simulated boards:
 | 2. Circuit equations fitted to the board | the equations' form; coefficients fitted to the board's three recorded state variables (step 3 above) | `bench/fit_eq.py key` |
 | 3. Estimate from the recording | nothing about the equations: the full state, or one signal by delay embedding | any analysis method; compare it with level 2 |
 
-Level 2 on the first two boards (2026-12-28), channel 0 ($`A = 0.605`$), fixed point $`x^* = -1`$, eigenvalues in units of the fitted $`\tau_1`$ (about 4.74 ms), $`x^*`$ in raw ADC volts:
+Level 2 on the first two boards (clean session at the farm location, 2026-12-30), channel 0 ($`A = 0.605`$), fixed point $`x^* = -1`$, eigenvalues in units of the fitted $`\tau_1`$ (about 4.74 ms), $`x^*`$ in raw ADC volts:
 
 | | $`\lambda_r`$ | Re $`\lambda_c`$ | Im $`\lambda_c`$ | $`x^*`$ |
 |---|---|---|---|---|
 | Level 1 (design) | −0.837 | 0.116 | 1.086 | −1.005 V (circuit volts) |
-| Level 2, board 0006 (two sessions) | −0.842 | 0.116 | 1.086 | −1.068 / −1.067 V (raw) |
-| Level 2, board 0004 | −0.842 | 0.116 | 1.089 | −1.066 V (raw) |
+| Level 2, board 0006 | −0.840 | 0.116 | 1.085 | −1.068 V (raw) |
+| Level 2, board 0004 | −0.832 | 0.111 | 1.085 | −1.057 V (raw) |
 
-The eigenvalues agree with the design to about 0.5 % on every setting and both boards. $`x^*`$ differs because it is in raw ADC volts: the channels read about 47 mV low at 0 V, and the ADC's scale is not corrected. The methods see the same volts, so the comparison at level 3 is like for like.
+Board 0006 agrees with the design within about 1 % in every eigenvalue at every setting. Board 0004 does in the fast decay and the rotation, but its growth rate runs 3-4 % low at every setting, outside the parts band; on the 2026-12-28 session at the old location it was on the design (0.116), and the cause is not yet known (`doc/results/ripple-and-equation-fit.md`). Scoring is unaffected: each board is scored against its own level 2. $`x^*`$ differs because it is in raw ADC volts: the channels read about 47 mV low at 0 V, and the ADC's scale is not corrected. The methods see the same volts, so the comparison at level 3 is like for like.
 
 ## 5. The experiment: testing the prediction with data
 
